@@ -32,6 +32,11 @@ class Puente(http.server.BaseHTTPRequestHandler):
         if ruta == "/lectores":
             import json as _j
             info = {}
+            try:
+                with open("/var/lib/postula/sinc/ultimo.log", encoding="utf-8") as fh:
+                    info["sincronizacion"] = fh.read()[-2000:]
+            except Exception:
+                info["sincronizacion"] = None
             for n in ("talentoperu", "practicas"):
                 try:
                     with open("/var/lib/postula/%s.estado.json" % n, encoding="utf-8") as fh:
