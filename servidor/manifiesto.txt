@@ -1,0 +1,2 @@
+# archivo.py  sha256  servicio-a-reiniciar (opcional)
+# Las líneas que empiezan con # se ignoran.
