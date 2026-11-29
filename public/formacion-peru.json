@@ -1,0 +1,749 @@
+{
+  "verifiedOn": "2026-11-24",
+  "programs": [
+    {
+      "type": "Curso",
+      "title": "Excel básico",
+      "area": "Datos y tecnología",
+      "modes": [
+        "A distancia"
+      ],
+      "summary": "Cuadros, tablas y gráficos de Excel para actividades laborales.",
+      "url": "https://capacitacionlaboral.trabajo.gob.pe/cursos/excel-basico/",
+      "institution": "Capacíta-T · MTPE",
+      "institutionType": "Entidad pública",
+      "departments": [],
+      "country": "Perú",
+      "price": "Gratuito"
+    },
+    {
+      "type": "Curso",
+      "title": "Excel intermedio",
+      "area": "Datos y tecnología",
+      "modes": [
+        "A distancia"
+      ],
+      "summary": "Herramientas y funciones de Excel para organizar y analizar información.",
+      "url": "https://capacitacionlaboral.trabajo.gob.pe/cursos/excel-intermedio/",
+      "institution": "Capacíta-T · MTPE",
+      "institutionType": "Entidad pública",
+      "departments": [],
+      "country": "Perú",
+      "price": "Gratuito"
+    },
+    {
+      "type": "Curso",
+      "title": "Inglés básico para el trabajo (nivel A1)",
+      "area": "Idiomas",
+      "modes": [
+        "A distancia"
+      ],
+      "summary": "Inglés inicial aplicado a situaciones del trabajo.",
+      "url": "https://capacitacionlaboral.trabajo.gob.pe/cursos/ingles-basico-para-el-trabajo-nivel-a1/",
+      "institution": "Capacíta-T · MTPE",
+      "institutionType": "Entidad pública",
+      "departments": [],
+      "country": "Perú",
+      "price": "Gratuito"
+    },
+    {
+      "type": "Curso",
+      "title": "Proceso Exportador 360",
+      "area": "Comercio exterior",
+      "modes": [
+        "A distancia"
+      ],
+      "summary": "Investigación de mercados, requisitos y primeros pasos para exportar.",
+      "url": "https://aulavirtualexportaciones.promperu.gob.pe/Course/ViewCursoOnlineFichaInformativa?CursoOnlineId=2081",
+      "institution": "PROMPERÚ",
+      "institutionType": "Entidad pública",
+      "departments": [],
+      "country": "Perú",
+      "price": "Gratuito",
+      "duration": "4 h 19 min"
+    },
+    {
+      "type": "Curso",
+      "title": "Gestión de Servicio al Cliente",
+      "area": "Turismo y hotelería",
+      "modes": [],
+      "summary": "Estrategias de atención y herramientas de gestión de clientes para mejorar el servicio.",
+      "url": "https://aprendeturismo.cenfotur.edu.pe/curso/gestion-de-servicio-al-cliente",
+      "institution": "CENFOTUR",
+      "institutionType": "Entidad pública",
+      "departments": [],
+      "country": "Perú"
+    },
+    {
+      "type": "Curso",
+      "title": "Power BI en Operaciones Mineras",
+      "area": "Datos y tecnología",
+      "modes": [],
+      "summary": "Modelado, análisis y visualización de datos de operaciones mineras con Power BI.",
+      "url": "https://www.tecsup.edu.pe/cursos/power-bi-en-operaciones-mineras/",
+      "institution": "Tecsup",
+      "institutionType": "Instituto",
+      "departments": [],
+      "country": "Perú"
+    },
+    {
+      "type": "Curso",
+      "title": "Sistemas Eléctricos de Potencia",
+      "area": "Industria y mantenimiento",
+      "modes": [],
+      "summary": "Formación en eficiencia, seguridad y confiabilidad de redes eléctricas.",
+      "url": "https://www.tecsup.edu.pe/cursos/sistemas-electricos-de-potencia-4/",
+      "institution": "Tecsup",
+      "institutionType": "Instituto",
+      "departments": [],
+      "country": "Perú",
+      "starts": "Inicio anunciado: 25 nov 2026"
+    },
+    {
+      "type": "Curso",
+      "title": "Power BI Básico",
+      "area": "Datos y tecnología",
+      "modes": [],
+      "summary": "Fundamentos de Power BI y visualización de datos.",
+      "url": "https://educacioncontinua.cibertec.edu.pe/cursos-cortos/tecnologia/power-bi-basico/",
+      "institution": "Cibertec",
+      "institutionType": "Instituto",
+      "departments": [],
+      "country": "Perú"
+    },
+    {
+      "type": "Curso",
+      "title": "Power BI Intermedio",
+      "area": "Datos y tecnología",
+      "modes": [],
+      "summary": "Modelado de datos y capa semántica en Power BI.",
+      "url": "https://educacioncontinua.cibertec.edu.pe/cursos-cortos/tecnologia/power-bi-intermedio/",
+      "institution": "Cibertec",
+      "institutionType": "Instituto",
+      "departments": [],
+      "country": "Perú"
+    },
+    {
+      "type": "Curso",
+      "title": "Transformación de Datos con Power BI",
+      "area": "Datos y tecnología",
+      "modes": [],
+      "summary": "Curso de Sistemas UNI sobre transformación de datos con Power BI.",
+      "url": "https://www.sistemasuni.edu.pe/index.php/cursos?curso=transformacion-de-datos-con-power-bi",
+      "institution": "Universidad Nacional de Ingeniería",
+      "institutionType": "Universidad",
+      "departments": [],
+      "country": "Perú"
+    },
+    {
+      "type": "Curso",
+      "title": "Habilidades Conversacionales para Líderes",
+      "area": "Gestión y administración",
+      "modes": [
+        "A distancia"
+      ],
+      "summary": "Conversaciones de liderazgo, manejo de conflictos y comunicación en equipos.",
+      "url": "https://educacioncontinua.pucp.edu.pe/cursos/habilidades-conversacionales-lideres/",
+      "institution": "Pontificia Universidad Católica del Perú",
+      "institutionType": "Universidad",
+      "departments": [],
+      "country": "Perú",
+      "starts": "Inicio anunciado: 26 nov 2026",
+      "duration": "20 horas",
+      "price": "S/ 1 900"
+    },
+    {
+      "type": "Curso",
+      "title": "Programa en Python",
+      "area": "Datos y tecnología",
+      "modes": [],
+      "summary": "Formación en programación con Python con certificado de UTEC Posgrado al finalizar el programa.",
+      "url": "https://posgrado.utec.edu.pe/cursos/programa-en-python",
+      "institution": "Universidad de Ingeniería y Tecnología",
+      "institutionType": "Universidad",
+      "departments": [],
+      "country": "Perú"
+    },
+    {
+      "type": "Curso",
+      "title": "Competencias Básicas en Laparoscopía",
+      "area": "Salud",
+      "modes": [],
+      "summary": "Entrenamiento en habilidades básicas para cirugía laparoscópica.",
+      "url": "https://www.udep.edu.pe/medicina-2/programa/competencias-basicas-en-laparoscopia/",
+      "institution": "Universidad de Piura",
+      "institutionType": "Universidad",
+      "departments": [],
+      "country": "Perú"
+    },
+    {
+      "type": "Curso",
+      "title": "Excel Empresarial Básico–Intermedio",
+      "area": "Datos y tecnología",
+      "modes": [
+        "A distancia"
+      ],
+      "summary": "Excel 365, tablas dinámicas y manejo de datos.",
+      "url": "https://www.udep.edu.pe/ingenieria/programa/excel-empresarial-basico-intermedio/",
+      "institution": "Universidad de Piura",
+      "institutionType": "Universidad",
+      "departments": [
+        "Piura"
+      ],
+      "country": "Perú"
+    },
+    {
+      "type": "Maestría",
+      "title": "Maestría en Ingeniería Vial",
+      "area": "Ingeniería y construcción",
+      "modes": [],
+      "summary": "Formación de posgrado en infraestructura y transporte vial.",
+      "url": "https://www.udep.edu.pe/ingenieria/maestria/maestria-en-ingenieria-vial/",
+      "institution": "Universidad de Piura",
+      "institutionType": "Universidad",
+      "departments": [
+        "Piura"
+      ],
+      "country": "Perú"
+    },
+    {
+      "type": "Maestría",
+      "title": "Maestría en Recursos Hídricos",
+      "area": "Ingeniería y construcción",
+      "modes": [],
+      "summary": "Especialización en análisis y gestión del agua.",
+      "url": "https://www.udep.edu.pe/ingenieria/maestria/maestria-en-recursos-hidricos/",
+      "institution": "Universidad de Piura",
+      "institutionType": "Universidad",
+      "departments": [
+        "Piura"
+      ],
+      "country": "Perú"
+    },
+    {
+      "type": "Maestría",
+      "title": "Maestría en Educación con mención en Gestión Educativa",
+      "area": "Educación",
+      "modes": [
+        "Semipresencial"
+      ],
+      "summary": "Dirección de instituciones educativas y proyectos de mejora.",
+      "url": "https://www.udep.edu.pe/educacion/maestria/maestria-en-educacion-con-mencion-en-gestion-educativa/",
+      "institution": "Universidad de Piura",
+      "institutionType": "Universidad",
+      "departments": [
+        "Piura"
+      ],
+      "country": "Perú"
+    },
+    {
+      "type": "Curso",
+      "title": "Power BI para Gestión",
+      "area": "Datos y tecnología",
+      "modes": [
+        "A distancia"
+      ],
+      "summary": "Análisis de datos, visualización e informes con Power BI.",
+      "url": "https://educacioncontinua.pucp.edu.pe/cursos/power-bi-para-gestion/",
+      "institution": "Pontificia Universidad Católica del Perú",
+      "institutionType": "Universidad",
+      "departments": [],
+      "country": "Perú"
+    },
+    {
+      "type": "Curso",
+      "title": "Power BI Básico",
+      "area": "Datos y tecnología",
+      "modes": [],
+      "summary": "Introducción al manejo de datos y a los informes en Power BI.",
+      "url": "https://info.unsa.edu.pe/power-bi-basico-curso/",
+      "institution": "Universidad Nacional de San Agustín de Arequipa",
+      "institutionType": "Universidad",
+      "departments": [
+        "Arequipa"
+      ],
+      "country": "Perú"
+    },
+    {
+      "type": "Maestría",
+      "title": "Maestría en Ciencia de Datos",
+      "area": "Datos y tecnología",
+      "modes": [
+        "Presencial",
+        "Semipresencial",
+        "A distancia"
+      ],
+      "summary": "Programa de posgrado en análisis y ciencia de datos.",
+      "url": "https://posgrado.unsa.edu.pe/escuela/maestria-en-ciencias-de-datos-modalidad-presencial/",
+      "institution": "Universidad Nacional de San Agustín de Arequipa",
+      "institutionType": "Universidad",
+      "departments": [
+        "Arequipa"
+      ],
+      "country": "Perú"
+    },
+    {
+      "type": "Doctorado",
+      "title": "Doctorado en Ingeniería de Procesos",
+      "area": "Ingeniería y construcción",
+      "modes": [
+        "Semipresencial"
+      ],
+      "summary": "Investigación doctoral en ingeniería de procesos.",
+      "url": "https://posgrado.unsa.edu.pe/escuela/doctorado-en-ingenieria-de-procesos/",
+      "institution": "Universidad Nacional de San Agustín de Arequipa",
+      "institutionType": "Universidad",
+      "departments": [
+        "Arequipa"
+      ],
+      "country": "Perú"
+    },
+    {
+      "type": "Doctorado",
+      "title": "Doctorado en Ciencias de la Computación",
+      "area": "Datos y tecnología",
+      "modes": [
+        "Presencial"
+      ],
+      "summary": "Formación doctoral en ciencias de la computación.",
+      "url": "https://posgrado.unsa.edu.pe/escuela/doctorado-en-ciencias-de-la-computacion/",
+      "institution": "Universidad Nacional de San Agustín de Arequipa",
+      "institutionType": "Universidad",
+      "departments": [
+        "Arequipa"
+      ],
+      "country": "Perú"
+    },
+    {
+      "type": "Maestría",
+      "title": "Maestría en Ingeniería Civil con mención en Recursos Hídricos y Medio Ambiente",
+      "area": "Ingeniería y construcción",
+      "modes": [],
+      "summary": "Consulta el programa en la sección Maestrías de la convocatoria universitaria.",
+      "url": "https://postgrado.unsaac.edu.pe/admision.php",
+      "institution": "Universidad Nacional de San Antonio Abad del Cusco",
+      "institutionType": "Universidad",
+      "departments": [
+        "Cusco"
+      ],
+      "country": "Perú"
+    },
+    {
+      "type": "Doctorado",
+      "title": "Doctorado en Educación",
+      "area": "Educación",
+      "modes": [],
+      "summary": "Consulta la malla curricular en la sección Doctorado en Educación.",
+      "url": "https://postgrado.unsaac.edu.pe/doctorados/",
+      "institution": "Universidad Nacional de San Antonio Abad del Cusco",
+      "institutionType": "Universidad",
+      "departments": [
+        "Cusco"
+      ],
+      "country": "Perú"
+    },
+    {
+      "type": "Curso",
+      "title": "Resolver Problemas Complejos en Salud: Pensamiento Sistémico Aplicado",
+      "area": "Salud",
+      "modes": [
+        "A distancia"
+      ],
+      "summary": "Herramientas de análisis sistémico para problemas en salud.",
+      "url": "https://e.cayetano.edu.pe/programas/curso-resolver-problemas-complejos-en-salud-pensamiento-sistemico-aplicado/",
+      "institution": "Universidad Peruana Cayetano Heredia",
+      "institutionType": "Universidad",
+      "departments": [],
+      "country": "Perú"
+    },
+    {
+      "type": "Doctorado",
+      "title": "Doctorado en Salud Pública",
+      "area": "Salud",
+      "modes": [
+        "Presencial"
+      ],
+      "summary": "Investigación, políticas públicas y gestión de programas de salud.",
+      "url": "https://posgrado.cayetano.edu.pe/programas/doctorado-en-salud-publica/",
+      "institution": "Universidad Peruana Cayetano Heredia",
+      "institutionType": "Universidad",
+      "departments": [
+        "Lima"
+      ],
+      "country": "Perú"
+    },
+    {
+      "type": "Maestría",
+      "title": "Maestría en Gerencia Pública",
+      "area": "Gestión y administración",
+      "modes": [
+        "A distancia"
+      ],
+      "summary": "Dirección y gestión en organizaciones del sector público.",
+      "url": "https://posgrado.ucontinental.edu.pe/programas/maestria-en-gerencia-publica/",
+      "institution": "Universidad Continental",
+      "institutionType": "Universidad",
+      "departments": [],
+      "country": "Perú"
+    },
+    {
+      "type": "Maestría",
+      "title": "Maestría en Ciencias en Gestión Ambiental",
+      "area": "Medio ambiente",
+      "modes": [
+        "Presencial"
+      ],
+      "summary": "Gestión ambiental, conservación y desarrollo sostenible en Iquitos.",
+      "url": "https://www.postgradounap.edu.pe/programas/maestria-en-ciencias-en-gestion-ambiental",
+      "institution": "Universidad Nacional de la Amazonía Peruana",
+      "institutionType": "Universidad",
+      "departments": [
+        "Loreto"
+      ],
+      "country": "Perú"
+    },
+    {
+      "type": "Doctorado",
+      "title": "Doctorado en Ciencias de la Educación",
+      "area": "Educación",
+      "modes": [],
+      "summary": "Programa doctoral de educación de la Escuela de Posgrado de la UNT.",
+      "url": "https://epgunitru.edu.pe/pages/detalle-programa.html?id=doc-edu-ciencias-educacion",
+      "institution": "Universidad Nacional de Trujillo",
+      "institutionType": "Universidad",
+      "departments": [
+        "La Libertad"
+      ],
+      "country": "Perú"
+    },
+    {
+      "institution": "Tecsup",
+      "institutionType": "Instituto",
+      "type": "Carrera técnica",
+      "title": "Gestión y Mantenimiento de Maquinaria Pesada",
+      "area": "Industria y mantenimiento",
+      "departments": [
+        "Arequipa",
+        "Lima",
+        "La Libertad"
+      ],
+      "modes": [
+        "Presencial"
+      ],
+      "summary": "Planificación de mantenimiento y gestión de flotas de maquinaria pesada.",
+      "url": "https://www.tecsup.edu.pe/carrera/gestion-mantenimiento-maquinaria-pesada/",
+      "country": "Perú"
+    },
+    {
+      "institution": "Tecsup",
+      "institutionType": "Instituto",
+      "type": "Carrera técnica",
+      "title": "Mantenimiento de Equipo Pesado",
+      "area": "Industria y mantenimiento",
+      "departments": [
+        "Arequipa",
+        "Lima",
+        "La Libertad"
+      ],
+      "modes": [
+        "Semipresencial"
+      ],
+      "summary": "Formación técnica en motores y mantenimiento de equipos pesados.",
+      "url": "https://www.tecsup.edu.pe/carrera/mantenimiento-de-equipo-pesado/",
+      "country": "Perú"
+    },
+    {
+      "institution": "Tecsup",
+      "institutionType": "Instituto",
+      "type": "Curso",
+      "title": "Operaciones en Mantenimiento Mecánico",
+      "area": "Industria y mantenimiento",
+      "departments": [],
+      "modes": [
+        "A distancia"
+      ],
+      "summary": "Herramientas para organizar las operaciones y el mantenimiento mecánico.",
+      "url": "https://www.tecsup.edu.pe/cursos/operaciones-en-mantenimiento-mecanico/",
+      "country": "Perú"
+    },
+    {
+      "institution": "SENATI",
+      "institutionType": "Instituto",
+      "type": "Carrera técnica",
+      "title": "Electricidad Industrial",
+      "area": "Industria y mantenimiento",
+      "departments": [],
+      "modes": [],
+      "summary": "Formación técnica en instalaciones y sistemas eléctricos industriales.",
+      "url": "https://www.senati.edu.pe/especialidades/electrotecnia/electricidad-industrial",
+      "country": "Perú"
+    },
+    {
+      "institution": "SENATI",
+      "institutionType": "Instituto",
+      "type": "Carrera técnica",
+      "title": "Mantenimiento de Maquinaria Pesada",
+      "area": "Industria y mantenimiento",
+      "departments": [],
+      "modes": [],
+      "summary": "Diagnóstico y mantenimiento de maquinaria usada en minería y construcción.",
+      "url": "https://www.senati.edu.pe/especialidades/mecanica-automotriz/mantenimiento-de-maquinaria-pesada",
+      "country": "Perú"
+    },
+    {
+      "institution": "Cibertec",
+      "institutionType": "Instituto",
+      "type": "Curso",
+      "title": "Excel Básico",
+      "area": "Datos y tecnología",
+      "departments": [],
+      "modes": [
+        "A distancia"
+      ],
+      "summary": "Operaciones básicas en Excel y manejo de hojas de cálculo.",
+      "url": "https://educacioncontinua.cibertec.edu.pe/cursos-cortos/office/excel-basico/",
+      "country": "Perú"
+    },
+    {
+      "institution": "Idat",
+      "institutionType": "Instituto",
+      "type": "Carrera técnica",
+      "title": "Computación e Informática",
+      "area": "Datos y tecnología",
+      "departments": [],
+      "modes": [],
+      "summary": "Formación técnica en programación y soluciones informáticas.",
+      "url": "https://www.idat.edu.pe/carreras-profesionales-tecnicas/computacion-e-informatica",
+      "country": "Perú"
+    },
+    {
+      "institution": "Idat",
+      "institutionType": "Instituto",
+      "type": "Curso",
+      "title": "SQL",
+      "area": "Datos y tecnología",
+      "departments": [],
+      "modes": [
+        "A distancia"
+      ],
+      "summary": "Curso virtual para consultar y trabajar con bases de datos mediante SQL.",
+      "url": "https://www.idat.edu.pe/cursos-de-formacion-continua/sql",
+      "country": "Perú"
+    },
+    {
+      "country": "España",
+      "institution": "Universitat Oberta de Catalunya (UOC)",
+      "institutionType": "Universidad",
+      "type": "Maestría",
+      "title": "Máster Universitario de Ciencia de Datos",
+      "area": "Datos y tecnología",
+      "departments": [],
+      "modes": [
+        "A distancia"
+      ],
+      "summary": "Formación en ciencia de datos. La ficha tiene una ruta de admisión para quienes estudiaron en Latinoamérica.",
+      "url": "https://www.uoc.edu/es/estudios/masters/master-universitario-data-science.html"
+    },
+    {
+      "country": "España",
+      "institution": "Universitat Oberta de Catalunya (UOC)",
+      "institutionType": "Universidad",
+      "type": "Doctorado",
+      "title": "Doctorado en Educación y TIC (e-learning)",
+      "area": "Educación",
+      "departments": [],
+      "modes": [
+        "A distancia"
+      ],
+      "summary": "Investigación sobre educación digital. Confirma si la beca o el itinerario que elijas exige actividades presenciales.",
+      "url": "https://www.uoc.edu/es/estudios/doctorados/doctorado-educacion-tic"
+    },
+    {
+      "country": "España",
+      "institution": "Universidad Nacional de Educación a Distancia (UNED)",
+      "institutionType": "Universidad",
+      "type": "Maestría",
+      "title": "Máster Universitario en Innovación e Investigación en Educación",
+      "area": "Educación",
+      "departments": [],
+      "modes": [
+        "A distancia"
+      ],
+      "summary": "Clases a distancia con exámenes presenciales en centros asociados. Confirma la sede de examen antes de postular.",
+      "url": "https://www.uned.es/universidad/inicio/en/estudios/masteres/master-universitario-en-innovacion-e-investigacion-en-educacion.html?idContenido=11",
+      "admissionsUrl": "https://www.uned.es/universidad/inicio/estudios/masteres/informacion-general/acceso-titulados-extranjeros.html"
+    },
+    {
+      "country": "España",
+      "institution": "Universidad Nacional de Educación a Distancia (UNED)",
+      "institutionType": "Universidad",
+      "type": "Doctorado",
+      "title": "Doctorado en Educación",
+      "area": "Educación",
+      "departments": [],
+      "modes": [],
+      "summary": "Investigación doctoral en educación. Revisa la autorización de acceso con títulos obtenidos fuera de España.",
+      "url": "https://www.uned.es/universidad/facultades/escueladoctorado/programas-de-doctorado/doctorado-en-educacion.html?idContenido=13",
+      "admissionsUrl": "https://www.uned.es/universidad/inicio/estudios/masteres/informacion-general/acceso-titulados-extranjeros.html"
+    },
+    {
+      "country": "Chile",
+      "institution": "Universidad de Chile",
+      "institutionType": "Universidad",
+      "type": "Maestría",
+      "title": "Magíster en Salud Pública",
+      "area": "Salud",
+      "departments": [],
+      "modes": [],
+      "summary": "Posgrado en salud pública. Consulta el calendario y la documentación solicitada a postulantes internacionales.",
+      "url": "https://saludpublica.uchile.cl/postgrado/magister-en-salud-publica/postulaciones-2027"
+    },
+    {
+      "country": "Chile",
+      "institution": "Universidad de Chile",
+      "institutionType": "Universidad",
+      "type": "Doctorado",
+      "title": "Doctorado en Salud Pública",
+      "area": "Salud",
+      "departments": [],
+      "modes": [],
+      "summary": "Investigación en salud pública. La convocatoria contempla postulantes extranjeros con formación afín.",
+      "url": "https://medicina.uchile.cl/postgrado/doctorados/salud-publica"
+    },
+    {
+      "country": "Colombia",
+      "institution": "Universidad de los Andes",
+      "institutionType": "Universidad",
+      "type": "Maestría",
+      "title": "Maestría en Ingeniería Civil – Investigación",
+      "area": "Ingeniería y construcción",
+      "departments": [],
+      "modes": [
+        "Presencial"
+      ],
+      "summary": "Posgrado presencial en Bogotá orientado a la investigación en ingeniería civil.",
+      "url": "https://www.uniandes.edu.co/es/programas/maestria-en-ingenieria-civil-investigacion",
+      "admissionsUrl": "https://ingenieria.uniandes.edu.co/es/documentaci%C3%B3n-para-admisi%C3%B3n-al-programa"
+    },
+    {
+      "country": "Colombia",
+      "institution": "Universidad de los Andes",
+      "institutionType": "Universidad",
+      "type": "Doctorado",
+      "title": "Doctorado en Ingeniería",
+      "area": "Ingeniería y construcción",
+      "departments": [],
+      "modes": [
+        "Presencial"
+      ],
+      "summary": "Investigación doctoral presencial en Bogotá. Consulta la documentación y el proceso de selección.",
+      "url": "https://www.uniandes.edu.co/es/programas/doctorado-en-ingenieria",
+      "admissionsUrl": "https://doctorados.uniandes.edu.co/admisiones/"
+    },
+    {
+      "type": "Curso",
+      "title": "BIM para infraestructura vial con Autodesk Civil 3D",
+      "area": "Ingeniería y construcción",
+      "modes": [
+        "A distancia"
+      ],
+      "summary": "Modelado de infraestructura vial con Autodesk Civil 3D.",
+      "url": "https://www.labdcv.uni.edu.pe/civil-3d-basico-intermedio/",
+      "institution": "Universidad Nacional de Ingeniería",
+      "institutionType": "Universidad",
+      "departments": [],
+      "country": "Perú"
+    },
+    {
+      "type": "Curso",
+      "title": "AutoCAD 2D",
+      "area": "Ingeniería y construcción",
+      "modes": [
+        "A distancia"
+      ],
+      "summary": "Dibujo técnico y elaboración de planos en dos dimensiones con AutoCAD.",
+      "url": "https://educacioncontinua.pucp.edu.pe/cursos/autocad-2d-1/",
+      "institution": "Pontificia Universidad Católica del Perú",
+      "institutionType": "Universidad",
+      "departments": [],
+      "country": "Perú"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Capacíta-T · MTPE",
+      "summary": "Cursos gratuitos para el trabajo, oficios e idiomas.",
+      "url": "https://capacitacionlaboral.trabajo.gob.pe/cursos/"
+    },
+    {
+      "name": "ENAP · SERVIR",
+      "summary": "Cursos virtuales y convocatorias de gestión pública.",
+      "url": "https://www.gob.pe/cursosmooc"
+    },
+    {
+      "name": "OECE",
+      "summary": "Capacitaciones sobre contrataciones del Estado.",
+      "url": "https://www.gob.pe/10760-acceder-a-capacitaciones-en-contrataciones-del-estado-capacitaciones-gratuitas"
+    },
+    {
+      "name": "PROMPERÚ",
+      "summary": "Formación en exportación y turismo.",
+      "url": "https://aulavirtual.promperu.gob.pe/"
+    },
+    {
+      "name": "CENFOTUR",
+      "summary": "Cursos y talleres para el sector turístico.",
+      "url": "https://aprendeturismo.cenfotur.edu.pe/cursos-talleres"
+    },
+    {
+      "name": "SENCICO",
+      "summary": "Cursos técnicos de construcción y especialización.",
+      "url": "https://cursos.sencico.gob.pe/"
+    },
+    {
+      "name": "Tecsup",
+      "summary": "Educación continua técnica y tecnológica.",
+      "url": "https://www.tecsup.edu.pe/buscador-y-biblioteca/"
+    },
+    {
+      "name": "SENATI · CTTC",
+      "summary": "Programas de capacitación tecnológica.",
+      "url": "https://senaticttc.com/"
+    },
+    {
+      "name": "Cibertec",
+      "summary": "Cursos cortos de educación continua.",
+      "url": "https://educacioncontinua.cibertec.edu.pe/cursos-cortos/"
+    },
+    {
+      "name": "Sistemas UNI",
+      "summary": "Cursos de computación, datos y sistemas.",
+      "url": "https://www.sistemasuni.edu.pe/cursos"
+    },
+    {
+      "name": "PUCP",
+      "summary": "Cursos de educación continua y actualización profesional.",
+      "url": "https://educacioncontinua.pucp.edu.pe/tipo-de-actividad/cursos/"
+    },
+    {
+      "name": "UPC",
+      "summary": "Cursos y programas de especialización.",
+      "url": "https://educacioncontinua.upc.edu.pe/"
+    },
+    {
+      "name": "UTEC",
+      "summary": "Cursos y programas de especialización.",
+      "url": "https://posgrado.utec.edu.pe/cursos-y-programas"
+    },
+    {
+      "name": "Universidad de Piura",
+      "summary": "Cursos, programas, diplomados y maestrías.",
+      "url": "https://go.posgrado.udep.edu.pe/programas-academicos/"
+    },
+    {
+      "name": "Cámara de Comercio y Producción de Piura",
+      "summary": "Cursos, seminarios y capacitación empresarial.",
+      "url": "https://www.camcopiura.org.pe/template/capacitacion.php"
+    }
+  ]
+}
