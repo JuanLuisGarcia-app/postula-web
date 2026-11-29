@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""POSTULA - puente de Lima (v3).
+Recibe consultas solo desde el Worker postula-catalogo (por el túnel privado de Cloudflare, en 127.0.0.1)
+y las hace desde la IP fija de este servidor en Perú.
+- /careerjet : API de socios de Careerjet (la clave llega en cada consulta y no se guarda).
+- /estado    : páginas públicas de los portales de empleo del Estado (lista cerrada de dominios).
+No guarda claves ni datos personales y no registra las consultas."""
+import http.server, urllib.request, urllib.error, urllib.parse, socketserver, gzip
+
+DESTINOS = {"/careerjet": "https://search.api.careerjet.net/v4/query"}
+PERMITIDOS = {"locale_code", "keywords", "location", "page_size", "page", "sort", "user_ip", "user_agent", "contract_type", "work_hours", "radius", "offset"}
+SUFIJOS_ESTADO = ("servir.gob.pe", "empleosperu.gob.pe", "trabajo.gob.pe", "gob.pe")
+ARCHIVO_TP = "/var/lib/postula/talentoperu.json"
+ARCHIVO_PR = "/var/lib/postula/practicas.json"
+
+def dominio_estado(host):
+    return any(host == s or host.endswith("." + s) for s in SUFIJOS_ESTADO)
+UA = "POSTULA-puente/3.0 (+agregador de empleo; contacto via SERVIR/MTPE)"
+
+class Puente(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        return self.atender("GET", None)
+
+    def do_POST(self):
+        largo = int(self.headers.get("Content-Length") or 0)
+        return self.atender("POST", self.rfile.read(largo) if largo else b"")
+
+    def atender(self, metodo, cuerpo):
+        ruta, _, qs = self.path.partition("?")
+        if ruta == "/salud":
+            return self.responder(200, b'{"ok":true,"v":4}')
+        if ruta == "/practicas":
+            try:
+                with open(ARCHIVO_PR, "rb") as fh:
+                    return self.responder(200, fh.read())
+            except FileNotFoundError:
+                return self.responder(404, b'{"error":"todavia no hay lectura de practicas"}')
+        if ruta == "/talentoperu":
+            try:
+                with open(ARCHIVO_TP, "rb") as fh:
+                    return self.responder(200, fh.read())
+            except FileNotFoundError:
+                return self.responder(404, b'{"error":"todavia no hay lectura de Talento Peru"}')
+        if ruta == "/careerjet" and metodo == "GET":
+            params = [(k, v) for k, v in urllib.parse.parse_qsl(qs) if k in PERMITIDOS]
+            url = DESTINOS[ruta] + "?" + urllib.parse.urlencode(params)
+            cab = {"Accept": "application/json", "User-Agent": "POSTULA-puente/2.0"}
+            for h in ("Authorization", "Referer"):
+                if self.headers.get(h):
+                    cab[h] = self.headers[h]
+            return self.pedir(url, cab, None, "GET")
+        if ruta == "/estado":
+            url = dict(urllib.parse.parse_qsl(qs)).get("url", "")
+            host = urllib.parse.urlparse(url).hostname or ""
+            if not url.startswith("https://") or not dominio_estado(host):
+                return self.responder(403, b'{"error":"dominio no permitido"}')
+            cab = {"User-Agent": UA, "Accept": self.headers.get("Accept") or "text/html,application/json,*/*", "Accept-Language": "es-PE,es;q=0.9"}
+            if self.headers.get("Content-Type"):
+                cab["Content-Type"] = self.headers["Content-Type"]
+            return self.pedir(url, cab, cuerpo, metodo)
+        return self.responder(404, b'{"error":"no existe"}')
+
+    def pedir(self, url, cab, cuerpo, metodo):
+        cab["Accept-Encoding"] = "gzip"
+        try:
+            req = urllib.request.Request(url, data=cuerpo, headers=cab, method=metodo)
+            with urllib.request.urlopen(req, timeout=20) as r:
+                datos = r.read()
+                if r.headers.get("Content-Encoding") == "gzip":
+                    datos = gzip.decompress(datos)
+                return self.responder(r.status, datos, r.headers.get("Content-Type"))
+        except urllib.error.HTTPError as e:
+            return self.responder(e.code, e.read()[:4000])
+        except Exception as e:
+            return self.responder(502, ('{"error":"%s"}' % type(e).__name__).encode())
+
+    def responder(self, estado, cuerpo, tipo=None):
+        self.send_response(estado)
+        self.send_header("Content-Type", tipo or "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(cuerpo)))
+        self.end_headers()
+        self.wfile.write(cuerpo)
+
+    def log_message(self, *a):
+        pass  # no registrar consultas (pueden contener la IP del usuario)
+
+class Servidor(socketserver.ThreadingMixIn, http.server.HTTPServer):
+    daemon_threads = True
+
+if __name__ == "__main__":
+    Servidor(("127.0.0.1", 8787), Puente).serve_forever()
