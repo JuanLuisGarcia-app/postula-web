@@ -5,7 +5,7 @@ y las hace desde la IP fija de este servidor en Perú.
 - /careerjet : API de socios de Careerjet (la clave llega en cada consulta y no se guarda).
 - /estado    : páginas públicas de los portales de empleo del Estado (lista cerrada de dominios).
 No guarda claves ni datos personales y no registra las consultas."""
-import http.server, urllib.request, urllib.error, urllib.parse, socketserver, gzip
+import http.server, urllib.request, urllib.error, urllib.parse, socketserver, gzip, os, time, subprocess
 
 DESTINOS = {"/careerjet": "https://search.api.careerjet.net/v4/query"}
 PERMITIDOS = {"locale_code", "keywords", "location", "page_size", "page", "sort", "user_ip", "user_agent", "contract_type", "work_hours", "radius", "offset"}
@@ -28,7 +28,28 @@ class Puente(http.server.BaseHTTPRequestHandler):
     def atender(self, metodo, cuerpo):
         ruta, _, qs = self.path.partition("?")
         if ruta == "/salud":
-            return self.responder(200, b'{"ok":true,"v":4}')
+            return self.responder(200, b'{"ok":true,"v":5}')
+        if ruta == "/lectores":
+            import json as _j
+            info = {}
+            for n in ("talentoperu", "practicas"):
+                try:
+                    with open("/var/lib/postula/%s.estado.json" % n, encoding="utf-8") as fh:
+                        info[n] = _j.load(fh)
+                except Exception:
+                    info[n] = None
+                info[n + "_corriendo"] = os.path.exists("/var/lib/postula/%s.corriendo" % n)
+            return self.responder(200, _j.dumps(info, ensure_ascii=False).encode())
+        if ruta == "/relanzar":
+            n = dict(urllib.parse.parse_qsl(qs)).get("l", "")
+            if n not in ("talentoperu", "practicas"):
+                return self.responder(400, b'{"error":"lector desconocido"}')
+            marca = "/var/lib/postula/%s.corriendo" % n
+            if os.path.exists(marca) and time.time() - os.path.getmtime(marca) < 1800:
+                return self.responder(409, b'{"error":"ya se esta leyendo"}')
+            open(marca, "w").close()
+            subprocess.Popen(["/bin/sh", "-c", "/usr/bin/python3 /opt/postula/%s.py; rm -f %s" % (n, marca)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+            return self.responder(202, b'{"ok":true}')
         if ruta == "/practicas":
             try:
                 with open(ARCHIVO_PR, "rb") as fh:

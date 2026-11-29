@@ -111,5 +111,20 @@ def main():
     os.replace(tmp, SALIDA)
     print(f"Prácticas del Estado: {len(todas)} convocatorias en {paginas} de {total} páginas")
 
+def _estado(ok, **datos):
+    """Deja el resultado de la última lectura para que el puente lo informe (sin datos personales)."""
+    try:
+        os.makedirs(os.path.dirname(SALIDA), exist_ok=True)
+        with open("/var/lib/postula/practicas.estado.json", "w", encoding="utf-8") as fh:
+            json.dump({"ok": ok, "fecha": datetime.datetime.utcnow().isoformat() + "Z", **datos}, fh, ensure_ascii=False)
+    except Exception:
+        pass
+
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+        _estado(True)
+    except Exception as e:
+        import traceback
+        _estado(False, error=f"{type(e).__name__}: {e}"[:300], detalle=traceback.format_exc()[-1500:])
+        raise
