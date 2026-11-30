@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POSTULA · Importar seguimiento de fuentes</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="icono.svg">
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+  :root { --azul:#0B3A63; --borde:#d9e1ea; --suave:#f4f7fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color:#1b2733; background:var(--suave); }
+  header { background:#fff; border-bottom:1px solid var(--borde); padding:14px 20px; display:flex; align-items:center; gap:10px; }
+  header img { width:32px; height:32px; }
+  header a { color:var(--azul); text-decoration:none; font-weight:700; }
+  main { max-width:760px; margin:28px auto; padding:0 16px; }
+  .caja { background:#fff; border:1px solid var(--borde); border-radius:14px; padding:22px; margin-bottom:18px; }
+  h1 { font-size:1.35rem; margin:0 0 6px; color:var(--azul); }
+  p { line-height:1.5; }
+  .zona { border:2px dashed #9fb3c8; border-radius:12px; padding:34px 16px; text-align:center; cursor:pointer; background:#fafcfe; }
+  .zona.encima { border-color:var(--azul); background:#eef4fa; }
+  .zona strong { color:var(--azul); }
+  button { background:var(--azul); color:#fff; border:0; border-radius:10px; padding:11px 18px; font-size:1rem; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  .estado { margin-top:14px; font-weight:600; }
+  .error { color:#b42318; }
+  .ok { color:#067647; }
+  table { width:100%; border-collapse:collapse; margin-top:10px; font-size:.95rem; }
+  td { padding:7px 4px; border-bottom:1px solid #edf1f5; }
+  td:last-child { text-align:right; font-weight:600; }
+  .nota { font-size:.88rem; color:#5b6b7b; }
+</style>
+</head>
+<body>
+<header><img src="icono.svg" alt=""><a href="./">POSTULA</a><span class="nota">· Importar seguimiento de fuentes</span></header>
+<main>
+  <div class="caja">
+    <h1>Importar el Excel de seguimiento</h1>
+    <p>Arrastra aquí el archivo <em>POSTULA – Seguimiento de fuentes</em> (.xlsx). Se leen sus pestañas <strong>Fuentes</strong>, <strong>Prácticas</strong> y <strong>Preprofesionales</strong>:</p>
+    <ul class="nota">
+      <li>Las prácticas vigentes entran al catálogo y salen solas cuando vence su cierre (o a los 30 días si no tienen cierre).</li>
+      <li>De la pestaña Fuentes se agregan las bolsas de empresas que POSTULA sabe leer y se actualizan solas cada día. Las de portales excluidos (LinkedIn, Computrabajo, Bumeran, Indeed, Aira, Buk) no se agregan.</li>
+      <li>Puedes subir el mismo archivo varias veces: no se duplica nada.</li>
+    </ul>
+    <div id="sesion" class="estado">Comprobando tu sesión…</div>
+  </div>
+  <div class="caja" id="carga" hidden>
+    <label class="zona" id="zona"><input type="file" id="archivo" accept=".xlsx,.xls" hidden><strong>Elige el archivo</strong> o arrástralo aquí</label>
+    <div id="resumen" class="nota" style="margin-top:12px"></div>
+    <div style="margin-top:14px"><button id="importar" disabled>Importar a POSTULA</button></div>
+    <div id="resultado" class="estado"></div>
+  </div>
+  <div class="caja" id="ultima" hidden></div>
+</main>
+<script>
+const API = 'https://postula-catalogo.inversionesgeneralesakg.workers.dev';
+const c = window.POSTULA_CONFIG;
+const sb = window.supabase.createClient(c.url, c.anonKey);
+const $ = id => document.getElementById(id);
+let datos = null;
+
+async function api(ruta, opciones = {}) {
+  const { data } = await sb.auth.getSession();
+  const tk = data && data.session && data.session.access_token;
+  if (!tk) throw new Error('Inicia sesión en POSTULA primero.');
+  const r = await fetch(API + ruta, { method: opciones.method || 'GET', headers: { 'Authorization': 'Bearer ' + tk, 'Content-Type': 'application/json' }, body: opciones.body ? JSON.stringify(opciones.body) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || ('Error ' + r.status));
+  return j;
+}
+const sinTilde = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+
+function hoja(wb, nombre) {
+  const n = wb.SheetNames.find(x => sinTilde(x) === nombre);
+  if (!n) return [];
+  const filas = XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: null });
+  const iCab = filas.findIndex(f => f.some(v => /^enlace/i.test(String(v || ''))));
+  if (iCab < 0) return [];
+  const cab = filas[iCab].map(v => v == null ? null : String(v).trim());
+  const out = [];
+  for (const f of filas.slice(iCab + 1)) {
+    if (!f.some(v => v !== null && String(v).trim() !== '')) continue;
+    const o = {};
+    cab.forEach((h, i) => {
+      if (!h) return;
+      let v = f[i];
+      if (v instanceof Date) v = v.toISOString().slice(0, 10);
+      else if (typeof v === 'number' && /cierre|revisado|fecha/i.test(h) && v > 30000 && v < 80000) { const d = XLSX.SSF.parse_date_code(v); v = `${d.y}-${String(d.m).padStart(2, '0')}-${String(d.d).padStart(2, '0')}`; }
+      if (v !== null && v !== undefined) o[h] = v;
+    });
+    out.push(o);
+  }
+  return out;
+}
+
+async function leer(archivo) {
+  $('resultado').textContent = '';
+  const wb = XLSX.read(await archivo.arrayBuffer(), { cellDates: true });
+  datos = { fuentes: hoja(wb, 'fuentes'), practicas: hoja(wb, 'practicas'), preprofesionales: hoja(wb, 'preprofesionales') };
+  const total = datos.fuentes.length + datos.practicas.length + datos.preprofesionales.length;
+  $('resumen').textContent = total
+    ? `${archivo.name}: ${datos.fuentes.length} fuentes, ${datos.practicas.length} prácticas profesionales y ${datos.preprofesionales.length} preprofesionales.`
+    : 'No encontré las pestañas Fuentes, Prácticas o Preprofesionales en este archivo.';
+  $('importar').disabled = !total;
+}
+
+function pintar(r, caja, titulo) {
+  const filas = [
+    ['Prácticas que entraron o se actualizaron', r.avisos],
+    ['Prácticas omitidas (cerradas, sin enlace o de portales excluidos)', r.avisos_omitidos],
+    ['Prácticas vigentes en el catálogo ahora', r.en_catalogo],
+    ['Bolsas de empresas nuevas (se leen solas cada día)', r.fuentes_nuevas],
+    ['Bolsas que ya estaban', r.fuentes_ya_estaban],
+    ['Enlaces de portales excluidos', r.fuentes_excluidas],
+    ['Enlaces que POSTULA aún no sabe leer', r.fuentes_por_revisar]
+  ];
+  caja.innerHTML = `<h1 style="font-size:1.05rem">${titulo}</h1><table>${filas.map(([a, b]) => `<tr><td>${a}</td><td>${b ?? '—'}</td></tr>`).join('')}</table>` +
+    (r.dominios_por_revisar && r.dominios_por_revisar.length ? `<p class="nota">Sitios más frecuentes que aún no se leen: ${r.dominios_por_revisar.slice(0, 10).map(([d, n]) => `${d} (${n})`).join(', ')}.</p>` : '');
+}
+
+$('archivo').addEventListener('change', e => e.target.files[0] && leer(e.target.files[0]));
+const zona = $('zona');
+zona.addEventListener('dragover', e => { e.preventDefault(); zona.classList.add('encima'); });
+zona.addEventListener('dragleave', () => zona.classList.remove('encima'));
+zona.addEventListener('drop', e => { e.preventDefault(); zona.classList.remove('encima'); if (e.dataTransfer.files[0]) leer(e.dataTransfer.files[0]); });
+
+$('importar').addEventListener('click', async () => {
+  $('importar').disabled = true;
+  $('resultado').className = 'estado';
+  $('resultado').textContent = 'Importando… (puede tardar un minuto)';
+  try {
+    const r = await api('/yo/importar', { method: 'POST', body: datos });
+    $('resultado').className = 'estado ok';
+    $('resultado').textContent = 'Listo. El catálogo ya está actualizado.';
+    $('ultima').hidden = false;
+    pintar(r, $('ultima'), 'Resultado de esta importación');
+  } catch (e) {
+    $('resultado').className = 'estado error';
+    $('resultado').textContent = e.message;
+    $('importar').disabled = false;
+  }
+});
+
+(async () => {
+  try {
+    const r = await api('/yo/importar');
+    if (!r.admin) { $('sesion').className = 'estado error'; $('sesion').textContent = 'Esta página es solo para el administrador de POSTULA.'; return; }
+    $('sesion').className = 'estado ok';
+    $('sesion').textContent = 'Sesión de administrador activa.';
+    $('carga').hidden = false;
+    if (r.ultima) { $('ultima').hidden = false; pintar(r.ultima, $('ultima'), 'Última importación: ' + new Date(r.ultima.fecha).toLocaleString('es-PE', { timeZone: 'America/Lima' })); }
+  } catch (e) {
+    $('sesion').className = 'estado error';
+    $('sesion').innerHTML = e.message + ' <a href="./">Ir a POSTULA</a>';
+  }
+})();
+</script>
+</body>
+</html>
