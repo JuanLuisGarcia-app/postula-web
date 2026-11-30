@@ -2222,18 +2222,24 @@ async function load(search) {
       if (!(data.ofertas || []).length) t.total = t.offset;
       return data.ofertas || [];
     }));
+    // Europa: además de lo guardado, búsqueda en vivo en EURES (todas las vacantes del país)
+    const v = search.vivo;
+    const vivas = v && v.offset < v.total ? await getJson('/eures?' + new URLSearchParams({ pais: window.POSTULA_PAIS, q: v.q, departamento: search.department || '', pagina: String(v.pagina), idioma: window.POSTULA_IDIOMA || 'es' }), search.ctrl.signal)
+      .then(d => { v.total = Number(d.total) || 0; v.pagina++; v.offset += (d.ofertas || []).length; if (!(d.ofertas || []).length) v.total = v.offset; return d.ofertas || []; })
+      .catch(e => { if (e.name === 'AbortError') throw e; v.total = v.offset; return []; }) : [];
     if (search !== active) return;
     const frag = document.createDocumentFragment();
-    for (const o of pages.flat()) {
-      if (search.seen.has(o.id)) continue;
+    for (const o of pages.flat().concat(vivas)) {
+      if (search.seen.has(o.id) || (o.enlace && search.seenUrl.has(o.enlace))) continue;
       search.seen.add(o.id);
+      if (o.enlace) search.seenUrl.add(o.enlace);
       frag.append(card(o));
     }
     results.append(frag);
-    const left = search.terms.reduce((s, t) => s + Math.max(0, t.total - t.offset), 0);
+    const left = search.terms.reduce((s, t) => s + Math.max(0, t.total - t.offset), 0) + (search.vivo ? Math.max(0, search.vivo.total - search.vivo.offset) : 0);
     more.hidden = left <= 0;
     more.textContent = 'Ver más vacantes (' + left + ' más)';
-    globalThis.postulaCatalogoTotal = search.terms.reduce((s, t) => s + (t.total || 0), 0);
+    globalThis.postulaCatalogoTotal = search.terms.reduce((s, t) => s + (t.total || 0), 0) + (search.vivo ? search.vivo.total || 0 : 0);
     globalThis.postulaCatalogoAprox = search.terms.length > 1;
     document.dispatchEvent(new CustomEvent('postula:catalogo-total'));
     status.dataset.state = search.seen.size ? 'results' : 'empty';
@@ -2250,6 +2256,8 @@ document.addEventListener('postula:buscar', event => {
   if (!globalThis.postulaValidQuery(keywords)) { active = null; status.dataset.state = 'empty'; more.hidden = true; return; }
   const words = keywords ? (globalThis.postulaSearchTerms?.(keywords) || [keywords]) : [''];
   active = { department, area: areaSelect.value, tipo: tipoSelect.value, sector: el('fsector')?.value || '', seen: new Set(), ctrl: new AbortController(), terms: [...new Set(words)].map(q => ({ q, offset: 0, total: Infinity })) };
+  active.seenUrl = new Set();
+  if ((window.POSTULA_EUROPA || []).includes(window.POSTULA_PAIS) && !tipoSelect.value && !areaSelect.value) active.vivo = { q: keywords, pagina: 1, offset: 0, total: Infinity };
   load(active);
 });
 more.addEventListener('click', () => { if (active && status.dataset.state !== 'loading') load(active); });
