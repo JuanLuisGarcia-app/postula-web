@@ -718,11 +718,11 @@ html[data-europa] .postula-no-europa { display:none !important; }
 </section>
 <section id="premium" class="panel hidden" aria-labelledby="premium-titulo">
  <h2 id="premium-titulo">POSTULA Premium</h2>
- <p>Deja que POSTULA trabaje por ti: te avisamos apenas sale una vacante tuya y no se te pasa ningún cierre ni resultado del Estado.</p>
+ <p>Postula mejor y antes que los demás: sabes qué tanto encajas en cada vacante, envías un CV y una carta hechos para ese puesto, practicas la entrevista y te avisamos apenas sale una vacante tuya.</p>
  <div id="premium-estado" class="note"><p class="muted">Inicia sesión para ver tu plan. Al crear tu cuenta tienes 7 días de Premium gratis, sin tarjeta.</p></div>
  <div class="premium-tabla">
-  <div class="premium-col"><h3>Gratis</h3><ul><li>Buscar vacantes sin límite</li><li>Guardar vacantes y anotar entrevistas</li><li>Mejorar tu CV y practicar entrevistas</li><li>Formación y becas</li><li>1 alerta de vacantes</li></ul></div>
-  <div class="premium-col premium-destacado"><h3>⭐ Premium</h3><ul><li>Todo lo del plan gratis</li><li><strong>Alertas ilimitadas</strong> (una por cada puesto o región)</li><li><strong>Seguimiento de convocatorias del Estado</strong>: aviso el día antes del cierre y cuando publican resultados</li><li>Resumen diario de vacantes nuevas</li></ul></div>
+  <div class="premium-col"><h3>Gratis</h3><ul><li>Buscar vacantes sin límite</li><li>Guardar vacantes y anotar entrevistas</li><li>Mejorar el formato de tu CV</li><li>Formación y becas</li><li>1 alerta, con un resumen al día</li><li>Probar una vez cada herramienta con IA</li></ul></div>
+  <div class="premium-col premium-destacado"><h3>⭐ Premium</h3><ul><li>Todo lo del plan gratis</li><li><strong>📊 % de compatibilidad</strong> de tu CV con cada vacante y qué te falta</li><li><strong>📝 CV y carta a la medida</strong> de cada vacante, en un clic</li><li><strong>🎤 Simulador de entrevista</strong>: preguntas del puesto y corrección de tus respuestas</li><li><strong>⚡ Alertas inmediatas</strong>: te avisamos apenas sale la vacante, para postular primero</li><li><strong>Alertas ilimitadas</strong> (una por cada puesto o región)</li><li><strong>Seguimiento de convocatorias del Estado</strong>: aviso el día antes del cierre y cuando publican resultados</li></ul></div>
  </div>
  <div id="premium-planes" class="premium-planes">
   <button type="button" class="premium-plan" data-plan="mensual"><strong>Mensual</strong><span class="premium-precio">S/ 9.90</span><small>al mes</small></button>
@@ -2687,7 +2687,7 @@ async function cargarPremium(pagoId) {
     else if (s.prueba) t = '⭐ <strong>Prueba gratis de Premium</strong>: te quedan ' + s.dias_restantes + ' día' + (s.dias_restantes === 1 ? '' : 's') + ' (hasta el ' + fechaCorta(s.hasta) + '). Elige un plan para no perder tus alertas.';
     else if (s.premium) t = '⭐ <strong>Eres Premium</strong> hasta el ' + fechaCorta(s.hasta) + '. Si renuevas antes, los días se suman.';
     else if (s.confirmar_correo) t = 'Confirma tu correo para activar tus 7 días de Premium gratis.';
-    else t = 'Estás en el <strong>plan gratis</strong> (1 alerta). ' + (s.prueba_usada ? 'Tu prueba gratis ya terminó. ' : '') + 'Elige un plan para tener alertas ilimitadas y el seguimiento de convocatorias.';
+    else t = 'Estás en el <strong>plan gratis</strong> (1 alerta con resumen diario). ' + (s.prueba_usada ? 'Tu prueba gratis ya terminó. ' : '') + 'Elige un plan para tener compatibilidad, CV y carta a la medida, simulador de entrevista y alertas inmediatas e ilimitadas.';
     caja.innerHTML = '<p>' + t + '</p>';
   } catch (e) { caja.innerHTML = '<p class="muted">' + clean(e.message) + '</p>'; }
 }
@@ -3070,5 +3070,194 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 var s=function(id,v){var el=document.getElementById(id);if(el&&v!==undefined){el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}));}};
 s('ftexto',a.dataset.q||'');s('fdepto',a.dataset.d||'Todos');s('ftipo',a.dataset.t||'');s('fsector',a.dataset.s||'');
 var b=document.getElementById('buscar');if(b)b.click();});
+</script>
+<script id="postula-ia">
+(() => {
+'use strict';
+const API = 'https://postula-catalogo.inversionesgeneralesakg.workers.dev';
+const CV_KEY = 'postula_cv';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sesion = () => (typeof client !== 'undefined' && client && typeof user !== 'undefined' && user) ? client : null;
+const irA = t => { cerrar(); if (typeof tab === 'function') tab(t); };
+
+// --- el CV se guarda solo en este navegador ---
+const leerCv = () => { try { return localStorage.getItem(CV_KEY) || ''; } catch (e) { return ''; } };
+document.addEventListener('input', e => { if (e.target.id === 'cv-editor') { try { localStorage.setItem(CV_KEY, e.target.value.slice(0, 12000)); } catch (x) {} } });
+const ed = document.getElementById('cv-editor');
+if (ed) {
+  if (!ed.value && leerCv()) { ed.value = leerCv(); ed.dispatchEvent(new Event('input', { bubbles: true })); }
+  setInterval(() => { if (ed.value && ed.value !== leerCv()) { try { localStorage.setItem(CV_KEY, ed.value.slice(0, 12000)); } catch (x) {} } }, 3000);
+}
+const cvTexto = () => (document.getElementById('cv-editor')?.value || leerCv() || '').trim();
+
+const st = document.createElement('style');
+st.textContent = `
+.ia-btn{margin-top:8px;background:#FEF3DC;color:#5A3600;border:1px solid #F5C26B;font-weight:700}
+.ia-btn:hover{background:#FCE7BE}
+#ia-dialogo{width:min(760px,96vw);max-height:92vh;border:0;border-radius:18px;padding:0;box-shadow:0 24px 60px rgba(3,20,40,.35);color:#0B3A63}
+#ia-dialogo::backdrop{background:rgba(8,26,57,.55)}
+.ia-cab{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:18px 20px 10px;border-bottom:1px solid #E1E8F1;position:sticky;top:0;background:#fff;z-index:1}
+.ia-cab h2{margin:0;font-size:1.15rem}.ia-cab p{margin:4px 0 0;color:#4A5A6E;font-size:.92rem}
+.ia-cerrar{background:none;border:0;font-size:1.6rem;line-height:1;color:#4A5A6E;cursor:pointer;padding:0 4px}
+.ia-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:12px 20px 0}
+.ia-tabs button{background:#F2F5FA;color:#0B3A63;border:1px solid #E1E8F1;border-radius:999px;padding:8px 14px;font-weight:600}
+.ia-tabs button[aria-selected=true]{background:#0B3A63;color:#fff;border-color:#0B3A63}
+.ia-cuerpo{padding:16px 20px 22px}
+.ia-cuerpo textarea{width:100%;box-sizing:border-box}
+.ia-nota{background:#F2F5FA;border-radius:12px;padding:10px 12px;font-size:.92rem;color:#4A5A6E}
+.ia-puntaje{display:flex;align-items:center;gap:16px;margin:6px 0 12px}
+.ia-circulo{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;color:#fff;flex:none}
+.ia-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.ia-col ul{margin:6px 0 0;padding-left:20px}
+.ia-caja{border:1px solid #E1E8F1;border-radius:14px;padding:12px 14px}
+.ia-pre{white-space:pre-wrap;font-family:inherit;background:#F8FAFD;border:1px solid #E1E8F1;border-radius:12px;padding:12px;max-height:340px;overflow:auto;margin:6px 0}
+.ia-pq{border:1px solid #E1E8F1;border-radius:14px;padding:12px 14px;margin:10px 0}
+.ia-pq h4{margin:0 0 4px}.ia-pq details{margin:6px 0;color:#4A5A6E}
+.ia-cargando{display:flex;gap:10px;align-items:center;color:#4A5A6E}
+.ia-cargando:before{content:"";width:18px;height:18px;border-radius:50%;border:3px solid #E1E8F1;border-top-color:#F5A524;animation:iagira 0.9s linear infinite}
+@keyframes iagira{to{transform:rotate(360deg)}}
+.ia-premium{background:#0B3A63;color:#fff;border-radius:14px;padding:14px 16px;margin-top:12px}
+.ia-premium button{background:#F5A524;color:#1B1300;border:0;font-weight:700;margin-top:8px}
+`;
+document.head.append(st);
+
+// --- botón en cada vacante ---
+function marcar(root) {
+  (root.querySelectorAll ? root : document).querySelectorAll('article.job:not([data-ia])').forEach(a => {
+    a.dataset.ia = '1';
+    if (!a.querySelector('h3')) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ia-btn'; b.textContent = '✨ Prepárate para esta vacante';
+    b.title = 'Compatibilidad con tu CV, CV y carta a la medida, y simulador de entrevista';
+    a.append(b);
+  });
+}
+new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) marcar(n.matches && n.matches('article.job') ? n.parentNode || n : n); }).observe(document.body, { childList: true, subtree: true });
+marcar(document);
+
+// --- diálogo ---
+const dlg = document.createElement('dialog');
+dlg.id = 'ia-dialogo';
+dlg.innerHTML = `<div class="ia-cab"><div><h2 id="ia-titulo"></h2><p id="ia-sub"></p></div><button type="button" class="ia-cerrar" aria-label="Cerrar">×</button></div>
+<div class="ia-tabs" role="tablist">
+ <button type="button" role="tab" data-ia-tab="compat">📊 Compatibilidad</button>
+ <button type="button" role="tab" data-ia-tab="cv">📝 CV y carta a la medida</button>
+ <button type="button" role="tab" data-ia-tab="entrevista">🎤 Simulador de entrevista</button>
+</div>
+<div class="ia-cuerpo"><div id="ia-panel"></div>
+<details style="margin-top:14px"><summary>¿Tienes el texto completo del aviso? Pégalo para un resultado más exacto (opcional)</summary>
+<textarea id="ia-desc" rows="5" maxlength="6000" placeholder="Pega aquí los requisitos y funciones del aviso"></textarea></details></div>`;
+document.body.append(dlg);
+const panel = dlg.querySelector('#ia-panel');
+function cerrar() { if (dlg.open) dlg.close(); }
+dlg.querySelector('.ia-cerrar').onclick = cerrar;
+dlg.addEventListener('click', e => { if (e.target === dlg) cerrar(); });
+
+let oferta = null, pestaña = 'compat';
+const cache = {};
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('.ia-btn'); if (!b) return;
+  const a = b.closest('article.job');
+  const link = a.querySelector('a.postula-apply-link, a[href^="http"]');
+  const sub = a.querySelector('p.muted')?.textContent || '';
+  oferta = { id: a.dataset.catalogId || '', puesto: a.querySelector('h3').textContent.trim(), empresa: a.dataset.company || sub.split(' · ')[0] || '', lugar: a.dataset.location || '', enlace: link ? link.href : '' };
+  dlg.querySelector('#ia-titulo').textContent = oferta.puesto;
+  dlg.querySelector('#ia-sub').textContent = [oferta.empresa, oferta.lugar].filter(Boolean).join(' · ');
+  dlg.querySelector('#ia-desc').value = '';
+  mostrar('compat');
+  dlg.showModal();
+});
+dlg.querySelectorAll('[data-ia-tab]').forEach(t => t.onclick = () => mostrar(t.dataset.iaTab));
+
+async function token() {
+  const c = sesion(); if (!c) return null;
+  const { data } = await c.auth.getSession(); let s = data?.session;
+  if (s && s.expires_at * 1000 < Date.now() + 60e3) { const r = await c.auth.refreshSession().catch(() => null); s = r?.data?.session || s; }
+  return s?.access_token || null;
+}
+async function pedir(cuerpo) {
+  const t = await token();
+  if (!t) { const e = new Error('Inicia sesión o crea tu cuenta gratis para usar esta herramienta.'); e.login = true; throw e; }
+  const r = await fetch(API + '/yo/ia', { method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ ...cuerpo, idioma: window.POSTULA_IDIOMA || 'es' }) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(d.error || ('Error ' + r.status)); e.premium = !!d.premium_requerido; e.falta_cv = !!d.falta_cv; e.login = r.status === 401; throw e; }
+  return d;
+}
+function error(e, dest) {
+  let h = '<p class="ia-nota">' + esc(e.message) + '</p>';
+  if (e.login) h += '<p><button type="button" data-ia-ir="cuenta">Ingresar o crear cuenta</button></p>';
+  if (e.falta_cv) h += '<p><button type="button" data-ia-ir="cv">Ir a «Mejorar mi CV»</button></p>';
+  if (e.premium) h += '<div class="ia-premium"><strong>⭐ Hazte Premium desde S/ 6.58 al mes</strong><br>Compatibilidad, CV y carta a la medida y simulador de entrevista en todas las vacantes, y alertas apenas salen.<br><button type="button" data-ia-ir="premium">Ver planes Premium</button></div>';
+  (dest || panel).innerHTML = h;
+}
+dlg.addEventListener('click', e => { const b = e.target.closest('[data-ia-ir]'); if (b) irA(b.dataset.iaIr); });
+const restante = d => d.premium ? '' : '<p class="fine">Prueba gratis: ' + (d.gratis_restantes > 0 ? 'te queda' + (d.gratis_restantes === 1 ? ' 1 uso' : 'n ' + d.gratis_restantes + ' usos') + ' de esta herramienta.' : 'este fue tu último uso gratis de esta herramienta. <a href="#" data-ia-ir="premium">Ver Premium</a>') + '</p>';
+const copiar = (txt, b) => { navigator.clipboard?.writeText(txt).then(() => { const o = b.textContent; b.textContent = '¡Copiado!'; setTimeout(() => b.textContent = o, 1500); }); };
+
+const INTRO = {
+  compat: ['📊 ¿Qué tanto encajas en esta vacante?', 'Comparamos tu CV con el aviso y te decimos tu porcentaje, tus puntos fuertes y lo que te falta.', 'Ver mi compatibilidad'],
+  cv: ['📝 Tu CV y tu carta, hechos para esta vacante', 'Reordenamos y reescribimos tu CV para destacar lo que pide el aviso, sin inventar nada, y te escribimos una carta de presentación.', 'Adaptar mi CV y escribir la carta'],
+  entrevista: ['🎤 Practica la entrevista de este puesto', 'Te damos las preguntas más probables, por qué las hacen y cómo responderlas. Escribe tus respuestas y te las corregimos.', 'Preparar mi entrevista']
+};
+function mostrar(t) {
+  pestaña = t;
+  dlg.querySelectorAll('[data-ia-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.iaTab === t));
+  const k = t + ':' + (oferta?.id || oferta?.puesto);
+  if (cache[k]) { panel.innerHTML = cache[k]; return; }
+  const [tit, txt, btn] = INTRO[t];
+  const sinCv = t !== 'entrevista' && cvTexto().length < 200;
+  panel.innerHTML = '<h3 style="margin:0 0 6px">' + tit + '</h3><p>' + txt + '</p>' +
+    (sinCv ? '<p class="ia-nota">Para esto necesitamos tu CV. Cárgalo o pégalo una vez en «Mejorar mi CV» y queda guardado solo en este dispositivo.</p><p><button type="button" data-ia-ir="cv">Cargar mi CV</button></p>'
+           : '<p><button type="button" id="ia-correr">' + btn + '</button></p><p class="fine">Tu CV se usa solo para generar esta respuesta y no lo guardamos en nuestros servidores.</p>');
+  const c = panel.querySelector('#ia-correr'); if (c) c.onclick = () => correr(t, k);
+}
+async function correr(t, k) {
+  panel.innerHTML = '<p class="ia-cargando">' + (t === 'cv' ? 'Escribiendo tu CV y tu carta… (puede tardar unos 30 segundos)' : 'Analizando la vacante…') + '</p>';
+  const desc = dlg.querySelector('#ia-desc').value.trim();
+  try {
+    const d = await pedir({ accion: t, oferta, cv: cvTexto(), descripcion: desc });
+    let h = '';
+    if (t === 'compat') {
+      const col = d.puntaje >= 70 ? '#1F9D6B' : d.puntaje >= 45 ? '#E08A00' : '#C62828';
+      h = '<div class="ia-puntaje"><div class="ia-circulo" style="background:' + col + '">' + d.puntaje + '%</div><div><strong>' + (d.puntaje >= 70 ? 'Buen encaje: postula' : d.puntaje >= 45 ? 'Encaje medio: refuerza tu CV antes' : 'Encaje bajo para este aviso') + '</strong><p style="margin:4px 0 0">' + esc(d.resumen) + '</p></div></div>' +
+        '<div class="ia-col"><div class="ia-caja"><strong>✅ Lo que ya tienes</strong><ul>' + d.coincide.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div><div class="ia-caja"><strong>⚠️ Lo que no se ve en tu CV</strong><ul>' + d.falta.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div></div>' +
+        (d.consejo ? '<p class="ia-nota" style="margin-top:12px">💡 ' + esc(d.consejo) + '</p>' : '') +
+        (d.con_descripcion ? '' : '<p class="fine">No pudimos leer el aviso completo; el resultado se basa en el puesto. Pega el texto del aviso abajo para afinarlo.</p>') +
+        '<p><button type="button" data-ia-tab-ir="cv">📝 Adaptar mi CV a esta vacante</button></p>';
+    } else if (t === 'cv') {
+      h = '<h3 style="margin:0">Tu CV para esta vacante</h3><pre class="ia-pre" id="ia-cv-res">' + esc(d.cv) + '</pre><p><button type="button" class="secondary" data-ia-copiar="ia-cv-res">Copiar CV</button> <button type="button" class="secondary" id="ia-usar-cv">Abrirlo en el editor para descargar</button></p>' +
+        (d.carta ? '<h3 style="margin:14px 0 0">Carta de presentación</h3><pre class="ia-pre" id="ia-carta-res">' + esc(d.carta) + '</pre><p><button type="button" class="secondary" data-ia-copiar="ia-carta-res">Copiar carta</button></p>' : '') +
+        (d.notas && d.notas.length ? '<div class="ia-nota"><strong>Revisa antes de enviar:</strong><ul>' + d.notas.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' : '') +
+        '<p class="fine">Lee todo antes de enviarlo y corrige lo que no sea exacto.</p>';
+    } else {
+      h = '<h3 style="margin:0 0 4px">Preguntas probables</h3><p class="fine">Escribe tu respuesta como la dirías en la entrevista y pulsa «Corregir».</p>' +
+        d.preguntas.map((p, i) => '<div class="ia-pq"><h4>' + (i + 1) + '. ' + esc(p.pregunta) + '</h4><details><summary>Por qué la hacen y cómo responder</summary><p>' + esc(p.por_que) + '</p><p>💡 ' + esc(p.consejo) + '</p></details>' +
+          '<textarea rows="3" maxlength="3000" placeholder="Tu respuesta"></textarea><p><button type="button" class="secondary" data-ia-corregir="' + i + '">Corregir mi respuesta</button></p><div class="ia-corr"></div></div>').join('');
+      dlg._preguntas = d.preguntas;
+    }
+    h += restante(d);
+    panel.innerHTML = h;
+    cache[k] = h;
+  } catch (e) { error(e); }
+}
+dlg.addEventListener('click', async e => {
+  const ir = e.target.closest('[data-ia-tab-ir]'); if (ir) { mostrar(ir.dataset.iaTabIr); return; }
+  const cp = e.target.closest('[data-ia-copiar]'); if (cp) { copiar(document.getElementById(cp.dataset.iaCopiar).textContent, cp); return; }
+  if (e.target.id === 'ia-usar-cv') { const ed = document.getElementById('cv-editor'); if (ed) { ed.value = document.getElementById('ia-cv-res').textContent; ed.dispatchEvent(new Event('input', { bubbles: true })); } irA('cv'); return; }
+  const cr = e.target.closest('[data-ia-corregir]'); if (!cr) return;
+  const caja = cr.closest('.ia-pq'), dest = caja.querySelector('.ia-corr'), resp = caja.querySelector('textarea').value.trim();
+  const p = (dlg._preguntas || [])[+cr.dataset.iaCorregir];
+  dest.innerHTML = '<p class="ia-cargando">Corrigiendo…</p>'; cr.disabled = true;
+  try {
+    const d = await pedir({ accion: 'corregir', oferta, pregunta: p ? p.pregunta : '', respuesta: resp });
+    dest.innerHTML = '<div class="ia-caja"><strong>Nota: ' + d.nota + '/10</strong>' +
+      (d.bien.length ? '<p style="margin:6px 0 0">✅ ' + d.bien.map(esc).join('<br>✅ ') + '</p>' : '') +
+      (d.mejorar.length ? '<p style="margin:6px 0 0">🔧 ' + d.mejorar.map(esc).join('<br>🔧 ') + '</p>' : '') +
+      (d.ejemplo ? '<p style="margin:8px 0 0"><strong>Así podrías decirlo:</strong></p><p class="ia-pre">' + esc(d.ejemplo) + '</p>' : '') + '</div>' + restante(d);
+  } catch (x) { error(x, dest); }
+  cr.disabled = false;
+});
+})();
 </script>
 </body></html>
