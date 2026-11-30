@@ -3171,6 +3171,12 @@ st.textContent = `
 @keyframes iagira{to{transform:rotate(360deg)}}
 .ia-premium{background:#0B3A63;color:#fff;border-radius:14px;padding:14px 16px;margin-top:12px}
 .ia-premium button{background:#F5A524;color:#1B1300;border:0;font-weight:700;margin-top:8px}
+.vacancy-detalle{margin-top:10px;border-top:1px solid #E1E8F1;padding-top:8px}
+.vacancy-detalle>summary{cursor:pointer;font-weight:700;color:#0B3A63;padding:4px 0}
+.det-cuerpo{padding:6px 0 4px}.det-cuerpo p{margin:6px 0}
+.det-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.det-chips span{background:#F2F5FA;border:1px solid #E1E8F1;border-radius:999px;padding:4px 10px;font-size:.88rem}
+.det-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 18px}.det-cols h4{margin:8px 0 2px;font-size:.95rem}.det-cols ul{margin:0;padding-left:20px}
+.det-pie{font-size:.82rem;color:#5B6B7C;margin-top:8px}
 `;
 document.head.append(st);
 
@@ -3183,8 +3189,52 @@ function marcar(root) {
     b.type = 'button'; b.className = 'ia-btn'; b.textContent = '✨ Prepárate para esta vacante';
     b.title = 'Compatibilidad con tu CV, CV y carta a la medida, y simulador de entrevista';
     a.append(b);
+    const id = a.dataset.catalogId || '';
+    if (id && !/-eures-/.test(id) && !a.querySelector('.vacancy-detalle')) {
+      const d = document.createElement('details');
+      d.className = 'vacancy-detalle'; d.dataset.detId = id;
+      d.innerHTML = '<summary>📄 Ver detalles del aviso</summary><div class="det-cuerpo"></div>';
+      const ref = a.querySelector('.vacancy-training, .vacancy-interview, [data-save-vacancy]');
+      ref ? a.insertBefore(d, ref) : a.append(d);
+    }
+  });
+  restaurarDetalles();
+}
+const detCache = new Map(), detAbiertos = new Set();
+function pintarDetalle(d, r) {
+  const caja = d.querySelector('.det-cuerpo'); if (!caja) return;
+  const lk = r.enlace ? '<a href="' + esc(r.enlace) + '" target="_blank" rel="noopener">Ver el aviso original' + (r.fuente ? ' en ' + esc(r.fuente) : '') + ' ↗</a>' : '';
+  if (!r.disponible) { caja.innerHTML = '<p class="muted">No pudimos leer el detalle de este aviso desde aquí. ' + lk + '</p>'; return; }
+  const chip = (ic, v) => v ? '<span>' + ic + ' ' + esc(v) + '</span>' : '';
+  const lista = (tit, xs) => xs && xs.length ? '<div><h4>' + tit + '</h4><ul>' + xs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' : '';
+  caja.innerHTML = (r.resumen ? '<p>' + esc(r.resumen) + '</p>' : '') +
+    '<div class="det-chips">' + chip('💰', r.sueldo) + chip('🕒', r.horario) + chip('📍', r.modalidad) + chip('📄', r.contrato) + chip('⏳ Cierra:', r.cierre) + '</div>' +
+    '<div class="det-cols">' + lista('Qué harás', r.funciones) + lista('Qué piden', r.requisitos) + lista('Beneficios', r.beneficios) + '</div>' +
+    (r.como_postular ? '<p><strong>Cómo postular:</strong> ' + esc(r.como_postular) + '</p>' : '') +
+    '<p class="det-pie">Resumen hecho con IA a partir del aviso publicado. Revisa los datos en el aviso original antes de postular. ' + lk + '</p>';
+}
+async function cargarDetalle(d) {
+  const id = d.dataset.detId; if (!id) return;
+  if (detCache.has(id)) return pintarDetalle(d, detCache.get(id));
+  if (d.dataset.cargando) return;
+  d.dataset.cargando = '1';
+  d.querySelector('.det-cuerpo').innerHTML = '<p class="ia-cargando">Leyendo el aviso… (la primera vez puede tardar unos segundos)</p>';
+  try {
+    const r = await (await fetch(API + '/detalle?id=' + encodeURIComponent(id))).json();
+    if (r.disponible !== undefined) detCache.set(id, r);
+    document.querySelectorAll('details.vacancy-detalle[data-det-id="' + CSS.escape(id) + '"]').forEach(x => { if (x.open) pintarDetalle(x, r); });
+  } catch (e) { d.querySelector('.det-cuerpo').innerHTML = '<p class="muted">No se pudo cargar. Cierra y vuelve a abrir para reintentar.</p>'; }
+  delete d.dataset.cargando;
+}
+function restaurarDetalles() {
+  document.querySelectorAll('#postula-results-cards details.vacancy-detalle').forEach(d => {
+    if (detAbiertos.has(d.dataset.detId) && !d.open) { d.open = true; if (detCache.has(d.dataset.detId)) pintarDetalle(d, detCache.get(d.dataset.detId)); }
   });
 }
+document.addEventListener('toggle', e => {
+  const d = e.target; if (!d.matches || !d.matches('details.vacancy-detalle')) return;
+  if (d.open) { detAbiertos.add(d.dataset.detId); cargarDetalle(d); } else detAbiertos.delete(d.dataset.detId);
+}, true);
 new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) marcar(n.matches && n.matches('article.job') ? n.parentNode || n : n); }).observe(document.body, { childList: true, subtree: true });
 marcar(document);
 
@@ -3312,5 +3362,17 @@ dlg.addEventListener('click', async e => {
   cr.disabled = false;
 });
 })();
+</script>
+<script type="module" id="postula-formacion-vacia">
+import { relatedTraining, trainingCatalog } from './postula-formacion.mjs';
+const leer = trainingCatalog(fetch);
+let t = null;
+async function revisar() {
+  const ds = document.querySelectorAll('details.vacancy-training:not([data-revisado])'); if (!ds.length) return;
+  let programas; try { programas = await leer(); } catch (e) { return; }
+  ds.forEach(d => { d.dataset.revisado = '1'; if (!relatedTraining(programas, d.dataset.title || '', d.dataset.requirements || '').length) d.hidden = true; });
+}
+new MutationObserver(() => { if (!t) t = setTimeout(() => { t = null; revisar(); }, 150); }).observe(document.body, { childList: true, subtree: true });
+revisar();
 </script>
 </body></html>
