@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""POSTULA - puente de Lima (v3).
+"""POSTULA - puente de Lima (v6).
 Recibe consultas solo desde el Worker postula-catalogo (por el túnel privado de Cloudflare, en 127.0.0.1)
 y las hace desde la IP fija de este servidor en Perú.
 - /careerjet : API de socios de Careerjet (la clave llega en cada consulta y no se guarda).
 - /estado    : páginas públicas de los portales de empleo del Estado (lista cerrada de dominios).
+- /empresa   : API pública de empleos de empresas que solo responden desde el Perú (lista cerrada).
 No guarda claves ni datos personales y no registra las consultas."""
 import http.server, urllib.request, urllib.error, urllib.parse, socketserver, gzip, os, time, subprocess
 
 DESTINOS = {"/careerjet": "https://search.api.careerjet.net/v4/query"}
 PERMITIDOS = {"locale_code", "keywords", "location", "page_size", "page", "sort", "user_ip", "user_agent", "contract_type", "work_hours", "radius", "offset"}
 SUFIJOS_ESTADO = ("servir.gob.pe", "empleosperu.gob.pe", "trabajo.gob.pe", "gob.pe")
+# Portales de empleo de empresas que no responden fuera del Perú (lista cerrada: host -> ruta permitida)
+EMPRESAS = {"egjl.fa.us6.oraclecloud.com": "/hcmRestApi/resources/latest/recruitingCEJobRequisitions"}
 ARCHIVO_TP = "/var/lib/postula/talentoperu.json"
 ARCHIVO_PR = "/var/lib/postula/practicas.json"
 
@@ -28,7 +31,7 @@ class Puente(http.server.BaseHTTPRequestHandler):
     def atender(self, metodo, cuerpo):
         ruta, _, qs = self.path.partition("?")
         if ruta == "/salud":
-            return self.responder(200, b'{"ok":true,"v":5}')
+            return self.responder(200, b'{"ok":true,"v":6}')
         if ruta == "/lectores":
             import json as _j
             info = {}
@@ -90,6 +93,13 @@ class Puente(http.server.BaseHTTPRequestHandler):
             if self.headers.get("Content-Type"):
                 cab["Content-Type"] = self.headers["Content-Type"]
             return self.pedir(url, cab, cuerpo, metodo)
+        if ruta == "/empresa" and metodo == "GET":
+            url = dict(urllib.parse.parse_qsl(qs)).get("url", "")
+            p = urllib.parse.urlparse(url)
+            if p.scheme != "https" or p.hostname not in EMPRESAS or not p.path.startswith(EMPRESAS[p.hostname]):
+                return self.responder(403, b'{"error":"destino no permitido"}')
+            cab = {"User-Agent": "Mozilla/5.0 (compatible; POSTULA/1.0; +https://postulaapp.com)", "Accept": "application/json", "Accept-Language": "es-PE,es;q=0.9"}
+            return self.pedir(url, cab, None, "GET")
         return self.responder(404, b'{"error":"no existe"}')
 
     def pedir(self, url, cab, cuerpo, metodo):
