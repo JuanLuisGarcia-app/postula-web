@@ -43,17 +43,23 @@ class Puente(http.server.BaseHTTPRequestHandler):
                         info[n] = _j.load(fh)
                 except Exception:
                     info[n] = None
+                info[n + "_corriendo"] = os.path.exists("/var/lib/postula/%s.corriendo" % n)
+                try:
+                    with open("/var/lib/postula/%s.salida.txt" % n, encoding="utf-8", errors="replace") as fh:
+                        info[n + "_salida"] = fh.read()[-1500:]
+                except Exception:
+                    info[n + "_salida"] = None
                 info[n + "_servicio"] = subprocess.run(["/usr/bin/systemctl", "is-active", "postula-%s.service" % n], capture_output=True, text=True).stdout.strip()
             return self.responder(200, _j.dumps(info, ensure_ascii=False).encode())
         if ruta == "/relanzar":
             n = dict(urllib.parse.parse_qsl(qs)).get("l", "")
             if n not in ("talentoperu", "practicas"):
                 return self.responder(400, b'{"error":"lector desconocido"}')
-            servicio = "postula-%s.service" % n
-            if subprocess.run(["/usr/bin/systemctl", "is-active", "--quiet", servicio]).returncode == 0:
+            marca = "/var/lib/postula/%s.corriendo" % n
+            if subprocess.run(["/usr/bin/systemctl", "is-active", "--quiet", "postula-%s.service" % n]).returncode == 0 or (os.path.exists(marca) and time.time() - os.path.getmtime(marca) < 1800):
                 return self.responder(409, b'{"error":"ya se esta leyendo"}')
-            # Corre como servicio propio (no depende del puente); solo el permiso de reiniciar ese servicio
-            subprocess.Popen(["/usr/bin/sudo", "-n", "/usr/bin/systemctl", "restart", servicio], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+            open(marca, "w").close()
+            subprocess.Popen(["/bin/sh", "-c", "/usr/bin/python3 /opt/postula/%s.py > /var/lib/postula/%s.salida.txt 2>&1; rm -f %s" % (n, n, marca)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
             return self.responder(202, b'{"ok":true}')
         if ruta == "/practicas":
             try:
