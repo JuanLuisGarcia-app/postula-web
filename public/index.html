@@ -2989,7 +2989,7 @@ const lanzar = b => aplicarBusqueda({ q: '', departamento: '', area: '', tipo: '
 document.addEventListener('postula:buscar', () => document.body.classList.remove('postula-sin-busqueda'));
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-area],[data-sector],[data-sector-buscar],[data-depto],[data-ver-practicas],[data-alerta-practicas],[data-ver-areas],[data-ver-deptos],.nav-mas,#nav [data-tab]');
-  if (!t) return;
+  if (!t || t.matches('article, .job')) return; // las fichas de vacantes guardan su área en data-area: no son botones
   if (t.matches('#nav [data-tab]')) { q('#nav')?.classList.remove('abierto'); return; }
   if (t.classList.contains('nav-mas')) { const n = q('#nav'); n.classList.toggle('abierto'); t.setAttribute('aria-expanded', n.classList.contains('abierto') ? 'true' : 'false'); return; }
   const enfocar = id => { const x = q(id); x?.scrollIntoView?.({ behavior: 'smooth', block: 'center' }); setTimeout(() => x?.focus(), 300); };
