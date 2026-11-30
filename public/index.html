@@ -174,6 +174,8 @@ main{max-width:1240px;margin:0 auto}
 .postula-search-content h2{max-width:17ch;font-size:clamp(2rem,4.3vw,3.25rem);font-weight:700;letter-spacing:-.02em;line-height:1.05}
 .postula-search-content h2 span{color:#F5A524}
 .postula-search-intro{color:#D4E4F5;font-size:1.05rem}
+.postula-populares{display:flex;flex-wrap:wrap;gap:6px 8px;margin:14px 0 4px;font-size:.92rem;color:#D4E4F5}.postula-populares a{color:#fff;font-weight:600}
+
 .postula-insignia{display:inline-block;margin-bottom:14px;padding:6px 12px;border-radius:999px;background:rgba(245,165,36,.16);color:#F9C66B;font-size:.86rem;font-weight:600}
 .postula-search-fields{border:0;border-radius:18px;padding:18px;box-shadow:0 18px 40px rgba(3,20,40,.35)}
 .postula-search-content .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
@@ -363,6 +365,7 @@ html[data-europa] .postula-no-europa { display:none !important; }
    </div>
    <div class="postula-buscar-fila"><button id="buscar" type="button">Buscar empleos</button><button id="alerta-toggle" type="button" class="secondary" aria-pressed="false" title="Recibe una notificación cuando salgan vacantes nuevas de esta búsqueda">🔔 Activar alertas</button></div><p id="alerta-nota" class="muted" aria-live="polite"></p>
   </div>
+  <p class="postula-populares postula-solo-pe"><span>Populares:</span> <a href="#" data-q="" data-d="Lima" data-t="practicas">Prácticas en Lima</a> · <a href="#" data-q="CAS" data-d="Piura" data-s="estado">CAS en Piura</a> · <a href="#" data-q="Ingeniero civil" data-d="Todos">Ingeniero civil</a> · <a href="#" data-q="remoto" data-d="Todos">Remoto</a></p>
   <a class="postula-section-link" href="#postula-areas">Explorar por área ↓</a>
  </div>
  <div class="postula-hero-foto" aria-hidden="true"><img src="./postula-fondo-empleos.webp" alt="" width="1560" height="878">
@@ -3062,4 +3065,10 @@ globalThis.postulaYo = { cargarSigo, cargarNovedades, cargarAlertas, activarNoti
   }).catch(() => {});
 })();
 </script>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6fea1d06665d43d09dd6390c3b108bdc"}'></script></body></html>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6fea1d06665d43d09dd6390c3b108bdc"}'></script><script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.postula-populares a');if(!a)return;e.preventDefault();
+var s=function(id,v){var el=document.getElementById(id);if(el&&v!==undefined){el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}));}};
+s('ftexto',a.dataset.q||'');s('fdepto',a.dataset.d||'Todos');s('ftipo',a.dataset.t||'');s('fsector',a.dataset.s||'');
+var b=document.getElementById('buscar');if(b)b.click();});
+</script>
+</body></html>
