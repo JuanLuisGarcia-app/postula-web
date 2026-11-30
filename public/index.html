@@ -309,6 +309,8 @@ body.postula-sin-busqueda #postula-results-unified{display:none}
       if (u && u.indexOf(API) === 0 && /\/(catalogo|areas|departamentos|buscar)(\?|$)/.test(u)) {
         var x = new URL(u); x.searchParams.set('pais', p); u = x.toString();
         input = typeof input === 'string' ? u : new Request(u, input);
+      } else if (u && u.indexOf(API + '/yo/alertas') === 0 && init && String(init.method || '').toUpperCase() === 'POST' && typeof init.body === 'string') {
+        var datos = JSON.parse(init.body); datos.pais = p; init = Object.assign({}, init, { body: JSON.stringify(datos) });
       }
     } catch (e) {}
     return original.call(this, input, init);
