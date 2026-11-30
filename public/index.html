@@ -539,7 +539,7 @@ html[data-europa] .postula-no-europa { display:none !important; }
 <div id="getonboard-results" hidden></div><span id="getonboard-status" hidden></span>
 </div>
 </section>
-<section id="cuenta" class="panel hidden"><h2>Registro e inicio de sesión</h2><div id="sesion"></div><div id="authforms" class="grid"><form id="ingreso"><h3>Iniciar sesión</h3><label>Correo electrónico</label><input name="email" type="email" autocomplete="username" required><label>Contraseña</label><input name="password" type="password" autocomplete="current-password" required><p><button>Ingresar</button></p><button type="button" class="secondary" id="recuperar">Olvidé mi contraseña</button></form><form id="registro"><h3>Crear cuenta</h3><label>Tipo de cuenta</label><select name="tipo" id="registro-tipo"><option value="postulante">Postulante</option><option value="empresa">Empresa</option></select><div id="registro-postulante"><p class="muted">Tras confirmar tu correo, podrás consultar tus nombres y apellidos con tu DNI.</p></div><div id="registro-empresa" class="hidden"><label>RUC de la empresa (11 dígitos)</label><input name="ruc" id="registro-ruc" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" placeholder="Ingresa el RUC"><p class="fine">El RUC se consultará a través de un servicio seguro. La consulta no acredita representación legal.</p></div><label>DNI del titular de la cuenta (8 dígitos)</label><input name="dni" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" autocomplete="off" required placeholder="8 dígitos"><p class="fine">Después de iniciar sesión deberás consultar el DNI en Mi perfil. El número escrito aquí no se guarda todavía. No se publicará.</p><label>Correo electrónico</label><input name="email" type="email" required><label>Contraseña (mínimo 8 caracteres)</label><input name="password" type="password" minlength="8" required><p><button>Registrarme</button></p><p class="fine">Es posible que Supabase solicite confirmar tu correo antes de iniciar sesión.</p></form></div><form id="auth-recovery" class="hidden">
+<section id="cuenta" class="panel hidden"><h2>Registro e inicio de sesión</h2><div id="sesion"></div><div id="authforms" class="grid"><form id="ingreso"><h3>Iniciar sesión</h3><label>Correo electrónico</label><input name="email" type="email" autocomplete="username" required><label>Contraseña</label><input name="password" type="password" autocomplete="current-password" required><p><button>Ingresar</button></p><button type="button" class="secondary" id="recuperar">Olvidé mi contraseña</button></form><form id="registro"><h3>Crear cuenta</h3><label>Tipo de cuenta</label><select name="tipo" id="registro-tipo"><option value="postulante">Postulante</option><option value="empresa">Empresa</option></select><div id="registro-postulante"><p class="muted">Tras confirmar tu correo, podrás consultar tus nombres y apellidos con tu DNI.</p></div><div id="registro-empresa" class="hidden"><label>RUC de la empresa (11 dígitos)</label><input name="ruc" id="registro-ruc" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" placeholder="Ingresa el RUC"><p class="fine">El RUC se consultará a través de un servicio seguro. La consulta no acredita representación legal.</p></div><label>DNI del titular de la cuenta (8 dígitos)</label><input name="dni" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" autocomplete="off" required placeholder="8 dígitos"><p class="fine">Después de iniciar sesión deberás consultar el DNI en Mi perfil. El número escrito aquí no se guarda todavía. No se publicará.</p><label>Correo electrónico</label><input name="email" type="email" required><label>Contraseña (mínimo 8 caracteres)</label><input name="password" type="password" minlength="8" required><p class="fine">Al registrarte aceptas los <a href="terminos.html" target="_blank">términos y condiciones</a> y la <a href="privacidad.html" target="_blank">política de privacidad</a>.</p><p><button>Registrarme</button></p><p class="fine">Es posible que Supabase solicite confirmar tu correo antes de iniciar sesión.</p></form></div><form id="auth-recovery" class="hidden">
 <h3>Restablecer contraseña</h3>
 <label for="recovery-password">Nueva contraseña (mínimo 8 caracteres)</label>
 <input id="recovery-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
@@ -695,6 +695,7 @@ html[data-europa] .postula-no-europa { display:none !important; }
  <h2>Mis alertas</h2>
  <p>Busca como siempre en <button type="button" class="secondary" data-tab="empleos">Empleos</button> y toca <strong>«🔔 Activar alertas»</strong> junto al botón de búsqueda. POSTULA revisa sus fuentes 3 veces al día (1 p. m., 6 p. m. y 10 p. m.) y te envía una notificación cuando salen vacantes nuevas de esa búsqueda. Para dejar de recibirlas, toca «Desactivar».</p>
  <div id="alertas-push" class="note"></div>
+ <div id="alertas-correo" class="note" hidden><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="alertas-correo-activo"> Recibir también las alertas por correo</label><p class="fine" id="alertas-correo-txt"></p></div>
  <div id="alertas-lista"><p class="muted">Inicia sesión para crear y ver tus alertas.</p></div>
  <div id="alertas-antiguas" hidden>
  <h2>Alertas diarias de empleo</h2>
@@ -725,7 +726,7 @@ html[data-europa] .postula-no-europa { display:none !important; }
   <button type="button" class="premium-plan premium-destacado" data-plan="trimestral"><em>El más elegido</em><strong>3 meses</strong><span class="premium-precio">S/ 24.90</span><small>S/ 8.30 al mes</small></button>
   <button type="button" class="premium-plan" data-plan="anual"><strong>12 meses</strong><span class="premium-precio">S/ 79</span><small>S/ 6.58 al mes · ahorra 33 %</small></button>
  </div>
- <p class="muted">Pagas una sola vez por el periodo que elijas con <strong>Yape, tarjeta o PagoEfectivo</strong> a través de Mercado Pago. No hay cobros automáticos: antes de que venza te avisamos para que renueves si quieres. No se devuelve el dinero de los días no usados.</p>
+ <p class="muted">Pagas una sola vez por el periodo que elijas con <strong>Yape, tarjeta o PagoEfectivo</strong> a través de Mercado Pago. No hay cobros automáticos: antes de que venza te avisamos para que renueves si quieres. No se devuelve el dinero de los días no usados. Al pagar aceptas los <a href="terminos.html" target="_blank">términos y condiciones</a>.</p>
  <p class="fine" id="premium-pais" hidden>Por ahora Premium solo se cobra en Perú. En tu país, las alertas son ilimitadas y gratis.</p>
 </section>
 <section id="becas" class="panel hidden">
@@ -741,7 +742,7 @@ html[data-europa] .postula-no-europa { display:none !important; }
  <p id="becas-status" class="muted" role="status"></p>
  <ul id="becas-list" class="formacion-list" aria-label="Becas y cursos gratuitos"></ul>
 </section>
-<p class="fine">POSTULA versión de prueba. Las ofertas las publican terceros; verifica su autenticidad. Nunca pagues por postular. No compartas contraseñas ni documentos de identidad por mensajes.</p></main>
+<p class="fine"><a href="terminos.html">Términos y condiciones</a> · <a href="privacidad.html">Política de privacidad</a></p><p class="fine">POSTULA versión de prueba. Las ofertas las publican terceros; verifica su autenticidad. Nunca pagues por postular. No compartas contraseñas ni documentos de identidad por mensajes.</p></main>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);let client=null,user=null,profile=null,companies=[];
@@ -2652,6 +2653,23 @@ async function api(path, opts = {}) {
 const aviso = (t, malo) => (typeof msg === 'function' ? msg(t, malo) : alert(t));
 function fallo(e) { aviso(e.message || String(e), true); if (e.login && typeof tab === 'function') tab('cuenta'); if (e.premium && typeof tab === 'function') { tab('premium'); cargarPremium(); } }
 
+// ================= ALERTAS POR CORREO =================
+async function cargarCorreo() {
+  const caja = q('#alertas-correo'); if (!caja) return;
+  if (!sesion()) { caja.hidden = true; return; }
+  try {
+    const c = await api('/yo/correo');
+    caja.hidden = !c.disponible;
+    q('#alertas-correo-activo').checked = !!c.activo;
+    q('#alertas-correo-txt').textContent = c.email ? 'Te enviaremos un solo correo por revisión (hasta 3 al día) a ' + c.email + ', solo cuando haya vacantes nuevas.' : '';
+  } catch (e) { caja.hidden = true; }
+}
+document.addEventListener('change', async ev => {
+  if (ev.target.id !== 'alertas-correo-activo') return;
+  try { await api('/yo/correo', { method: 'POST', body: { activo: ev.target.checked } }); aviso(ev.target.checked ? 'Listo: también recibirás las alertas por correo.' : 'Ya no te enviaremos correos. Las notificaciones siguen activas.'); }
+  catch (e) { fallo(e); ev.target.checked = !ev.target.checked; }
+});
+
 // ================= PREMIUM (Mercado Pago) =================
 const fechaCorta = v => { const d = new Date(v); return isNaN(d) ? '' : d.toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric' }); };
 async function cargarPremium(pagoId) {
@@ -2755,6 +2773,7 @@ function pintarBoton() {
 async function cargarAlertas() {
   if (!sesion()) { alertas = []; pintarBoton(); pintarAlertas(null); return; }
   try { const r = await api('/yo/alertas'); alertas = r.alertas || []; pintarBoton(); pintarAlertas(r); } catch (e) { alertas = []; pintarBoton(); }
+  cargarCorreo();
 }
 function pintarAlertas(r) {
   const box = q('#alertas-lista'), estado = q('#alertas-push'); if (!box) return;
