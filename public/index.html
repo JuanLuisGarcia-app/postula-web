@@ -293,7 +293,7 @@ body.postula-sin-busqueda #postula-results-unified{display:none}
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icono.svg"><link rel="icon" type="image/png" sizes="192x192" href="icono-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b3a63"><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><script id="postula-pais-red">
 (function () {
   var API = 'https://postula-catalogo.inversionesgeneralesakg.workers.dev';
-  var PAISES = ['PE', 'CO', 'ES'];
+  var PAISES = ['PE', 'CO', 'ES', 'FR', 'DE', 'PT', 'EU'];
   var p = '';
   try { p = new URLSearchParams(location.search).get('pais') || localStorage.getItem('postula_pais') || 'PE'; } catch (e) { p = 'PE'; }
   p = String(p).toUpperCase();
@@ -320,14 +320,15 @@ body.postula-sin-busqueda #postula-results-unified{display:none}
 <style id="postula-pais-css">
 .postula-pais { display:inline-flex; align-items:center; gap:6px; font-size:.9rem; }
 .postula-pais select { border:1px solid #d9e1ea; border-radius:999px; padding:6px 12px; background:#fff; font:inherit; color:#0B3A63; font-weight:600; cursor:pointer; }
-html[data-pais="CO"] .postula-solo-pe { display:none !important; }
+html:not([data-pais="PE"]) .postula-solo-pe { display:none !important; }
+html[data-pais="FR"] .postula-no-europa, html[data-pais="DE"] .postula-no-europa, html[data-pais="PT"] .postula-no-europa, html[data-pais="EU"] .postula-no-europa { display:none !important; }
 </style>
 </head>
 <body class="postula-sin-busqueda">
 <header>
  <div class="postula-masthead">
   <div><div class="postula-marca"><svg class="postula-logo" width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M18 28 L36 50 L18 72" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 28 L58 50 L40 72" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 28 L80 50 L62 72" fill="none" stroke="#F5A524" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>POSTULA</h1></div><p>Nosotros buscamos. Tú avanzas.</p></div>
-  <label class="postula-pais" title="País"><span aria-hidden="true">🌎</span><select id="postula-pais" aria-label="País"><option value="PE">🇵🇪 Perú</option><option value="CO">🇨🇴 Colombia</option><option value="ES">🇪🇸 España</option></select></label>
+  <label class="postula-pais" title="País"><span aria-hidden="true">🌎</span><select id="postula-pais" aria-label="País"><option value="PE">🇵🇪 Perú</option><option value="CO">🇨🇴 Colombia</option><option value="ES">🇪🇸 España</option><option value="FR">🇫🇷 Francia</option><option value="DE">🇩🇪 Alemania</option><option value="PT">🇵🇹 Portugal</option><option value="EU">🇪🇺 Europa (otros países)</option></select></label><label class="postula-pais" title="Idioma"><span aria-hidden="true">🌐</span><select id="postula-idioma" aria-label="Idioma"><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option></select></label>
   <a id="postula-complaints-link" href="https://postula-jooble-test.inversionesgeneralesakg.workers.dev/prueba-jooble/legal.html#reclamaciones">Libro de Reclamaciones</a>
  </div>
 </header>
@@ -386,7 +387,7 @@ html[data-pais="CO"] .postula-solo-pe { display:none !important; }
 <p id="getonboard-page-status" class="muted" role="status" aria-live="polite" hidden></p>
 <button id="getonboard-more" type="button" class="secondary" hidden>Reintentar Get on Board</button>
 <p id="jooble-trial-notice" class="muted" hidden>Prueba real privada: una sola búsqueda de «Ingeniero civil» en «Piura».</p>
-<details id="unified-portals" class="postula-portals">
+<details id="unified-portals" class="postula-portals postula-solo-pe">
 <summary>Buscar en otros portales</summary>
 <p class="muted">Aquí están solo las fuentes cuyas vacantes POSTULA todavía no puede mostrar en la lista. Los enlaces abren cada portal y las vacantes se consultan allí.</p>
 <p id="unified-state" class="muted" role="status" aria-live="polite"></p>
@@ -2074,6 +2075,7 @@ const DOCS = {
 tipo.replaceChildren(...DOCS.map(([v, t]) => new Option(t, v)));
 const ajustarDoc = () => {
   const d = DOCS.find(x => x[0] === tipo.value) || DOCS[0];
+  if (!d) return;
   $('pub-doc-label').textContent = d[2];
   doc.maxLength = d[3];
   doc.inputMode = PAIS === 'ES' ? 'text' : 'numeric';
@@ -2150,22 +2152,25 @@ function card(o) {
   Object.assign(a.dataset, { company: o.empresa || '', location: place, published: (o.publicado || o.primera_vez || '').slice(0, 10), area: o.area || '', tipo: o.tipo || '', sourceLabel: o.fuente || 'Catálogo', catalogId: o.id });
   if (TIPOS[o.tipo]) a.append(txt('span', TIPOS[o.tipo], 'pill postula-pill-practica'));
   if (o.area) a.append(txt('span', o.area, 'pill'));
-  a.append(txt('h3', o.puesto));
+  const T = window.POSTULA_T || (x => x), lang = window.POSTULA_IDIOMA || 'es';
+  const traducido = lang === 'es' && o.puesto_es && o.puesto_es !== o.puesto;
+  a.append(txt('h3', traducido ? o.puesto_es : o.puesto));
+  if (traducido) a.append(txt('p', T('Título original') + ': ' + o.puesto, 'fine'));
   a.append(txt('p', [o.empresa || 'Empresa', place || 'Perú'].join(' · '), 'muted'));
   const extra = [];
   const modalidad = String(o.modalidad || '').replace(/S\/\.?\s*999,999\.00\s*·?\s*/, '').trim();
   if (modalidad) extra.push(modalidad);
-  if (/^\d{4}-\d{2}-\d{2}/.test(o.publicado || '')) extra.push('Publicada: ' + o.publicado.slice(0, 10));
-  if (/^\d{4}-\d{2}-\d{2}/.test(o.vence || '')) extra.push('Vence: ' + o.vence.slice(0, 10));
+  if (/^\d{4}-\d{2}-\d{2}/.test(o.publicado || '')) extra.push(T('Publicada') + ': ' + o.publicado.slice(0, 10));
+  if (/^\d{4}-\d{2}-\d{2}/.test(o.vence || '')) extra.push(T('Vence') + ': ' + o.vence.slice(0, 10));
   if (extra.length) a.append(txt('p', extra.join(' · '), 'fine'));
   const href = safeUrl(o.enlace);
   if (href) {
-    const link = txt('a', 'Postular ↗');
+    const link = txt('a', T('Postular ↗'));
     link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.className = 'postula-apply-link';
     a.append(link);
     if (isTalento(o)) a.append(txt('p', 'Se abre el listado oficial de Talento Perú: busca el puesto por su nombre.', 'fine'));
   }
-  if (o.fuentes && o.fuentes !== o.fuente) a.append(txt('p', 'También publicada en: ' + o.fuentes.split(' · ').filter(f => f !== o.fuente).join(', '), 'fine'));
+  if (o.fuentes && o.fuentes !== o.fuente) a.append(txt('p', T('También publicada en') + ': ' + o.fuentes.split(' · ').filter(f => f !== o.fuente).join(', '), 'fine'));
   return a;
 }
 
@@ -2902,8 +2907,16 @@ globalThis.postulaYo = { cargarSigo, cargarNovedades, cargarAlertas, activarNoti
   if (p === 'PE') return;
   const DEPTOS = { CO: ['Bogotá D.C.', 'Antioquia', 'Valle del Cauca', 'Atlántico', 'Bolívar', 'Santander', 'Cundinamarca', 'Norte de Santander', 'Risaralda', 'Caldas', 'Quindío', 'Tolima', 'Magdalena', 'Meta', 'Nariño', 'Córdoba', 'Cesar', 'Huila', 'Cauca', 'Sucre', 'Boyacá', 'La Guajira', 'Casanare', 'Caquetá', 'Chocó', 'Arauca', 'Putumayo', 'San Andrés', 'Amazonas', 'Guaviare', 'Guainía', 'Vaupés', 'Vichada'] };
   DEPTOS.ES = ['Comunidad de Madrid', 'Cataluña', 'Andalucía', 'Comunidad Valenciana', 'País Vasco', 'Galicia', 'Castilla y León', 'Islas Baleares', 'Canarias', 'Aragón', 'Región de Murcia', 'Castilla-La Mancha', 'Navarra', 'Asturias', 'Cantabria', 'Extremadura', 'La Rioja', 'Ceuta', 'Melilla'];
-  const NOMBRE = { CO: 'Colombia', ES: 'España' };
-  const LEY = { CO: 'la ley colombiana', ES: 'la ley española' };
+  DEPTOS.FR = ['Île-de-France', 'Auvernia-Ródano-Alpes', 'Provenza-Alpes-Costa Azul', 'Occitania', 'Nueva Aquitania', 'Altos de Francia', 'Gran Este', 'País del Loira', 'Bretaña', 'Normandía', 'Borgoña-Franco Condado', 'Centro-Valle del Loira', 'Córcega', 'Ultramar'];
+  DEPTOS.DE = ['Renania del Norte-Westfalia', 'Baviera', 'Baden-Wurtemberg', 'Baja Sajonia', 'Hesse', 'Sajonia', 'Berlín', 'Renania-Palatinado', 'Schleswig-Holstein', 'Turingia', 'Brandeburgo', 'Sajonia-Anhalt', 'Hamburgo', 'Mecklemburgo-Pomerania', 'Bremen', 'Sarre'];
+  DEPTOS.PT = ['Grande Lisboa', 'Norte', 'Centro', 'Alentejo', 'Algarve', 'Península de Setúbal', 'Oeste y Valle del Tajo', 'Azores', 'Madeira'];
+  DEPTOS.EU = ['Países Bajos', 'Bélgica', 'Austria', 'Italia', 'Irlanda', 'Polonia', 'Suecia', 'Dinamarca', 'Finlandia', 'Noruega', 'Chequia', 'Eslovaquia', 'Hungría', 'Rumania', 'Bulgaria', 'Grecia', 'Croacia', 'Eslovenia', 'Lituania', 'Letonia', 'Estonia', 'Luxemburgo', 'Malta', 'Chipre', 'Islandia', 'Suiza'];
+  const NOMBRE = { CO: 'Colombia', ES: 'España', FR: 'Francia', DE: 'Alemania', PT: 'Portugal', EU: 'Europa' };
+  const LEY = { CO: 'la ley colombiana', ES: 'la ley española', FR: 'la ley', DE: 'la ley', PT: 'la ley', EU: 'la ley' };
+  const REGION = { ES: ['Comunidad autónoma', 'Comunidades autónomas'], FR: ['Región', 'Regiones'], DE: ['Estado federado', 'Estados federados'], PT: ['Región', 'Regiones'], EU: ['País', 'Países'] }[p];
+  const ORIG = window.POSTULA_ORIG = window.POSTULA_ORIG || new WeakMap();
+  document.querySelectorAll('[data-tab="empresa"]').forEach(b => { const li = b.closest('li'); (li && li.closest('.postula-home-actions, ul') && li !== b ? li : b).hidden = true; b.hidden = true; });
+  if (['FR', 'DE', 'PT', 'EU'].includes(p)) document.querySelectorAll('[data-tab="publicar"]').forEach(b => { b.hidden = true; const li = b.closest('li'); if (li) li.hidden = true; });
   const lista = DEPTOS[p] || [];
   const llenar = (s, conTodos) => { if (!s) return; const v = s.value; s.innerHTML = ''; if (conTodos) s.add(new Option('Todos', 'Todos')); for (const d of lista) s.add(new Option(d, d)); if ([...s.options].some(o => o.value === v)) s.value = v; };
   llenar(document.getElementById('fdepto'), true);
@@ -2911,11 +2924,39 @@ globalThis.postulaYo = { cargarSigo, cargarNovedades, cargarAlertas, activarNoti
   const sector = document.getElementById('fsector'); if (sector) { sector.value = ''; const caja = sector.closest('div'); if (caja) caja.hidden = true; }
   document.title = document.title.replace(/Per[uú]/g, NOMBRE[p]);
   // textos visibles que nombran al Perú
-  const cambiar = n => { if (n.nodeType === 3 && /la ley peruana/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/la ley peruana/g, LEY[p]); if (n.nodeType === 3 && /Per[uú]/.test(n.nodeValue) && !/Talento Per[uú]/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/hora de Per[uú]/g, p === 'ES' ? 'hora de Lima' : 'hora de ' + NOMBRE[p]).replace(/todo el Per[uú]/g, 'toda ' + NOMBRE[p]).replace(/\bel Per[uú](?![\wáéíóúñ])/g, NOMBRE[p]).replace(/\bPer[uú](?![\wáéíóúñ])/g, NOMBRE[p]).replace(/\bperuanos\b/g, {CO:'colombianos',ES:'españoles'}[p] || 'peruanos'); };
+  const cambiar = n => { if (n.nodeType === 3 && /la ley peruana|Per[uú]/.test(n.nodeValue) && !ORIG.has(n)) ORIG.set(n, n.nodeValue); if (n.nodeType === 3 && /la ley peruana/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/la ley peruana/g, LEY[p]); if (n.nodeType === 3 && /Per[uú]/.test(n.nodeValue) && !/Talento Per[uú]/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/hora de Per[uú]/g, p === 'ES' ? 'hora de Lima' : 'hora de ' + NOMBRE[p]).replace(/todo el Per[uú]/g, 'toda ' + NOMBRE[p]).replace(/\bel Per[uú](?![\wáéíóúñ])/g, NOMBRE[p]).replace(/\bPer[uú](?![\wáéíóúñ])/g, NOMBRE[p]).replace(/\bperuanos\b/g, {CO:'colombianos',ES:'españoles'}[p] || 'peruanos'); };
   const recorrer = r => { const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) cambiar(n); };
-  if (p === 'ES') document.querySelectorAll('label, h2, h3, h4, summary, button, option').forEach(e => { for (const n of e.childNodes) if (n.nodeType === 3 && /Departamento/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/Departamentos/g, 'Comunidades autónomas').replace(/Departamento/g, 'Comunidad autónoma'); });
+  if (REGION) document.querySelectorAll('label, h2, h3, h4, summary, button, option').forEach(e => { for (const n of e.childNodes) if (n.nodeType === 3 && /Departamento/.test(n.nodeValue)) { if (!ORIG.has(n)) ORIG.set(n, n.nodeValue); n.nodeValue = n.nodeValue.replace(/Departamentos/g, REGION[1]).replace(/Departamento/g, REGION[0]); } });
   recorrer(document.body);
   new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) { if (n.nodeType === 1) recorrer(n); else cambiar(n); } }).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+<script id="postula-idioma-ui">
+(() => {
+  'use strict';
+  let L = 'es';
+  try { L = (new URLSearchParams(location.search).get('idioma') || localStorage.getItem('postula_idioma') || 'es').toLowerCase(); } catch (e) {}
+  if (!['es', 'fr', 'de', 'pt'].includes(L)) L = 'es';
+  try { localStorage.setItem('postula_idioma', L); } catch (e) {}
+  window.POSTULA_IDIOMA = L;
+  const sel = document.getElementById('postula-idioma');
+  if (sel) { sel.value = L; sel.addEventListener('change', () => { try { localStorage.setItem('postula_idioma', sel.value); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('idioma'); location.href = u.toString(); }); }
+  if (L === 'es') return;
+  document.documentElement.lang = L;
+  const PN = { fr: { PE: 'Pérou', CO: 'Colombie', ES: 'Espagne', FR: 'France', DE: 'Allemagne', PT: 'Portugal', EU: 'Europe' }, de: { PE: 'Peru', CO: 'Kolumbien', ES: 'Spanien', FR: 'Frankreich', DE: 'Deutschland', PT: 'Portugal', EU: 'Europa' }, pt: { PE: 'Peru', CO: 'Colômbia', ES: 'Espanha', FR: 'França', DE: 'Alemanha', PT: 'Portugal', EU: 'Europa' } }[L];
+  const PAIS = PN[window.POSTULA_PAIS || 'PE'] || '';
+  const EN = ({ fr: { PE: 'au Pérou', CO: 'en Colombie', ES: 'en Espagne', FR: 'en France', DE: 'en Allemagne', PT: 'au Portugal', EU: 'en Europe' }, pt: { PE: 'no Peru', CO: 'na Colômbia', ES: 'em Espanha', FR: 'em França', DE: 'na Alemanha', PT: 'em Portugal', EU: 'na Europa' } }[L] || {})[window.POSTULA_PAIS || 'PE'] || ('in ' + PAIS);
+  const poner = v => v.replace(/\{EN\}/g, EN).replace(/\{P\}/g, PAIS);
+  const ORIG = window.POSTULA_ORIG = window.POSTULA_ORIG || new WeakMap();
+  fetch('./i18n-' + L + '.json', { cache: 'no-cache' }).then(r => r.json()).then(D => {
+    const tr = s => { const k = String(s).replace(/\s+/g, ' ').trim(); if (!k || !(k in D)) return null; return String(s).replace(/\S[\s\S]*\S|\S/, poner(D[k])); };
+    window.POSTULA_T = s => (s in D ? poner(D[s]) : s);
+    const nodo = n => { if (n.nodeType !== 3 || !n.parentElement || n.parentElement.closest('script,style')) return; const t = tr(ORIG.get(n) || n.nodeValue) ?? tr(n.nodeValue); if (t != null && t !== n.nodeValue) n.nodeValue = t; };
+    const atr = e => { for (const a of ['placeholder', 'aria-label', 'title']) { const v = e.getAttribute(a); if (v) { const t = tr(v); if (t != null && t !== v) e.setAttribute(a, t); } } };
+    const todo = r => { const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) nodo(n); if (r.querySelectorAll) { if (r.getAttribute) atr(r); r.querySelectorAll('[placeholder],[aria-label],[title]').forEach(atr); } };
+    todo(document.body);
+    new MutationObserver(ms => { for (const m of ms) { if (m.type === 'characterData') nodo(m.target); for (const n of m.addedNodes) n.nodeType === 1 ? todo(n) : nodo(n); } }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }).catch(() => {});
 })();
 </script>
 </body></html>

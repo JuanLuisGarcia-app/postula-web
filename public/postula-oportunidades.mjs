@@ -304,8 +304,17 @@ export function bindFunding(panel){
   ['Curso gratuito','Formación Profesional a distancia','En línea','Gratuito','Consultar cronograma','Ciclos de FP a distancia en centros públicos. Plazos según cada comunidad autónoma.','https://www.todofp.es/inicio.html'],
   ['Curso gratuito','IBM SkillsBuild','En línea','Gratuito','Acceso a la plataforma','Formación digital sobre datos, tecnología y habilidades profesionales.','https://skillsbuild.org/es/about']
  ];
+ const EUROPA=[
+  ['Beca','Erasmus Mundus Joint Masters','Extranjero','Beca según programa','Fecha según cada máster','Másteres en varios países europeos. Las becas pueden cubrir participación, viaje, visado y manutención.','https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters'],
+  ['Beca','Erasmus+','Extranjero','Según programa','Consultar cronograma','Estudios, prácticas y formación profesional en otros países europeos.','https://erasmus-plus.ec.europa.eu/es'],
+  ['Beca','Becas del DAAD (Alemania)','Extranjero','Según programa','Consultar cronograma','Becas para másteres, doctorados e investigación en Alemania.','https://www.daad.de/en/'],
+  ['Beca','Campus France','Extranjero','Según programa','Consultar cronograma','Becas y orientación oficial para estudiar en Francia.','https://www.campusfrance.org/es'],
+  ['Curso gratuito','Europass: CV europeo','En línea','Gratuito','Acceso a la plataforma','Crea tu CV en formato europeo y guarda tus títulos para postular en la UE.','https://europass.europa.eu/es'],
+  ['Curso gratuito','Make it in Germany','En línea','Gratuito','Acceso a la plataforma','Guía oficial en español para trabajar en Alemania: visados, títulos e idioma.','https://www.make-it-in-germany.com/es/'],
+  ['Curso gratuito','IBM SkillsBuild','En línea','Gratuito','Acceso a la plataforma','Formación digital sobre datos, tecnología y habilidades profesionales.','https://skillsbuild.org/es/about']
+ ];
  const PAIS=(globalThis.POSTULA_PAIS||'PE').toUpperCase();
- const programs=PAIS==='CO'?COLOMBIA:PAIS==='ES'?ESPANA:PERU;
+ const programs=PAIS==='CO'?COLOMBIA:PAIS==='ES'?ESPANA:['FR','DE','PT','EU'].includes(PAIS)?EUROPA:PERU;
  const tipoSelect=panel.querySelector('#becas-tipo');
  if(tipoSelect&&programs.some(item=>item[0]==='Prácticas')&&![...tipoSelect.options].some(o=>o.value==='Prácticas'))tipoSelect.add(new Option('Prácticas','Prácticas'));
  const filters=[...panel.querySelectorAll('select')];

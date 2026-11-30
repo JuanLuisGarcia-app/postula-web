@@ -4,10 +4,10 @@ const institutionTypes=new Set(['Universidad','Instituto','Entidad pública']);
 const modes=new Set(['Presencial','Semipresencial','A distancia']);
 const language=new Intl.Collator('es-PE');
 const PAIS=(globalThis.POSTULA_PAIS||'PE').toUpperCase();
-const HOME={CO:'Colombia',ES:'España'}[PAIS]||'Perú';
-const CATALOGO={CO:'./formacion-colombia.json',ES:'./formacion-espana.json'}[PAIS]||'./formacion-peru.json';
+const HOME={CO:'Colombia',ES:'España',FR:'Francia',DE:'Alemania',PT:'Portugal',EU:'Unión Europea'}[PAIS]||'Perú';
+const CATALOGO={CO:'./formacion-colombia.json',ES:'./formacion-espana.json',FR:'./formacion-europa.json',DE:'./formacion-europa.json',PT:'./formacion-europa.json',EU:'./formacion-europa.json'}[PAIS]||'./formacion-peru.json';
 const domains=new Map([
- ['Perú',['edu.pe','gob.pe']],['España',['uoc.edu','uned.es','sepe.es','gob.es','todofp.es','eoi.es','gencat.cat','jcyl.es']],['Chile',['uchile.cl']],['Colombia',['edu.co','gov.co']]
+ ['Perú',['edu.pe','gob.pe']],['España',['uoc.edu','uned.es','sepe.es','gob.es','todofp.es','eoi.es','gencat.cat','jcyl.es']],['Chile',['uchile.cl']],['Colombia',['edu.co','gov.co']],['Unión Europea',['europa.eu']],['Francia',['francetravail.fr','gouv.fr','campusfrance.org']],['Alemania',['arbeitsagentur.de','make-it-in-germany.com','daad.de']],['Portugal',['iefp.pt']]
 ]);
 function officialUrl(value,country){
  try{
@@ -21,7 +21,7 @@ function officialUrl(value,country){
 const directoryHosts=new Set(['senaticttc.com','www.camcopiura.org.pe']);
 function normalizeSource(source){
  if(!source||!['name','summary','url'].every(key=>typeof source[key]==='string'&&source[key].trim()))return null;
- let url=officialUrl(source.url,HOME);
+ let url=officialUrl(source.url,HOME)||[...domains.keys()].map(c=>officialUrl(source.url,c)).find(Boolean)||'';
  if(!url){
   try{
    const link=new URL(source.url);
