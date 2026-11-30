@@ -699,6 +699,7 @@ html[data-europa] .postula-no-europa { display:none !important; }
  <p>Busca como siempre en <button type="button" class="secondary" data-tab="empleos">Empleos</button> y toca <strong>«🔔 Activar alertas»</strong> junto al botón de búsqueda. POSTULA revisa sus fuentes 3 veces al día (1 p. m., 6 p. m. y 10 p. m.) y te envía una notificación cuando salen vacantes nuevas de esa búsqueda. Para dejar de recibirlas, toca «Desactivar».</p>
  <div id="alertas-push" class="note"></div>
  <div id="alertas-correo" class="note" hidden><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="alertas-correo-activo"> Recibir también las alertas por correo</label><p class="fine" id="alertas-correo-txt"></p></div>
+ <div id="alertas-wa" class="note" hidden></div>
  <div id="alertas-lista"><p class="muted">Inicia sesión para crear y ver tus alertas.</p></div>
  <div id="alertas-antiguas" hidden>
  <h2>Alertas diarias de empleo</h2>
@@ -722,7 +723,7 @@ html[data-europa] .postula-no-europa { display:none !important; }
  <div id="premium-estado" class="note"><p class="muted">Inicia sesión para ver tu plan. Al crear tu cuenta tienes 7 días de Premium gratis, sin tarjeta.</p></div>
  <div class="premium-tabla">
   <div class="premium-col"><h3>Gratis</h3><ul><li>Buscar vacantes sin límite</li><li>Guardar vacantes y anotar entrevistas</li><li>Mejorar el formato de tu CV</li><li>Formación y becas</li><li>1 alerta, con un resumen al día</li><li>Probar una vez cada herramienta con IA</li></ul></div>
-  <div class="premium-col premium-destacado"><h3>⭐ Premium</h3><ul><li>Todo lo del plan gratis</li><li><strong>📊 % de compatibilidad</strong> de tu CV con cada vacante y qué te falta</li><li><strong>📝 CV y carta a la medida</strong> de cada vacante, en un clic</li><li><strong>🎤 Simulador de entrevista</strong>: preguntas del puesto y corrección de tus respuestas</li><li><strong>⚡ Alertas inmediatas</strong>: te avisamos apenas sale la vacante, para postular primero</li><li><strong>Alertas ilimitadas</strong> (una por cada puesto o región)</li><li><strong>Seguimiento de convocatorias del Estado</strong>: aviso el día antes del cierre y cuando publican resultados</li></ul></div>
+  <div class="premium-col premium-destacado"><h3>⭐ Premium</h3><ul><li>Todo lo del plan gratis</li><li><strong>📊 % de compatibilidad</strong> de tu CV con cada vacante y qué te falta</li><li><strong>📝 CV y carta a la medida</strong> de cada vacante, en un clic</li><li><strong>🎤 Simulador de entrevista</strong>: preguntas del puesto y corrección de tus respuestas</li><li><strong>⚡ Alertas inmediatas</strong>: te avisamos apenas sale la vacante, para postular primero</li><li><strong>Alertas ilimitadas</strong> (una por cada puesto o región)</li><li><strong>💬 Alertas por WhatsApp</strong>: un resumen al día en tu celular</li><li><strong>Seguimiento de convocatorias del Estado</strong>: aviso el día antes del cierre y cuando publican resultados</li></ul></div>
  </div>
  <div id="premium-planes" class="premium-planes">
   <button type="button" class="premium-plan" data-plan="mensual"><strong>Mensual</strong><span class="premium-precio">S/ 9.90</span><small>al mes</small></button>
@@ -2673,6 +2674,36 @@ document.addEventListener('change', async ev => {
   catch (e) { fallo(e); ev.target.checked = !ev.target.checked; }
 });
 
+
+// ================= ALERTAS POR WHATSAPP (Premium) =================
+let waTimer = null;
+async function cargarWA(post) {
+  const caja = q('#alertas-wa'); if (!caja) return;
+  if (!sesion()) { caja.hidden = true; return; }
+  let w;
+  try { w = await api('/yo/whatsapp', post ? { method: 'POST', body: post } : {}); }
+  catch (e) { if (post) fallo(e); return; }
+  caja.hidden = !w.disponible; if (!w.disponible) return;
+  clearTimeout(waTimer);
+  let h = '<strong>💬 Alertas por WhatsApp</strong> <span class="pill">⭐ Premium</span>';
+  if (w.verificado) {
+    h += '<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="wa-activo"' + (w.activo ? ' checked' : '') + '> Recibir un resumen diario en mi WhatsApp ' + esc(w.telefono) + '</label>' +
+      '<p class="fine">Te escribimos como máximo una vez al día, solo si hay vacantes nuevas. Responde BAJA en el chat para dejar de recibirlas. <a href="#" id="wa-quitar">Quitar este número</a></p>';
+  } else if (w.enlace) {
+    h += '<p>Abre WhatsApp y envía el mensaje que ya viene escrito (con tu código <strong>' + esc(w.codigo) + '</strong>). Así confirmamos que el número es tuyo.</p>' +
+      '<p><a class="postula-apply-link" href="' + esc(w.enlace) + '" target="_blank" rel="noopener">Abrir WhatsApp y enviar el código</a></p><p class="fine" id="wa-espera">Esperando tu mensaje…</p>';
+    waTimer = setTimeout(() => { if (!q('#alertas-wa').hidden && !document.hidden) cargarWA(); else waTimer = setTimeout(() => cargarWA(), 8000); }, 6000);
+  } else {
+    h += '<p>Recibe un resumen al día con tus vacantes nuevas directamente en tu WhatsApp.</p><p><button type="button" id="wa-iniciar">Activar alertas por WhatsApp</button></p>';
+  }
+  caja.innerHTML = h;
+}
+document.addEventListener('click', ev => {
+  if (ev.target.id === 'wa-iniciar') { ev.preventDefault(); cargarWA({ iniciar: true }); }
+  if (ev.target.id === 'wa-quitar') { ev.preventDefault(); if (confirm('¿Quitar tu número de WhatsApp de POSTULA?')) cargarWA({ quitar: true }); }
+});
+document.addEventListener('change', ev => { if (ev.target.id === 'wa-activo') cargarWA({ activo: ev.target.checked }); });
+
 // ================= PREMIUM (Mercado Pago) =================
 const fechaCorta = v => { const d = new Date(v); return isNaN(d) ? '' : d.toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric' }); };
 async function cargarPremium(pagoId) {
@@ -2776,7 +2807,7 @@ function pintarBoton() {
 async function cargarAlertas() {
   if (!sesion()) { alertas = []; pintarBoton(); pintarAlertas(null); return; }
   try { const r = await api('/yo/alertas'); alertas = r.alertas || []; pintarBoton(); pintarAlertas(r); } catch (e) { alertas = []; pintarBoton(); }
-  cargarCorreo();
+  cargarCorreo(); cargarWA();
 }
 function pintarAlertas(r) {
   const box = q('#alertas-lista'), estado = q('#alertas-push'); if (!box) return;
