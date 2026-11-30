@@ -290,11 +290,42 @@ body.postula-sin-busqueda #postula-results-unified{display:none}
 .nav button[data-tab=cuenta]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 4-6 8-6s8 2 8 6'/%3E%3C/svg%3E")}
 .nav button.nav-mas{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h16'/%3E%3C/svg%3E")}
 </style>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icono.svg"><link rel="icon" type="image/png" sizes="192x192" href="icono-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b3a63"><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script></head>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icono.svg"><link rel="icon" type="image/png" sizes="192x192" href="icono-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b3a63"><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><script id="postula-pais-red">
+(function () {
+  var API = 'https://postula-catalogo.inversionesgeneralesakg.workers.dev';
+  var PAISES = ['PE', 'CO'];
+  var p = '';
+  try { p = new URLSearchParams(location.search).get('pais') || localStorage.getItem('postula_pais') || 'PE'; } catch (e) { p = 'PE'; }
+  p = String(p).toUpperCase();
+  if (PAISES.indexOf(p) < 0) p = 'PE';
+  try { localStorage.setItem('postula_pais', p); } catch (e) {}
+  window.POSTULA_PAIS = p;
+  document.documentElement.setAttribute('data-pais', p);
+  if (p === 'PE') return;
+  var original = window.fetch;
+  window.fetch = function (input, init) {
+    try {
+      var u = typeof input === 'string' ? input : (input && input.url);
+      if (u && u.indexOf(API) === 0 && /\/(catalogo|areas|departamentos|buscar)(\?|$)/.test(u)) {
+        var x = new URL(u); x.searchParams.set('pais', p); u = x.toString();
+        input = typeof input === 'string' ? u : new Request(u, input);
+      }
+    } catch (e) {}
+    return original.call(this, input, init);
+  };
+})();
+</script>
+<style id="postula-pais-css">
+.postula-pais { display:inline-flex; align-items:center; gap:6px; font-size:.9rem; }
+.postula-pais select { border:1px solid #d9e1ea; border-radius:999px; padding:6px 12px; background:#fff; font:inherit; color:#0B3A63; font-weight:600; cursor:pointer; }
+html[data-pais="CO"] .postula-solo-pe { display:none !important; }
+</style>
+</head>
 <body class="postula-sin-busqueda">
 <header>
  <div class="postula-masthead">
   <div><div class="postula-marca"><svg class="postula-logo" width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M18 28 L36 50 L18 72" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 28 L58 50 L40 72" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 28 L80 50 L62 72" fill="none" stroke="#F5A524" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>POSTULA</h1></div><p>Nosotros buscamos. Tú avanzas.</p></div>
+  <label class="postula-pais" title="País"><span aria-hidden="true">🌎</span><select id="postula-pais" aria-label="País"><option value="PE">🇵🇪 Perú</option><option value="CO">🇨🇴 Colombia</option></select></label>
   <a id="postula-complaints-link" href="https://postula-jooble-test.inversionesgeneralesakg.workers.dev/prueba-jooble/legal.html#reclamaciones">Libro de Reclamaciones</a>
  </div>
 </header>
@@ -403,7 +434,7 @@ body.postula-sin-busqueda #postula-results-unified{display:none}
   <li><img src="./postula-guia-postular.webp" width="560" height="315" loading="lazy" alt=""><div class="postula-guide-card-copy"><h4>3. Envía tu postulación</h4><p>Usa el enlace de la vacante para ir al portal que recibe la postulación. Ten a mano tu CV actualizado.</p><button data-tab="cv" type="button" class="secondary cv-guide-link">Mejorar mi CV</button></div></li>
  </ol>
 </div>
-<div class="postula-bloque" role="region" aria-labelledby="postula-estado-titulo">
+<div class="postula-bloque postula-solo-pe" role="region" aria-labelledby="postula-estado-titulo">
  <div class="postula-banda postula-banda-estado">
   <img src="./postula-estado-atencion.webp" alt="Servidora pública atiende a un ciudadano en ventanilla" width="1000" height="750" loading="lazy">
   <div>
@@ -419,7 +450,7 @@ body.postula-sin-busqueda #postula-results-unified{display:none}
   </div>
  </div>
 </div>
-<div class="postula-bloque" role="region" aria-labelledby="postula-regiones-titulo">
+<div class="postula-bloque postula-solo-pe" role="region" aria-labelledby="postula-regiones-titulo">
  <div class="postula-bloque-top"><h3 id="postula-regiones-titulo">Empleos en tu región</h3></div>
  <div class="postula-regiones">
   <button type="button" data-depto="Lima">Lima</button><button type="button" data-depto="Arequipa">Arequipa</button><button type="button" data-depto="La Libertad">La Libertad</button><button type="button" data-depto="Piura">Piura</button><button type="button" data-depto="Lambayeque">Lambayeque</button><button type="button" data-depto="Cusco">Cusco</button><button type="button" data-depto="Junín">Junín</button><button type="button" data-depto="Áncash">Áncash</button><button type="button" data-depto="Ica">Ica</button><button type="button" data-depto="Callao">Callao</button><button type="button" data-depto="Cajamarca">Cajamarca</button><button type="button" data-depto="Puno">Puno</button><button type="button" class="todas" data-ver-deptos>Ver los 25 departamentos →</button>
@@ -2842,4 +2873,33 @@ if (cajaRes) new MutationObserver(() => cajaRes.querySelectorAll('article.job:no
 globalThis.postulaYo = { cargarSigo, cargarNovedades, cargarAlertas, activarNotificaciones };
 })();
 </script>
-<script type="module" src="./postula-cv.mjs"></script><script type="module" src="./postula-formacion.mjs"></script><script type="module" src="./postula-oportunidades.mjs"></script></body></html>
+<script type="module" src="./postula-cv.mjs"></script><script type="module" src="./postula-formacion.mjs"></script><script type="module" src="./postula-oportunidades.mjs"></script><script id="postula-pais-ui">
+(() => {
+  'use strict';
+  const p = window.POSTULA_PAIS || 'PE';
+  const sel = document.getElementById('postula-pais');
+  if (sel) {
+    sel.value = p;
+    sel.addEventListener('change', () => {
+      try { localStorage.setItem('postula_pais', sel.value); } catch (e) {}
+      const u = new URL(location.href); u.searchParams.delete('pais'); u.searchParams.delete('departamento');
+      location.href = u.toString();
+    });
+  }
+  if (p === 'PE') return;
+  const DEPTOS = { CO: ['Bogotá D.C.', 'Antioquia', 'Valle del Cauca', 'Atlántico', 'Bolívar', 'Santander', 'Cundinamarca', 'Norte de Santander', 'Risaralda', 'Caldas', 'Quindío', 'Tolima', 'Magdalena', 'Meta', 'Nariño', 'Córdoba', 'Cesar', 'Huila', 'Cauca', 'Sucre', 'Boyacá', 'La Guajira', 'Casanare', 'Caquetá', 'Chocó', 'Arauca', 'Putumayo', 'San Andrés', 'Amazonas', 'Guaviare', 'Guainía', 'Vaupés', 'Vichada'] };
+  const NOMBRE = { CO: 'Colombia' };
+  const lista = DEPTOS[p] || [];
+  const llenar = (s, conTodos) => { if (!s) return; const v = s.value; s.innerHTML = ''; if (conTodos) s.add(new Option('Todos', 'Todos')); for (const d of lista) s.add(new Option(d, d)); if ([...s.options].some(o => o.value === v)) s.value = v; };
+  llenar(document.getElementById('fdepto'), true);
+  llenar(document.getElementById('pub-depto'), false);
+  const sector = document.getElementById('fsector'); if (sector) { sector.value = ''; const caja = sector.closest('div'); if (caja) caja.hidden = true; }
+  document.title = document.title.replace(/Per[uú]/g, NOMBRE[p]);
+  // textos visibles que nombran al Perú
+  const cambiar = n => { if (n.nodeType === 3 && /Per[uú]/.test(n.nodeValue) && !/Talento Per[uú]/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/todo el Per[uú]/g, 'toda ' + NOMBRE[p]).replace(/\bel Per[uú]\b/g, NOMBRE[p]).replace(/\bPer[uú]\b/g, NOMBRE[p]); };
+  const recorrer = r => { const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) cambiar(n); };
+  recorrer(document.body);
+  new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) { if (n.nodeType === 1) recorrer(n); else cambiar(n); } }).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+</body></html>
