@@ -1899,7 +1899,8 @@ function show(q, region) {
  if(region) indeed.searchParams.set('l',region+', Perú');
  link(indeed.href,'Indeed Perú', true);
  // Los demás portales se enlazan a sus portales oficiales, sin atribuir filtros no verificados.
- link('https://www.bumeran.com.pe/','Bumeran Perú');
+ // Bumeran: solo se arma el enlace de su buscador con el puesto (no leemos su web); la región se elige allí
+ link(q ? 'https://www.bumeran.com.pe/empleos-busqueda-'+slug(q)+'.html' : 'https://www.bumeran.com.pe/','Bumeran Perú', Boolean(q));
  link('https://www.gob.pe/23475-buscar-trabajo-en-el-portal-empleos-peru','Empleos Perú (MTPE)');
  link('https://agrochamba.com/trabajos/','Agrochamba');
  const group=synonymSets.find(g=>g.some(x=>fold(x)===fold(q)));
