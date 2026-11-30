@@ -277,7 +277,7 @@ export function bindOpportunities(doc,request=fetch){
  sync(doc.documentElement.dataset.postulaAccount);
 }
 export function bindFunding(panel){
- const programs=[
+ const PERU=[
   ['Beca','Beca 18','Perú','Integral','Consultar cronograma','Para iniciar estudios superiores. Consulta los requisitos de rendimiento académico y demás criterios de tu modalidad.','https://www.pronabec.gob.pe/Beca-18/'],
   ['Beca','Beca Generación del Bicentenario','Extranjero','Según bases','Edición 2026 · consultar estado oficial','Maestría o doctorado en el extranjero. Verifica en las bases el grado previo exigido y los requisitos de admisión.','https://www.pronabec.gob.pe/beca-generacion-bicentenario-2026/'],
   ['Beca','Erasmus Mundus Joint Masters','Extranjero','Beca según programa','Fecha según cada máster','Para egresados de un grado universitario o estudiantes de último año, según el programa. Las becas pueden cubrir participación, viaje, visado y manutención.','https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters'],
@@ -285,6 +285,29 @@ export function bindFunding(panel){
   ['Curso gratuito','CAPACÍTA-T','En línea','Gratuito','Acceso a la plataforma','Cursos del MTPE en habilidades digitales, empleabilidad y oficios.','https://www.gob.pe/23794-obtener-capacitacion-y-certificacion-en-empleos-peru'],
   ['Curso gratuito','IBM SkillsBuild','En línea','Gratuito','Acceso a la plataforma','Formación digital sobre datos, tecnología y habilidades profesionales.','https://skillsbuild.org/es/about']
  ];
+ const COLOMBIA=[
+  ['Beca','Becas y créditos del ICETEX','Colombia','Según convocatoria','Consultar cronograma','Créditos educativos y becas para pregrado, posgrado, educación para el trabajo e idiomas, en Colombia y en el exterior.','https://web.icetex.gov.co/becas'],
+  ['Prácticas','Estado Joven: prácticas en el sector público','Colombia','Según convocatoria','Consultar cronograma','Prácticas laborales pagadas en entidades públicas para estudiantes técnicos, tecnólogos, universitarios y del SENA. Busca las plazas con las palabras «Estado Joven» en el Servicio Público de Empleo.','https://www1.funcionpublica.gov.co/web/estado-joven'],
+  ['Beca','Colfuturo','Extranjero','Según programa','Consultar cronograma','Financiación para maestrías y doctorados en universidades del exterior.','https://www.colfuturo.org/'],
+  ['Beca','Becas de la OEA','Extranjero','Según programa','Consultar cronograma','Maestrías y doctorados para ciudadanos de los países miembros de la OEA.','https://www.oas.org/es/becas/'],
+  ['Beca','Erasmus Mundus Joint Masters','Extranjero','Beca según programa','Fecha según cada máster','Para egresados de un grado universitario o estudiantes de último año, según el programa. Las becas pueden cubrir participación, viaje, visado y manutención.','https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters'],
+  ['Beca','Fundación Carolina','Extranjero','Según programa','Edición 2026–2027 cerrada','Consulta las próximas convocatorias de posgrado y doctorado en España.','https://www.fundacioncarolina.es/convocatoria-de-becas-2026-2027/'],
+  ['Curso gratuito','SENA: cursos cortos virtuales','En línea','Gratuito','Acceso a la plataforma','Más de 400 cursos gratuitos con certificado en la plataforma Zajuna.','https://zajuna.sena.edu.co/'],
+  ['Curso gratuito','AvanzaTEC (MinTIC)','En línea','Gratuito','Acceso a la plataforma','Cursos de inteligencia artificial, ciberseguridad, datos y nube con certificación.','https://www.avanzatec.gov.co/'],
+  ['Curso gratuito','IBM SkillsBuild','En línea','Gratuito','Acceso a la plataforma','Formación digital sobre datos, tecnología y habilidades profesionales.','https://skillsbuild.org/es/about']
+ ];
+ const ESPANA=[
+  ['Beca','Becas de carácter general del Ministerio de Educación','España','Según bases','Edición 2026–2027 cerrada','Para bachillerato, FP y universidad. La convocatoria 2026–2027 se pudo solicitar del 7 de abril al 18 de mayo de 2026.','https://www.becaseducacion.gob.es/becas-y-ayudas.html'],
+  ['Prácticas','Garantía Juvenil','España','Según programa','Consultar cronograma','Para jóvenes de 16 a 29 años que no estudian ni trabajan: ofertas de empleo, formación y prácticas. Inscripción en el SEPE.','https://www.sepe.es/HomeSepe/encontrar-trabajo/Garantia-Juvenil.html'],
+  ['Beca','Erasmus Mundus Joint Masters','Extranjero','Beca según programa','Fecha según cada máster','Para egresados de un grado universitario o estudiantes de último año, según el programa. Las becas pueden cubrir participación, viaje, visado y manutención.','https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters'],
+  ['Curso gratuito','Formación para el empleo (SEPE y Fundae)','En línea','Gratuito','Acceso a la plataforma','Cursos online gratuitos para personas desempleadas, ocupadas y autónomas, con muchos cursos de digitalización.','https://www.sepe.es/HomeSepe/formacion-trabajo'],
+  ['Curso gratuito','Formación Profesional a distancia','En línea','Gratuito','Consultar cronograma','Ciclos de FP a distancia en centros públicos. Plazos según cada comunidad autónoma.','https://www.todofp.es/inicio.html'],
+  ['Curso gratuito','IBM SkillsBuild','En línea','Gratuito','Acceso a la plataforma','Formación digital sobre datos, tecnología y habilidades profesionales.','https://skillsbuild.org/es/about']
+ ];
+ const PAIS=(globalThis.POSTULA_PAIS||'PE').toUpperCase();
+ const programs=PAIS==='CO'?COLOMBIA:PAIS==='ES'?ESPANA:PERU;
+ const tipoSelect=panel.querySelector('#becas-tipo');
+ if(tipoSelect&&programs.some(item=>item[0]==='Prácticas')&&![...tipoSelect.options].some(o=>o.value==='Prácticas'))tipoSelect.add(new Option('Prácticas','Prácticas'));
  const filters=[...panel.querySelectorAll('select')];
  const list=panel.querySelector('#becas-list'),status=panel.querySelector('#becas-status');
  const requirements=panel.querySelector('#becas-requisitos');

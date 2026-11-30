@@ -3,8 +3,11 @@ const types=new Set(['Curso','Carrera técnica','Maestría','Doctorado']);
 const institutionTypes=new Set(['Universidad','Instituto','Entidad pública']);
 const modes=new Set(['Presencial','Semipresencial','A distancia']);
 const language=new Intl.Collator('es-PE');
+const PAIS=(globalThis.POSTULA_PAIS||'PE').toUpperCase();
+const HOME={CO:'Colombia',ES:'España'}[PAIS]||'Perú';
+const CATALOGO={CO:'./formacion-colombia.json',ES:'./formacion-espana.json'}[PAIS]||'./formacion-peru.json';
 const domains=new Map([
- ['Perú',['edu.pe','gob.pe']],['España',['uoc.edu','uned.es']],['Chile',['uchile.cl']],['Colombia',['uniandes.edu.co']]
+ ['Perú',['edu.pe','gob.pe']],['España',['uoc.edu','uned.es','sepe.es','gob.es','todofp.es','eoi.es','gencat.cat','jcyl.es']],['Chile',['uchile.cl']],['Colombia',['edu.co','gov.co']]
 ]);
 function officialUrl(value,country){
  try{
@@ -18,7 +21,7 @@ function officialUrl(value,country){
 const directoryHosts=new Set(['senaticttc.com','www.camcopiura.org.pe']);
 function normalizeSource(source){
  if(!source||!['name','summary','url'].every(key=>typeof source[key]==='string'&&source[key].trim()))return null;
- let url=officialUrl(source.url,'Perú');
+ let url=officialUrl(source.url,HOME);
  if(!url){
   try{
    const link=new URL(source.url);
@@ -67,7 +70,7 @@ export function relatedTraining(programs,title,details=''){
   const topics=mentioned.filter(([,pattern])=>pattern.test(content)).map(([name])=>name);
   if(!topics.length&&!areas.has(program.area))continue;
   const reason=topics.length?'Tema mencionado en la vacante: '+topics.join(', '):'Área relacionada con el puesto: '+program.area;
-  const score=topics.length*20+(areas.has(program.area)?5:0)+(levels.get(program.type)??0)+(program.country==='Perú'?2:0);
+  const score=topics.length*20+(areas.has(program.area)?5:0)+(levels.get(program.type)??0)+(program.country===HOME?2:0);
   suggestions.push({program,reason,score});
  }
  suggestions.sort((a,b)=>b.score-a.score||language.compare(a.program.title,b.program.title));
@@ -78,7 +81,7 @@ function trainingData(request){
  let pending;
  return ()=>{
   pending??=(async()=>{
-   const url=new URL('./formacion-peru.json',import.meta.url);
+   const url=new URL(CATALOGO,import.meta.url);
    const response=await request(url.href,{credentials:'same-origin',cache:'no-cache'});
    if(!response.ok)throw Error('catalog unavailable');
    const data=await response.json();
@@ -120,7 +123,7 @@ export function bindTraining(panel,request=fetch,readCatalog,readSources){
  let programs,related,loading=false;
  const fields=[keyword,type,area,department,mode,institution,institutionType,country];
  const matchesCountry=program=>!country.value||(country.value==='extranjero'
-  ?program.country!=='Perú':program.country===country.value);
+  ?program.country!==HOME:program.country===country.value);
  const element=(tag,text,className)=>{
   const node=document.createElement(tag);
   if(text)node.textContent=text;
@@ -139,7 +142,7 @@ export function bindTraining(panel,request=fetch,readCatalog,readSources){
   if(!programs)return;
   relatedNote.hidden=!related;
   if(related)relatedTitle.textContent='Formación relacionada con: '+related.title;
-  panel.querySelector('#formacion-exterior-note').hidden=country.value==='Perú';
+  panel.querySelector('#formacion-exterior-note').hidden=PAIS!=='PE'||country.value==='Perú';
   const terms=normalize(keyword.value).trim().split(/\s+/).filter(Boolean);
   const candidates=related?related.programs:programs;
   const matches=candidates.filter(program=>{
@@ -182,7 +185,7 @@ export function bindTraining(panel,request=fetch,readCatalog,readSources){
     element('p',source.summary,'muted'));
    entries.append(entry);
   }
-  directory.append(element('summary','Catálogos de cursos en Perú ('+sources.length+')'),entries);
+  directory.append(element('summary','Catálogos de cursos en '+HOME+' ('+sources.length+')'),entries);
   list.before(directory);
  }
  function updateInstitutions(){
@@ -218,7 +221,7 @@ export function bindTraining(panel,request=fetch,readCatalog,readSources){
  }
  keyword.addEventListener('input',render);
  function syncCountry(){
-  department.disabled=Boolean(country.value&&country.value!=='Perú');
+  department.disabled=Boolean(country.value&&country.value!==HOME);
   if(department.disabled)department.value='';
   updateInstitutions();
  }

@@ -293,7 +293,7 @@ body.postula-sin-busqueda #postula-results-unified{display:none}
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icono.svg"><link rel="icon" type="image/png" sizes="192x192" href="icono-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b3a63"><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><script id="postula-pais-red">
 (function () {
   var API = 'https://postula-catalogo.inversionesgeneralesakg.workers.dev';
-  var PAISES = ['PE', 'CO'];
+  var PAISES = ['PE', 'CO', 'ES'];
   var p = '';
   try { p = new URLSearchParams(location.search).get('pais') || localStorage.getItem('postula_pais') || 'PE'; } catch (e) { p = 'PE'; }
   p = String(p).toUpperCase();
@@ -327,7 +327,7 @@ html[data-pais="CO"] .postula-solo-pe { display:none !important; }
 <header>
  <div class="postula-masthead">
   <div><div class="postula-marca"><svg class="postula-logo" width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M18 28 L36 50 L18 72" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 28 L58 50 L40 72" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 28 L80 50 L62 72" fill="none" stroke="#F5A524" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>POSTULA</h1></div><p>Nosotros buscamos. Tú avanzas.</p></div>
-  <label class="postula-pais" title="País"><span aria-hidden="true">🌎</span><select id="postula-pais" aria-label="País"><option value="PE">🇵🇪 Perú</option><option value="CO">🇨🇴 Colombia</option></select></label>
+  <label class="postula-pais" title="País"><span aria-hidden="true">🌎</span><select id="postula-pais" aria-label="País"><option value="PE">🇵🇪 Perú</option><option value="CO">🇨🇴 Colombia</option><option value="ES">🇪🇸 España</option></select></label>
   <a id="postula-complaints-link" href="https://postula-jooble-test.inversionesgeneralesakg.workers.dev/prueba-jooble/legal.html#reclamaciones">Libro de Reclamaciones</a>
  </div>
 </header>
@@ -1542,6 +1542,7 @@ function present(feeds,cached,discoveredJobs=[]){
  }
 }
 button.addEventListener('click',async()=>{
+ if((window.POSTULA_PAIS||'PE')!=='PE'){results.replaceChildren();status.textContent='';return;} // portales de empresas en vivo: solo Perú
  const raw=document.getElementById('ftexto').value.trim(),phrase=clean(raw,81),selection=document.getElementById('fdepto').value,region=selection==='Todos'?'':selection;
  if(phrase.length>80||/@|https?:|\b\d{5,}\b/i.test(raw)||phrase&&!/^[\p{L}\p{M}\p{N} .,+&()\-]+$/u.test(phrase)||region&&!departments.has(region)){
   results.replaceChildren();status.textContent='Usa hasta 80 caracteres para el puesto, sin correos, teléfonos ni enlaces.';return;
@@ -2064,16 +2065,26 @@ const form = $('pub-form'), out = $('pub-resultado'), tipo = $('pub-tipo'), doc 
 for (const d of DEPS) $('pub-depto').add(new Option(d, d));
 const hoy = new Date(), max = new Date(Date.now() + 60 * 864e5);
 $('pub-vence').min = hoy.toISOString().slice(0, 10); $('pub-vence').max = max.toISOString().slice(0, 10);
-tipo.addEventListener('change', () => {
-  const ruc = tipo.value === 'RUC';
-  $('pub-doc-label').textContent = ruc ? 'RUC (11 dígitos)' : 'DNI (8 dígitos)';
-  doc.maxLength = ruc ? 11 : 8;
-  $('pub-empresa-label').textContent = ruc ? 'Nombre de la empresa' : 'Tu nombre o el de tu negocio';
-});
+const PAIS = window.POSTULA_PAIS || 'PE';
+const DOCS = {
+  PE: [['RUC', 'Empresa (RUC)', 'RUC (11 dígitos)', 11, true], ['DNI', 'Persona (DNI)', 'DNI (8 dígitos)', 8, false]],
+  CO: [['NIT', 'Empresa (NIT)', 'NIT (9 dígitos, con o sin dígito de verificación)', 10, true], ['CC', 'Persona (cédula)', 'Cédula de ciudadanía', 10, false]],
+  ES: [['CIF', 'Empresa (CIF)', 'CIF (ej. B12345678)', 9, true], ['NIF', 'Persona (NIF o NIE)', 'NIF o NIE (ej. 12345678Z)', 9, false]]
+}[PAIS] || [];
+tipo.replaceChildren(...DOCS.map(([v, t]) => new Option(t, v)));
+const ajustarDoc = () => {
+  const d = DOCS.find(x => x[0] === tipo.value) || DOCS[0];
+  $('pub-doc-label').textContent = d[2];
+  doc.maxLength = d[3];
+  doc.inputMode = PAIS === 'ES' ? 'text' : 'numeric';
+  $('pub-empresa-label').textContent = d[4] ? 'Nombre de la empresa' : 'Tu nombre o el de tu negocio';
+};
+tipo.addEventListener('change', ajustarDoc); ajustarDoc();
 const el = (tag, text, css) => { const n = document.createElement(tag); if (text) n.textContent = text; if (css) n.className = css; return n; };
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const datos = Object.fromEntries(new FormData(form));
+  datos.pais = PAIS;
   out.replaceChildren(el('p', 'Revisando tu aviso…', 'muted'));
   $('pub-enviar').disabled = true;
   try {
@@ -2890,7 +2901,9 @@ globalThis.postulaYo = { cargarSigo, cargarNovedades, cargarAlertas, activarNoti
   }
   if (p === 'PE') return;
   const DEPTOS = { CO: ['Bogotá D.C.', 'Antioquia', 'Valle del Cauca', 'Atlántico', 'Bolívar', 'Santander', 'Cundinamarca', 'Norte de Santander', 'Risaralda', 'Caldas', 'Quindío', 'Tolima', 'Magdalena', 'Meta', 'Nariño', 'Córdoba', 'Cesar', 'Huila', 'Cauca', 'Sucre', 'Boyacá', 'La Guajira', 'Casanare', 'Caquetá', 'Chocó', 'Arauca', 'Putumayo', 'San Andrés', 'Amazonas', 'Guaviare', 'Guainía', 'Vaupés', 'Vichada'] };
-  const NOMBRE = { CO: 'Colombia' };
+  DEPTOS.ES = ['Comunidad de Madrid', 'Cataluña', 'Andalucía', 'Comunidad Valenciana', 'País Vasco', 'Galicia', 'Castilla y León', 'Islas Baleares', 'Canarias', 'Aragón', 'Región de Murcia', 'Castilla-La Mancha', 'Navarra', 'Asturias', 'Cantabria', 'Extremadura', 'La Rioja', 'Ceuta', 'Melilla'];
+  const NOMBRE = { CO: 'Colombia', ES: 'España' };
+  const LEY = { CO: 'la ley colombiana', ES: 'la ley española' };
   const lista = DEPTOS[p] || [];
   const llenar = (s, conTodos) => { if (!s) return; const v = s.value; s.innerHTML = ''; if (conTodos) s.add(new Option('Todos', 'Todos')); for (const d of lista) s.add(new Option(d, d)); if ([...s.options].some(o => o.value === v)) s.value = v; };
   llenar(document.getElementById('fdepto'), true);
@@ -2898,8 +2911,9 @@ globalThis.postulaYo = { cargarSigo, cargarNovedades, cargarAlertas, activarNoti
   const sector = document.getElementById('fsector'); if (sector) { sector.value = ''; const caja = sector.closest('div'); if (caja) caja.hidden = true; }
   document.title = document.title.replace(/Per[uú]/g, NOMBRE[p]);
   // textos visibles que nombran al Perú
-  const cambiar = n => { if (n.nodeType === 3 && /Per[uú]/.test(n.nodeValue) && !/Talento Per[uú]/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/todo el Per[uú]/g, 'toda ' + NOMBRE[p]).replace(/\bel Per[uú]\b/g, NOMBRE[p]).replace(/\bPer[uú]\b/g, NOMBRE[p]); };
+  const cambiar = n => { if (n.nodeType === 3 && /la ley peruana/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/la ley peruana/g, LEY[p]); if (n.nodeType === 3 && /Per[uú]/.test(n.nodeValue) && !/Talento Per[uú]/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/hora de Per[uú]/g, p === 'ES' ? 'hora de Lima' : 'hora de ' + NOMBRE[p]).replace(/todo el Per[uú]/g, 'toda ' + NOMBRE[p]).replace(/\bel Per[uú](?![\wáéíóúñ])/g, NOMBRE[p]).replace(/\bPer[uú](?![\wáéíóúñ])/g, NOMBRE[p]).replace(/\bperuanos\b/g, {CO:'colombianos',ES:'españoles'}[p] || 'peruanos'); };
   const recorrer = r => { const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) cambiar(n); };
+  if (p === 'ES') document.querySelectorAll('label, h2, h3, h4, summary, button, option').forEach(e => { for (const n of e.childNodes) if (n.nodeType === 3 && /Departamento/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/Departamentos/g, 'Comunidades autónomas').replace(/Departamento/g, 'Comunidad autónoma'); });
   recorrer(document.body);
   new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) { if (n.nodeType === 1) recorrer(n); else cambiar(n); } }).observe(document.body, { childList: true, subtree: true });
 })();

@@ -1,0 +1,238 @@
+{
+ "verifiedOn": "2026-11-30",
+ "programs": [
+  {
+   "type": "Curso",
+   "title": "Cursos complementarios virtuales del SENA",
+   "area": "Varias áreas",
+   "modes": [
+    "A distancia"
+   ],
+   "summary": "Más de 400 cursos cortos y gratuitos con certificado: tecnología, administración, finanzas, logística, agro, industria y servicios.",
+   "url": "https://zajuna.sena.edu.co/",
+   "institution": "SENA · Zajuna",
+   "institutionType": "Entidad pública",
+   "departments": [],
+   "country": "Colombia",
+   "price": "Gratuito"
+  },
+  {
+   "type": "Carrera técnica",
+   "title": "Técnicos y tecnólogos del SENA",
+   "area": "Varias áreas",
+   "modes": [
+    "Presencial",
+    "A distancia"
+   ],
+   "summary": "Programas gratuitos de nivel auxiliar, operario, técnico y tecnólogo en todo el país. La inscripción se hace en Betowa.",
+   "url": "https://betowa.sena.edu.co/",
+   "institution": "SENA · Betowa",
+   "institutionType": "Entidad pública",
+   "departments": [],
+   "country": "Colombia",
+   "price": "Gratuito"
+  },
+  {
+   "type": "Curso",
+   "title": "AvanzaTEC: inteligencia artificial, ciberseguridad, datos y nube",
+   "area": "Datos y tecnología",
+   "modes": [
+    "A distancia"
+   ],
+   "summary": "Cursos virtuales gratuitos del MinTIC con aliados tecnológicos y certificación internacional.",
+   "url": "https://www.avanzatec.gov.co/",
+   "institution": "MinTIC · AvanzaTEC",
+   "institutionType": "Entidad pública",
+   "departments": [],
+   "country": "Colombia",
+   "price": "Gratuito"
+  },
+  {
+   "type": "Curso",
+   "title": "Social Tech: marketing digital y redes sociales",
+   "area": "Comercio y marketing",
+   "modes": [
+    "A distancia"
+   ],
+   "summary": "Formación virtual gratuita del MinTIC con la Universidad Distrital para vender y crear contenido en internet.",
+   "url": "https://socialtech.gov.co/",
+   "institution": "MinTIC · Universidad Distrital",
+   "institutionType": "Entidad pública",
+   "departments": [],
+   "country": "Colombia",
+   "price": "Gratuito"
+  },
+  {
+   "type": "Curso",
+   "title": "Cursos virtuales de gestión pública",
+   "area": "Gestión y administración",
+   "modes": [
+    "A distancia"
+   ],
+   "summary": "Cursos gratuitos de Función Pública sobre el empleo público, integridad y gestión del Estado.",
+   "url": "https://www.funcionpublica.gov.co/eva/es/cursos-virtuales",
+   "institution": "Función Pública · EVA",
+   "institutionType": "Entidad pública",
+   "departments": [],
+   "country": "Colombia",
+   "price": "Gratuito"
+  },
+  {
+   "type": "Carrera técnica",
+   "title": "Tecnologías y carreras a distancia de la UNAD",
+   "area": "Varias áreas",
+   "modes": [
+    "A distancia"
+   ],
+   "summary": "Universidad pública con programas tecnológicos, profesionales y posgrados a distancia en todo el país.",
+   "url": "https://www.unad.edu.co/",
+   "institution": "Universidad Nacional Abierta y a Distancia (UNAD)",
+   "institutionType": "Universidad",
+   "departments": [],
+   "country": "Colombia",
+   "price": "Consultar costos"
+  },
+  {
+   "country": "Colombia",
+   "institution": "Universidad de los Andes",
+   "institutionType": "Universidad",
+   "type": "Maestría",
+   "title": "Maestría en Ingeniería Civil – Investigación",
+   "area": "Ingeniería y construcción",
+   "departments": [],
+   "modes": [
+    "Presencial"
+   ],
+   "summary": "Posgrado presencial en Bogotá orientado a la investigación en ingeniería civil.",
+   "url": "https://www.uniandes.edu.co/es/programas/maestria-en-ingenieria-civil-investigacion",
+   "admissionsUrl": "https://ingenieria.uniandes.edu.co/es/documentaci%C3%B3n-para-admisi%C3%B3n-al-programa"
+  },
+  {
+   "country": "Colombia",
+   "institution": "Universidad de los Andes",
+   "institutionType": "Universidad",
+   "type": "Doctorado",
+   "title": "Doctorado en Ingeniería",
+   "area": "Ingeniería y construcción",
+   "departments": [],
+   "modes": [
+    "Presencial"
+   ],
+   "summary": "Investigación doctoral presencial en Bogotá. Consulta la documentación y el proceso de selección.",
+   "url": "https://www.uniandes.edu.co/es/programas/doctorado-en-ingenieria",
+   "admissionsUrl": "https://doctorados.uniandes.edu.co/admisiones/"
+  },
+  {
+   "country": "España",
+   "institution": "Universitat Oberta de Catalunya (UOC)",
+   "institutionType": "Universidad",
+   "type": "Maestría",
+   "title": "Máster Universitario de Ciencia de Datos",
+   "area": "Datos y tecnología",
+   "departments": [],
+   "modes": [
+    "A distancia"
+   ],
+   "summary": "Formación en ciencia de datos. La ficha tiene una ruta de admisión para quienes estudiaron en Latinoamérica.",
+   "url": "https://www.uoc.edu/es/estudios/masters/master-universitario-data-science.html"
+  },
+  {
+   "country": "España",
+   "institution": "Universitat Oberta de Catalunya (UOC)",
+   "institutionType": "Universidad",
+   "type": "Doctorado",
+   "title": "Doctorado en Educación y TIC (e-learning)",
+   "area": "Educación",
+   "departments": [],
+   "modes": [
+    "A distancia"
+   ],
+   "summary": "Investigación sobre educación digital. Confirma si la beca o el itinerario que elijas exige actividades presenciales.",
+   "url": "https://www.uoc.edu/es/estudios/doctorados/doctorado-educacion-tic"
+  },
+  {
+   "country": "España",
+   "institution": "Universidad Nacional de Educación a Distancia (UNED)",
+   "institutionType": "Universidad",
+   "type": "Maestría",
+   "title": "Máster Universitario en Innovación e Investigación en Educación",
+   "area": "Educación",
+   "departments": [],
+   "modes": [
+    "A distancia"
+   ],
+   "summary": "Clases a distancia con exámenes presenciales en centros asociados. Confirma la sede de examen antes de postular.",
+   "url": "https://www.uned.es/universidad/inicio/en/estudios/masteres/master-universitario-en-innovacion-e-investigacion-en-educacion.html?idContenido=11",
+   "admissionsUrl": "https://www.uned.es/universidad/inicio/estudios/masteres/informacion-general/acceso-titulados-extranjeros.html"
+  },
+  {
+   "country": "España",
+   "institution": "Universidad Nacional de Educación a Distancia (UNED)",
+   "institutionType": "Universidad",
+   "type": "Doctorado",
+   "title": "Doctorado en Educación",
+   "area": "Educación",
+   "departments": [],
+   "modes": [],
+   "summary": "Investigación doctoral en educación. Revisa la autorización de acceso con títulos obtenidos fuera de España.",
+   "url": "https://www.uned.es/universidad/facultades/escueladoctorado/programas-de-doctorado/doctorado-en-educacion.html?idContenido=13",
+   "admissionsUrl": "https://www.uned.es/universidad/inicio/estudios/masteres/informacion-general/acceso-titulados-extranjeros.html"
+  },
+  {
+   "country": "Chile",
+   "institution": "Universidad de Chile",
+   "institutionType": "Universidad",
+   "type": "Maestría",
+   "title": "Magíster en Salud Pública",
+   "area": "Salud",
+   "departments": [],
+   "modes": [],
+   "summary": "Posgrado en salud pública. Consulta el calendario y la documentación solicitada a postulantes internacionales.",
+   "url": "https://saludpublica.uchile.cl/postgrado/magister-en-salud-publica/postulaciones-2027"
+  },
+  {
+   "country": "Chile",
+   "institution": "Universidad de Chile",
+   "institutionType": "Universidad",
+   "type": "Doctorado",
+   "title": "Doctorado en Salud Pública",
+   "area": "Salud",
+   "departments": [],
+   "modes": [],
+   "summary": "Investigación en salud pública. La convocatoria contempla postulantes extranjeros con formación afín.",
+   "url": "https://medicina.uchile.cl/postgrado/doctorados/salud-publica"
+  }
+ ],
+ "sources": [
+  {
+   "name": "SENA · Betowa",
+   "summary": "Inscripción a técnicos, tecnólogos y cursos del SENA.",
+   "url": "https://betowa.sena.edu.co/"
+  },
+  {
+   "name": "SENA · Zajuna",
+   "summary": "Cursos cortos virtuales del SENA.",
+   "url": "https://zajuna.sena.edu.co/"
+  },
+  {
+   "name": "SENA · Sofía Plus",
+   "summary": "Resultados de selección, historial y certificados del SENA.",
+   "url": "https://portal.senasofiaplus.edu.co/"
+  },
+  {
+   "name": "MinTIC · AvanzaTEC",
+   "summary": "Cursos gratuitos de tecnología con certificación.",
+   "url": "https://www.avanzatec.gov.co/"
+  },
+  {
+   "name": "Función Pública · EVA",
+   "summary": "Cursos virtuales sobre gestión pública.",
+   "url": "https://www.funcionpublica.gov.co/eva/es/cursos-virtuales"
+  },
+  {
+   "name": "ICETEX",
+   "summary": "Becas y créditos para estudiar en Colombia y en el exterior.",
+   "url": "https://web.icetex.gov.co/becas"
+  }
+ ]
+}
