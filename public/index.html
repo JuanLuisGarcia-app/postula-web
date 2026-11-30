@@ -732,6 +732,7 @@ html[data-europa] .postula-no-europa { display:none !important; }
  </div>
 <p class="muted" id="premium-mp-txt">Pagas una sola vez por el periodo que elijas con <strong>Yape, tarjeta o PagoEfectivo</strong> a través de Mercado Pago. No hay cobros automáticos: antes de que venza te avisamos para que renueves si quieres. No se devuelve el dinero de los días no usados. Al pagar aceptas los <a href="terminos.html" target="_blank">términos y condiciones</a>.</p>
  <p class="muted" id="premium-polar-txt" hidden>Pagas una sola vez por el periodo que elijas con <strong>tarjeta de crédito o débito</strong> a través de Polar, que procesa el pago y aplica los impuestos de tu país. No hay cobros automáticos: antes de que venza te avisamos para que renueves si quieres. No se devuelve el dinero de los días no usados. Al pagar aceptas los <a href="terminos.html" target="_blank">términos y condiciones</a>.</p>
+ <p class="muted" id="premium-mp-intl-txt" hidden>Pagas una sola vez por el periodo que elijas con <strong>tarjeta de crédito o débito</strong> a través de Mercado Pago. El precio está en <strong>soles peruanos (S/)</strong>: tu banco lo convierte a tu moneda y puede cobrar una comisión por compra en el exterior. No hay cobros automáticos: antes de que venza te avisamos para que renueves si quieres. No se devuelve el dinero de los días no usados. Al pagar aceptas los <a href="terminos.html" target="_blank">términos y condiciones</a>.</p>
  <p class="fine" id="premium-pais" hidden>Muy pronto podrás pagar Premium desde tu país. Mientras tanto, tus alertas son ilimitadas y gratis.</p>
 </section>
 <section id="becas" class="panel hidden">
@@ -2711,9 +2712,11 @@ function preciosPais(s) {
   const pais = window.POSTULA_PAIS || 'PE', precios = s && s.polar && s.polar.precios;
   const intl = pais !== 'PE' && precios && Object.keys(precios).length > 0;
   q('#premium-mp-txt').hidden = pais !== 'PE';
+  window.POSTULA_POLAR = !!intl;
   q('#premium-polar-txt').hidden = !intl;
-  q('#premium-pais').hidden = pais === 'PE' || intl;
-  q('#premium-planes').hidden = pais !== 'PE' && !intl;
+  q('#premium-mp-intl-txt').hidden = pais === 'PE' || intl;
+  q('#premium-pais').hidden = true;
+  q('#premium-planes').hidden = false;
   const meses = { mensual: 1, trimestral: 3, anual: 12 };
   document.querySelectorAll('#premium-planes [data-plan]').forEach(b => {
     if (!b.dataset.orig) b.dataset.orig = b.innerHTML;
@@ -2729,7 +2732,8 @@ function preciosPais(s) {
 async function cargarPremium(pagoId) {
   const caja = q('#premium-estado'); if (!caja) return;
   const pais = window.POSTULA_PAIS || 'PE';
-  q('#premium-pais').hidden = pais === 'PE';
+  q('#premium-pais').hidden = true;
+  q('#premium-mp-intl-txt').hidden = pais === 'PE';
   if (pais !== 'PE') q('#premium-mp-txt').hidden = true;
   if (!sesion()) { caja.innerHTML = '<p class="muted">Inicia sesión para ver tu plan. Al crear tu cuenta tienes <strong>7 días de Premium gratis</strong>, sin tarjeta.</p>'; return; }
   try {
@@ -2748,7 +2752,7 @@ document.addEventListener('click', async ev => {
   const b = ev.target.closest('[data-plan]'); if (!b) return;
   if (!sesion()) { aviso('Inicia sesión o crea tu cuenta para elegir un plan.', true); tab('cuenta'); return; }
   document.querySelectorAll('[data-plan]').forEach(x => x.disabled = true);
-  try { const r = await api('/yo/pagar', { method: 'POST', body: { plan: b.dataset.plan, pasarela: (window.POSTULA_PAIS || 'PE') !== 'PE' ? 'polar' : 'mp' } }); location.href = r.url; }
+  try { const r = await api('/yo/pagar', { method: 'POST', body: { plan: b.dataset.plan, pasarela: (window.POSTULA_PAIS || 'PE') !== 'PE' && window.POSTULA_POLAR ? 'polar' : 'mp' } }); location.href = r.url; }
   catch (e) { fallo(e); document.querySelectorAll('[data-plan]').forEach(x => x.disabled = false); }
 });
 document.querySelectorAll('[data-tab="premium"]').forEach(b => b.addEventListener('click', () => cargarPremium()));
