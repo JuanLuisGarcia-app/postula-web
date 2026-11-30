@@ -4,8 +4,9 @@ const institutionTypes=new Set(['Universidad','Instituto','Entidad pública']);
 const modes=new Set(['Presencial','Semipresencial','A distancia']);
 const language=new Intl.Collator('es-PE');
 const PAIS=(globalThis.POSTULA_PAIS||'PE').toUpperCase();
-const HOME={CO:'Colombia',ES:'España',FR:'Francia',DE:'Alemania',PT:'Portugal',EU:'Unión Europea'}[PAIS]||'Perú';
-const CATALOGO={CO:'./formacion-colombia.json',ES:'./formacion-espana.json',FR:'./formacion-europa.json',DE:'./formacion-europa.json',PT:'./formacion-europa.json',EU:'./formacion-europa.json'}[PAIS]||'./formacion-peru.json';
+const EUROPA_OTROS=['AT', 'BE', 'BG', 'CY', 'CZ', 'HR', 'DK', 'SK', 'SI', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'NL', 'PL', 'RO', 'SE', 'CH'];
+const HOME={CO:'Colombia',ES:'España',FR:'Francia',DE:'Alemania',PT:'Portugal',EU:'Unión Europea'}[PAIS]||(EUROPA_OTROS.includes(PAIS)?'Unión Europea':'Perú');
+const CATALOGO={CO:'./formacion-colombia.json',ES:'./formacion-espana.json',FR:'./formacion-europa.json',DE:'./formacion-europa.json',PT:'./formacion-europa.json',EU:'./formacion-europa.json'}[PAIS]||(EUROPA_OTROS.includes(PAIS)?'./formacion-europa.json':'./formacion-peru.json');
 const domains=new Map([
  ['Perú',['edu.pe','gob.pe']],['España',['uoc.edu','uned.es','sepe.es','gob.es','todofp.es','eoi.es','gencat.cat','jcyl.es']],['Chile',['uchile.cl']],['Colombia',['edu.co','gov.co']],['Unión Europea',['europa.eu']],['Francia',['francetravail.fr','gouv.fr','campusfrance.org']],['Alemania',['arbeitsagentur.de','make-it-in-germany.com','daad.de']],['Portugal',['iefp.pt']]
 ]);

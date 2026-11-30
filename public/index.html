@@ -293,14 +293,17 @@ body.postula-sin-busqueda #postula-results-unified{display:none}
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icono.svg"><link rel="icon" type="image/png" sizes="192x192" href="icono-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b3a63"><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><script id="postula-pais-red">
 (function () {
   var API = 'https://postula-catalogo.inversionesgeneralesakg.workers.dev';
-  var PAISES = ['PE', 'CO', 'ES', 'FR', 'DE', 'PT', 'EU'];
+  var PAISES = ['PE', 'CO', 'ES', 'FR', 'DE', 'PT', 'AT', 'BE', 'BG', 'CY', 'CZ', 'HR', 'DK', 'SK', 'SI', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'NL', 'PL', 'RO', 'SE', 'CH'];
+  var EUROPA = ['ES', 'FR', 'DE', 'PT', 'AT', 'BE', 'BG', 'CY', 'CZ', 'HR', 'DK', 'SK', 'SI', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'NL', 'PL', 'RO', 'SE', 'CH'];
   var p = '';
   try { p = new URLSearchParams(location.search).get('pais') || localStorage.getItem('postula_pais') || 'PE'; } catch (e) { p = 'PE'; }
   p = String(p).toUpperCase();
   if (PAISES.indexOf(p) < 0) p = 'PE';
   try { localStorage.setItem('postula_pais', p); } catch (e) {}
   window.POSTULA_PAIS = p;
+  window.POSTULA_EUROPA = EUROPA;
   document.documentElement.setAttribute('data-pais', p);
+  if (EUROPA.indexOf(p) >= 0 && p !== 'ES') document.documentElement.setAttribute('data-europa', '1');
   if (p === 'PE') return;
   var original = window.fetch;
   window.fetch = function (input, init) {
@@ -332,14 +335,14 @@ body.postula-sin-busqueda #postula-results-unified{display:none}
 .postula-pais { display:inline-flex; align-items:center; gap:6px; font-size:.9rem; }
 .postula-pais select { border:1px solid #d9e1ea; border-radius:999px; padding:6px 12px; background:#fff; font:inherit; color:#0B3A63; font-weight:600; cursor:pointer; }
 html:not([data-pais="PE"]) .postula-solo-pe { display:none !important; }
-html[data-pais="FR"] .postula-no-europa, html[data-pais="DE"] .postula-no-europa, html[data-pais="PT"] .postula-no-europa, html[data-pais="EU"] .postula-no-europa { display:none !important; }
+html[data-europa] .postula-no-europa { display:none !important; }
 </style>
 </head>
 <body class="postula-sin-busqueda">
 <header>
  <div class="postula-masthead">
   <div><div class="postula-marca"><svg class="postula-logo" width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M18 28 L36 50 L18 72" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 28 L58 50 L40 72" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 28 L80 50 L62 72" fill="none" stroke="#F5A524" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>POSTULA</h1></div><p>Nosotros buscamos. Tú avanzas.</p></div>
-  <label class="postula-pais" title="País"><span aria-hidden="true">🌎</span><select id="postula-pais" aria-label="País"><option value="PE">🇵🇪 Perú</option><option value="CO">🇨🇴 Colombia</option><option value="ES">🇪🇸 España</option><option value="FR">🇫🇷 Francia</option><option value="DE">🇩🇪 Alemania</option><option value="PT">🇵🇹 Portugal</option><option value="EU">🇪🇺 Otros países de Europa</option></select></label><label class="postula-pais" title="Idioma"><span aria-hidden="true">🌐</span><select id="postula-idioma" aria-label="Idioma"><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option></select></label>
+  <label class="postula-pais" title="País"><span aria-hidden="true">🌎</span><select id="postula-pais" aria-label="País"><option value="PE">🇵🇪 Perú</option><option value="CO">🇨🇴 Colombia</option><option value="ES">🇪🇸 España</option><option value="FR">🇫🇷 Francia</option><option value="DE">🇩🇪 Alemania</option><option value="PT">🇵🇹 Portugal</option><optgroup label="Otros países de Europa"><option value="AT">🇦🇹 Austria</option><option value="BE">🇧🇪 Bélgica</option><option value="BG">🇧🇬 Bulgaria</option><option value="CY">🇨🇾 Chipre</option><option value="CZ">🇨🇿 Chequia</option><option value="HR">🇭🇷 Croacia</option><option value="DK">🇩🇰 Dinamarca</option><option value="SK">🇸🇰 Eslovaquia</option><option value="SI">🇸🇮 Eslovenia</option><option value="EE">🇪🇪 Estonia</option><option value="FI">🇫🇮 Finlandia</option><option value="GR">🇬🇷 Grecia</option><option value="HU">🇭🇺 Hungría</option><option value="IE">🇮🇪 Irlanda</option><option value="IS">🇮🇸 Islandia</option><option value="IT">🇮🇹 Italia</option><option value="LV">🇱🇻 Letonia</option><option value="LT">🇱🇹 Lituania</option><option value="LU">🇱🇺 Luxemburgo</option><option value="MT">🇲🇹 Malta</option><option value="NO">🇳🇴 Noruega</option><option value="NL">🇳🇱 Países Bajos</option><option value="PL">🇵🇱 Polonia</option><option value="RO">🇷🇴 Rumania</option><option value="SE">🇸🇪 Suecia</option><option value="CH">🇨🇭 Suiza</option></optgroup></select></label><label class="postula-pais" title="Idioma"><span aria-hidden="true">🌐</span><select id="postula-idioma" aria-label="Idioma"><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option></select></label>
   <a id="postula-complaints-link" href="https://postula-jooble-test.inversionesgeneralesakg.workers.dev/prueba-jooble/legal.html#reclamaciones">Libro de Reclamaciones</a>
  </div>
 </header>
@@ -2982,16 +2985,17 @@ globalThis.postulaYo = { cargarSigo, cargarNovedades, cargarAlertas, activarNoti
   DEPTOS.DE = ['Renania del Norte-Westfalia', 'Baviera', 'Baden-Wurtemberg', 'Baja Sajonia', 'Hesse', 'Sajonia', 'Berlín', 'Renania-Palatinado', 'Schleswig-Holstein', 'Turingia', 'Brandeburgo', 'Sajonia-Anhalt', 'Hamburgo', 'Mecklemburgo-Pomerania', 'Bremen', 'Sarre'];
   DEPTOS.PT = ['Grande Lisboa', 'Norte', 'Centro', 'Alentejo', 'Algarve', 'Península de Setúbal', 'Oeste y Valle del Tajo', 'Azores', 'Madeira'];
   DEPTOS.EU = ['Países Bajos', 'Bélgica', 'Austria', 'Italia', 'Irlanda', 'Polonia', 'Suecia', 'Dinamarca', 'Finlandia', 'Noruega', 'Chequia', 'Eslovaquia', 'Hungría', 'Rumania', 'Bulgaria', 'Grecia', 'Croacia', 'Eslovenia', 'Lituania', 'Letonia', 'Estonia', 'Luxemburgo', 'Malta', 'Chipre', 'Islandia', 'Suiza'];
-  const NOMBRE = { CO: 'Colombia', ES: 'España', FR: 'Francia', DE: 'Alemania', PT: 'Portugal', EU: 'Europa' };
-  const LEY = { CO: 'la ley colombiana', ES: 'la ley española', FR: 'la ley', DE: 'la ley', PT: 'la ley', EU: 'la ley' };
+  const NOMBRE = { CO: 'Colombia', ES: 'España', FR: 'Francia', DE: 'Alemania', PT: 'Portugal', EU: 'Europa', AT: 'Austria', BE: 'Bélgica', BG: 'Bulgaria', CY: 'Chipre', CZ: 'Chequia', HR: 'Croacia', DK: 'Dinamarca', SK: 'Eslovaquia', SI: 'Eslovenia', EE: 'Estonia', FI: 'Finlandia', GR: 'Grecia', HU: 'Hungría', IE: 'Irlanda', IS: 'Islandia', IT: 'Italia', LV: 'Letonia', LT: 'Lituania', LU: 'Luxemburgo', MT: 'Malta', NO: 'Noruega', NL: 'Países Bajos', PL: 'Polonia', RO: 'Rumania', SE: 'Suecia', CH: 'Suiza' };
+  const LEY = new Proxy({ CO: 'la ley colombiana', ES: 'la ley española' }, { get: (o, k) => o[k] || 'la ley' });
   const REGION = { ES: ['Comunidad autónoma', 'Comunidades autónomas'], FR: ['Región', 'Regiones'], DE: ['Estado federado', 'Estados federados'], PT: ['Región', 'Regiones'], EU: ['País', 'Países'] }[p];
   const ORIG = window.POSTULA_ORIG = window.POSTULA_ORIG || new WeakMap();
   document.querySelectorAll('[data-tab="empresa"]').forEach(b => { const li = b.closest('li'); (li && li.closest('.postula-home-actions, ul') && li !== b ? li : b).hidden = true; b.hidden = true; });
-  if (['FR', 'DE', 'PT', 'EU'].includes(p)) document.querySelectorAll('[data-tab="publicar"]').forEach(b => { b.hidden = true; const li = b.closest('li'); if (li) li.hidden = true; });
+  if (document.documentElement.hasAttribute('data-europa')) document.querySelectorAll('[data-tab="publicar"]').forEach(b => { b.hidden = true; const li = b.closest('li'); if (li) li.hidden = true; });
   const lista = DEPTOS[p] || [];
   const llenar = (s, conTodos) => { if (!s) return; const v = s.value; s.innerHTML = ''; if (conTodos) s.add(new Option('Todos', 'Todos')); for (const d of lista) s.add(new Option(d, d)); if ([...s.options].some(o => o.value === v)) s.value = v; };
   llenar(document.getElementById('fdepto'), true);
   llenar(document.getElementById('pub-depto'), false);
+  if (!lista.length) { const caja = document.getElementById('fdepto')?.closest('div'); if (caja) caja.hidden = true; }
   const sector = document.getElementById('fsector'); if (sector) { sector.value = ''; const caja = sector.closest('div'); if (caja) caja.hidden = true; }
   document.title = document.title.replace(/Per[uú]/g, NOMBRE[p]);
   // textos visibles que nombran al Perú
@@ -3015,9 +3019,9 @@ globalThis.postulaYo = { cargarSigo, cargarNovedades, cargarAlertas, activarNoti
   if (sel) { sel.value = L; sel.addEventListener('change', () => { try { localStorage.setItem('postula_idioma', sel.value); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('idioma'); location.href = u.toString(); }); }
   if (L === 'es') return;
   document.documentElement.lang = L;
-  const PN = { fr: { PE: 'Pérou', CO: 'Colombie', ES: 'Espagne', FR: 'France', DE: 'Allemagne', PT: 'Portugal', EU: 'Europe' }, de: { PE: 'Peru', CO: 'Kolumbien', ES: 'Spanien', FR: 'Frankreich', DE: 'Deutschland', PT: 'Portugal', EU: 'Europa' }, pt: { PE: 'Peru', CO: 'Colômbia', ES: 'Espanha', FR: 'França', DE: 'Alemanha', PT: 'Portugal', EU: 'Europa' } }[L];
-  const PAIS = PN[window.POSTULA_PAIS || 'PE'] || '';
-  const EN = ({ fr: { PE: 'au Pérou', CO: 'en Colombie', ES: 'en Espagne', FR: 'en France', DE: 'en Allemagne', PT: 'au Portugal', EU: 'en Europe' }, pt: { PE: 'no Peru', CO: 'na Colômbia', ES: 'em Espanha', FR: 'em França', DE: 'na Alemanha', PT: 'em Portugal', EU: 'na Europa' } }[L] || {})[window.POSTULA_PAIS || 'PE'] || ('in ' + PAIS);
+  const PN = { fr: { PE: 'Pérou', AT:'Autriche',BE:'Belgique',BG:'Bulgarie',CY:'Chypre',CZ:'Tchéquie',HR:'Croatie',DK:'Danemark',SK:'Slovaquie',SI:'Slovénie',EE:'Estonie',FI:'Finlande',GR:'Grèce',HU:'Hongrie',IE:'Irlande',IS:'Islande',IT:'Italie',LV:'Lettonie',LT:'Lituanie',LU:'Luxembourg',MT:'Malte',NO:'Norvège',NL:'Pays-Bas',PL:'Pologne',RO:'Roumanie',SE:'Suède',CH:'Suisse', CO: 'Colombie', ES: 'Espagne', FR: 'France', DE: 'Allemagne', PT: 'Portugal', EU: 'Europe' }, de: { PE: 'Peru', AT:'Österreich',BE:'Belgien',BG:'Bulgarien',CY:'Zypern',CZ:'Tschechien',HR:'Kroatien',DK:'Dänemark',SK:'Slowakei',SI:'Slowenien',EE:'Estland',FI:'Finnland',GR:'Griechenland',HU:'Ungarn',IE:'Irland',IS:'Island',IT:'Italien',LV:'Lettland',LT:'Litauen',LU:'Luxemburg',MT:'Malta',NO:'Norwegen',NL:'den Niederlanden',PL:'Polen',RO:'Rumänien',SE:'Schweden',CH:'der Schweiz', CO: 'Kolumbien', ES: 'Spanien', FR: 'Frankreich', DE: 'Deutschland', PT: 'Portugal', EU: 'Europa' }, pt: { PE: 'Peru', AT:'Áustria',BE:'Bélgica',BG:'Bulgária',CY:'Chipre',CZ:'Chéquia',HR:'Croácia',DK:'Dinamarca',SK:'Eslováquia',SI:'Eslovénia',EE:'Estónia',FI:'Finlândia',GR:'Grécia',HU:'Hungria',IE:'Irlanda',IS:'Islândia',IT:'Itália',LV:'Letónia',LT:'Lituânia',LU:'Luxemburgo',MT:'Malta',NO:'Noruega',NL:'Países Baixos',PL:'Polónia',RO:'Roménia',SE:'Suécia',CH:'Suíça', CO: 'Colômbia', ES: 'Espanha', FR: 'França', DE: 'Alemanha', PT: 'Portugal', EU: 'Europa' } }[L];
+  const PAIS = PN[window.POSTULA_PAIS || 'PE'] || (document.querySelector('#postula-pais option[value="' + (window.POSTULA_PAIS || 'PE') + '"]')?.textContent || '').replace(/^\S+\s/, '');
+  const EN = ({ fr: { PE: 'au Pérou', CO: 'en Colombie', ES: 'en Espagne', FR: 'en France', DE: 'en Allemagne', PT: 'au Portugal', EU: 'en Europe' }, pt: { PE: 'no Peru', CO: 'na Colômbia', ES: 'em Espanha', FR: 'em França', DE: 'na Alemanha', PT: 'em Portugal', EU: 'na Europa' } }[L] || {})[window.POSTULA_PAIS || 'PE'] || ({ fr: 'en ', pt: 'em ', de: 'in ' }[L] + PAIS);
   const poner = v => v.replace(/\{EN\}/g, EN).replace(/\{P\}/g, PAIS);
   const ORIG = window.POSTULA_ORIG = window.POSTULA_ORIG || new WeakMap();
   fetch('./i18n-' + L + '.json', { cache: 'no-cache' }).then(r => r.json()).then(D => {

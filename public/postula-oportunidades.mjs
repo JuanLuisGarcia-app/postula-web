@@ -314,7 +314,7 @@ export function bindFunding(panel){
   ['Curso gratuito','IBM SkillsBuild','En línea','Gratuito','Acceso a la plataforma','Formación digital sobre datos, tecnología y habilidades profesionales.','https://skillsbuild.org/es/about']
  ];
  const PAIS=(globalThis.POSTULA_PAIS||'PE').toUpperCase();
- const programs=PAIS==='CO'?COLOMBIA:PAIS==='ES'?ESPANA:['FR','DE','PT','EU'].includes(PAIS)?EUROPA:PERU;
+ const programs=PAIS==='CO'?COLOMBIA:PAIS==='ES'?ESPANA:(globalThis.POSTULA_EUROPA||['FR','DE','PT']).filter(c=>c!=='ES').includes(PAIS)?EUROPA:PERU;
  const tipoSelect=panel.querySelector('#becas-tipo');
  if(tipoSelect&&programs.some(item=>item[0]==='Prácticas')&&![...tipoSelect.options].some(o=>o.value==='Prácticas'))tipoSelect.add(new Option('Prácticas','Prácticas'));
  const filters=[...panel.querySelectorAll('select')];
