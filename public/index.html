@@ -3023,7 +3023,7 @@ document.addEventListener('click', e => {
 (async () => {
   try {
     const d = await (await fetch(API + '/total')).json(), t = d.total;
-    if (t > 100) q('#postula-insignia').textContent = 'Más de ' + (Math.floor(t / 1000) * 1000).toLocaleString('es-PE') + ' vacantes en ' + (d.n_paises || 1) + ' países · más de ' + (1000).toLocaleString('es-PE') + ' fuentes · se actualiza varias veces al día';
+    if (t > 100) q('#postula-insignia').textContent = 'Más de ' + (t >= 1e6 ? (Math.floor(t / 1e5) / 10).toLocaleString('es-PE') + ' millones de' : (Math.floor(t / 1000) * 1000).toLocaleString('es-PE')) + ' vacantes en ' + (d.n_paises || 1) + ' países · más de ' + (1000).toLocaleString('es-PE') + ' fuentes · se actualiza varias veces al día';
   } catch (e) {}
   try {
     const areas = await (await fetch(API + '/areas')).json();
