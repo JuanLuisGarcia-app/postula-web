@@ -3386,4 +3386,313 @@ async function revisar() {
 new MutationObserver(() => { if (!t) t = setTimeout(() => { t = null; revisar(); }, 150); }).observe(document.body, { childList: true, subtree: true });
 revisar();
 </script>
+<style id="postula-v8">
+/* ===== POSTULA v8: barra superior compacta y página de resultados con filtros al costado ===== */
+header{padding:0;border-bottom:1px solid #E1E8F1;background:#fff}
+.postula-masthead{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:nowrap;align-items:center;gap:20px}
+.postula-masthead>div:first-child{flex:none}
+.postula-masthead>div:first-child>p{display:none}
+.postula-marca{display:flex;align-items:center;gap:10px;cursor:pointer}
+.postula-marca h1{font-size:22px;letter-spacing:1px;margin:0}
+header .postula-logo path:nth-of-type(1){stroke:#fff}header .postula-logo path:nth-of-type(2){stroke:#F5A524}
+.postula-masthead>.postula-pais,.postula-masthead>#postula-complaints-link{display:none}
+@media (min-width:761px){
+ #nav{flex:1 1 auto;display:flex;flex-wrap:wrap;gap:4px;margin:0}
+ #nav button{background:transparent;color:#0B3A63;font-weight:500;padding:10px 14px;border-radius:10px;min-height:42px}
+ #nav button.active,#nav button.v8-activa{background:#E3EEF9;color:#0B3A63;font-weight:600}
+ #nav button:hover{background:#E3EEF9}
+ #nav .v8-sec{display:none}
+}
+.v8-cuenta{position:relative;flex:none;margin-left:auto}
+.v8-avatar{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:0;background:#F5A524;color:#1B1300;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.v8-avatar.v8-ingresar{width:auto;padding:0 16px;border-radius:10px;background:#0B3A63;color:#fff}
+.v8-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:80;width:270px;background:#fff;border:1px solid #E1E8F1;border-radius:16px;box-shadow:0 18px 40px rgba(11,58,99,.16);padding:8px;display:flex;flex-direction:column;gap:2px}
+.v8-menu[hidden]{display:none}
+.v8-menu button{all:unset;box-sizing:border-box;padding:10px 12px;border-radius:10px;color:#0B3A63;font-weight:500;cursor:pointer}
+.v8-menu button:hover,.v8-menu button:focus-visible{background:#E3EEF9}
+.v8-menu hr{border:0;border-top:1px solid #E1E8F1;margin:6px 4px}
+.v8-menu .postula-pais{display:flex;align-items:center;gap:8px;padding:4px 8px}
+.v8-menu .postula-pais select{flex:1;min-height:38px}
+.v8-menu a{padding:8px 12px;font-size:14px;color:#4A5A6E}
+main{padding-top:16px}
+#connection{font-size:13px}
+
+/* Página de resultados */
+body:not(.postula-sin-busqueda) #empleos>:not(.postula-search-hero):not(#postula-results-unified){display:none!important}
+body:not(.postula-sin-busqueda) .postula-search-hero{display:block;padding:20px 24px;border-radius:18px;min-height:0;margin-bottom:24px}
+body:not(.postula-sin-busqueda) .postula-search-content>:not(.postula-search-fields){display:none!important}
+body:not(.postula-sin-busqueda) .postula-hero-foto{display:none!important}
+body:not(.postula-sin-busqueda) .postula-search-fields{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;background:transparent;padding:0;box-shadow:none;border:0;margin:0}
+body:not(.postula-sin-busqueda) .postula-search-fields .grid{display:flex;flex-wrap:wrap;gap:12px;flex:1 1 520px;margin:0}
+body:not(.postula-sin-busqueda) .postula-search-fields .grid>div{flex:1 1 160px;grid-column:auto!important}
+body:not(.postula-sin-busqueda) .postula-search-fields .grid>div:first-child{flex:2 1 240px}
+body:not(.postula-sin-busqueda) .postula-search-fields .grid>div.v8-fsector{display:none}
+body:not(.postula-sin-busqueda) .postula-search-fields label{color:#D4E4F5;font-size:13px}
+body:not(.postula-sin-busqueda) .postula-search-fields input,body:not(.postula-sin-busqueda) .postula-search-fields select{border:0;min-height:46px}
+body:not(.postula-sin-busqueda) .postula-buscar-fila{display:flex;gap:12px;margin:0;flex:none}
+body:not(.postula-sin-busqueda) .postula-buscar-fila button{min-height:46px;margin:0}
+body:not(.postula-sin-busqueda) #alerta-nota{display:none}
+#postula-results-unified.v8{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;background:none;border:0;padding:0;margin:0;box-shadow:none}
+#v8-filtros{flex:1 1 280px;max-width:300px;min-width:0;display:flex;flex-direction:column;gap:16px;position:sticky;top:12px}
+#v8-principal{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.v8-caja{background:#fff;border:1px solid #E1E8F1;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:18px}
+.v8-caja>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:default}
+.v8-caja>summary::-webkit-details-marker{display:none}
+.v8-caja>summary strong{font-size:17px;font-family:"Space Grotesk",Inter,sans-serif}
+.v8-cuerpo{display:flex;flex-direction:column;gap:18px}
+.v8-link{all:unset;cursor:pointer;color:#0B3A63;text-decoration:underline;font-size:14px}
+.v8-grupo>span,#v8-filtros label{display:block;font-size:13px;font-weight:600;color:#4A5A6E;margin:0 0 8px}
+#v8-filtros input,#v8-filtros select{width:100%;min-height:42px;border:1px solid #C9D6E6;border-radius:10px;font-size:15px}
+#v8-filtros>.v8-caja>.v8-cuerpo>div{margin:0}
+.v8-chips{display:flex;flex-wrap:wrap;gap:8px}
+.v8-chips button{min-height:0;padding:7px 12px;border-radius:999px;border:1px solid #C9D6E6;background:#fff;color:#0B3A63;font-size:14px;font-weight:500}
+.v8-chips button[aria-pressed=true]{background:#0B3A63;border-color:#0B3A63;color:#fff;font-weight:600}
+.v8-foto{padding:0;overflow:hidden;gap:0}
+.v8-foto img{width:100%;height:150px;object-fit:cover;object-position:center 30%;display:block}
+.v8-foto div{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px}
+.v8-foto strong{font-size:16px}
+.v8-foto span{font-size:14px;line-height:1.45;color:#4A5A6E}
+.v8-foto button{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:#0B3A63}
+.v8-cabecera{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.v8-cabecera>div:first-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+#postula-results-title{margin:0;font-size:28px;font-family:"Space Grotesk",Inter,sans-serif}
+#postula-results-status{margin:0;font-size:14px}
+.v8-orden{display:flex;align-items:center;gap:8px}
+.v8-orden label{margin:0;font-size:14px;font-weight:400;color:#4A5A6E}
+.v8-orden select{min-height:40px;border:1px solid #C9D6E6;border-radius:10px;font-size:14px;width:auto}
+#postula-result-controls.v8-vacio{display:none!important}
+#postula-results-reset{display:none}
+#postula-results-cards{display:flex;flex-direction:column;gap:14px}
+#postula-results-cards .job{margin:0;border-radius:18px}
+#postula-results-cards .job .v8-fuente{display:block;font-size:13px;color:#6B7A8C;margin:-4px 0 10px}
+.v8-banda{background:#0B3A63;color:#fff;border-radius:18px;overflow:hidden;display:flex;flex-wrap:wrap;align-items:stretch}
+.v8-banda img{flex:1 1 220px;min-width:0;height:170px;object-fit:cover;display:block}
+.v8-banda>div{flex:2 1 320px;min-width:0;padding:22px 24px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.v8-banda strong{font-family:"Space Grotesk",Inter,sans-serif;font-size:22px}
+.v8-banda span{font-size:15px;line-height:1.45;color:#D4E4F5}
+.v8-banda button{align-self:flex-start;min-height:0;padding:10px 16px;border-radius:10px;border:0;background:#F5A524;color:#1B1300;font-weight:700;font-size:14px}
+@media (max-width:760px){
+ .postula-masthead{padding:10px 16px}
+ #nav button.v8-sec{display:none}
+ #nav.abierto button.v8-sec{display:flex}
+ #nav button.active,#nav button.v8-activa{background:#E3EEF9}
+ #nav button{font-weight:500}
+ main{padding-bottom:90px}
+ body:not(.postula-sin-busqueda) .postula-search-hero{padding:16px;border-radius:0 0 18px 18px;margin:-16px -16px 16px}
+ body:not(.postula-sin-busqueda) .postula-buscar-fila{flex:1 1 100%}
+ body:not(.postula-sin-busqueda) .postula-buscar-fila button{flex:1}
+ #v8-filtros{position:static;max-width:none;flex-basis:100%}
+ .v8-caja>summary{cursor:pointer}
+ .v8-caja>summary .v8-link{margin-left:auto;margin-right:14px}
+ .v8-caja>summary::after{content:"▾";font-size:18px}
+ .v8-caja[open]>summary::after{content:"▴"}
+ .v8-foto{display:none}
+ #postula-results-title{font-size:22px}
+}
+#nav button[data-v8=practicas]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10 12 5 2 10l10 5 10-5z'/%3E%3Cpath d='M6 12v5c3 2 9 2 12 0v-5'/%3E%3C/svg%3E")}
+#nav button[data-tab=cv]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z'/%3E%3Cpath d='M14 3v6h6M8 13h8M8 17h5'/%3E%3C/svg%3E")}
+</style>
+<script id="postula-v8-js">
+(() => {
+  'use strict';
+  const q = s => document.querySelector(s);
+  const nav = q('#nav'), mast = q('.postula-masthead');
+  if (!nav || !mast) return;
+  const pe = (window.POSTULA_PAIS || 'PE') === 'PE';
+  const NOMBRES = { CO: 'Colombia', ES: 'España', FR: 'Francia', DE: 'Alemania', PT: 'Portugal' };
+
+  // ---------- Barra superior ----------
+  const marca = q('.postula-marca');
+  const logo = marca && marca.querySelector('svg');
+  if (logo) logo.outerHTML = '<svg class="postula-logo" width="36" height="36" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="24" fill="#0B3A63"/><path d="M24 26 L44 50 L24 74" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 26 L74 50 L54 74" fill="none" stroke="#F5A524" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  if (marca) { marca.setAttribute('role', 'link'); marca.tabIndex = 0; const ir = () => { location.href = location.pathname; }; marca.addEventListener('click', ir); marca.addEventListener('keydown', e => { if (e.key === 'Enter') ir(); }); }
+
+  const btn = k => nav.querySelector('[data-tab="' + k + '"]');
+  const prac = document.createElement('button'); prac.type = 'button'; prac.dataset.v8 = 'practicas'; prac.textContent = 'Prácticas';
+  const orden = [btn('empleos'), prac, btn('alertas'), btn('postulaciones'), btn('cv')].filter(Boolean);
+  [...nav.querySelectorAll('[data-tab]')].forEach(b => b.classList.add(orden.includes(b) ? 'v8-top' : 'v8-sec'));
+  prac.classList.add('v8-top');
+  for (let i = orden.length - 1; i >= 0; i--) nav.prepend(orden[i]);
+  nav.querySelectorAll('.nav-principal').forEach(b => b.classList.remove('nav-principal'));
+  [btn('empleos'), prac, btn('alertas'), btn('postulaciones')].forEach(b => b && b.classList.add('nav-principal'));
+  const mas = nav.querySelector('.nav-mas'); if (mas) nav.append(mas);
+  mast.insertBefore(nav, mast.children[1] || null);
+
+  const irPracticas = () => {
+    btn('empleos')?.click();
+    const t = q('#ftipo'); if (t) { t.value = 'practicas'; t.dispatchEvent(new Event('change', { bubbles: true })); }
+    q('#buscar')?.click();
+    nav.classList.remove('abierto');
+  };
+  prac.addEventListener('click', irPracticas);
+
+  // Cuenta: avatar con menú
+  const cuenta = document.createElement('div'); cuenta.className = 'v8-cuenta';
+  cuenta.innerHTML = '<button type="button" class="v8-avatar v8-ingresar" aria-haspopup="true" aria-expanded="false">Ingresar</button><div class="v8-menu" role="menu" hidden></div>';
+  mast.append(cuenta);
+  const av = cuenta.querySelector('.v8-avatar'), menu = cuenta.querySelector('.v8-menu');
+  const ITEMS = [['cuenta', 'Mi cuenta'], ['perfil', 'Mi perfil'], ['premium', '⭐ Premium'], ['formacion', 'Formación'], ['becas', 'Becas'], ['publicar', 'Publicar vacante gratis'], ['empresa', 'Empresa']];
+  for (const [k, t] of ITEMS) {
+    const o = btn(k); if (!o) continue;
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.dataset.v8Ir = k; b.textContent = t;
+    if (o.hidden) b.hidden = true;
+    new MutationObserver(() => { b.hidden = o.hidden; }).observe(o, { attributes: true, attributeFilter: ['hidden'] });
+    menu.append(b);
+  }
+  menu.append(document.createElement('hr'));
+  document.querySelectorAll('.postula-masthead > .postula-pais').forEach(l => menu.append(l));
+  const libro = q('#postula-complaints-link'); if (libro) menu.append(libro);
+  const cerrar = () => { menu.hidden = true; av.setAttribute('aria-expanded', 'false'); };
+  av.addEventListener('click', e => {
+    e.stopPropagation();
+    menu.hidden = !menu.hidden; av.setAttribute('aria-expanded', menu.hidden ? 'false' : 'true');
+  });
+  menu.addEventListener('click', e => { const b = e.target.closest('[data-v8-ir]'); if (!b) return; cerrar(); btn(b.dataset.v8Ir)?.click(); window.scrollTo({ top: 0 }); });
+  document.addEventListener('click', e => { if (!cuenta.contains(e.target)) cerrar(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+  function usuario() { try { return (typeof user !== 'undefined' && user) ? user : null; } catch (e) { return null; } }
+  let ultimo = null;
+  const pintarAvatar = () => {
+    const u = usuario(); const clave = u ? (u.id || u.email || '1') : '';
+    if (clave === ultimo) return; ultimo = clave;
+    const itemCuenta = menu.querySelector('[data-v8-ir=cuenta]'); if (itemCuenta) itemCuenta.textContent = u ? 'Mi cuenta' : 'Ingresar o crear cuenta';
+    if (!u) { av.textContent = 'Ingresar'; av.classList.add('v8-ingresar'); av.setAttribute('aria-label', 'Ingresar o crear cuenta'); return; }
+    const m = u.user_metadata || {};
+    const nombre = String(m.full_name || m.nombre || m.name || [m.nombres, m.apellidos].filter(Boolean).join(' ') || '').trim();
+    const pal = nombre ? nombre.split(/\s+/) : [String(u.email || 'P')];
+    av.textContent = ((pal[0] || 'P')[0] + ((pal[1] || '')[0] || '')).toUpperCase();
+    av.classList.remove('v8-ingresar'); av.setAttribute('aria-label', 'Mi cuenta' + (u.email ? ': ' + u.email : ''));
+  };
+  pintarAvatar(); setInterval(pintarAvatar, 2500);
+
+  // Pestaña activa «Prácticas»
+  const marcarPracticas = () => {
+    const t = q('#ftipo'), emp = q('#empleos');
+    const on = !!(t && /^practica/.test(t.value) && emp && !emp.classList.contains('hidden') && !document.body.classList.contains('postula-sin-busqueda'));
+    prac.classList.toggle('v8-activa', on);
+    if (on) btn('empleos')?.classList.remove('active'); else if (emp && !emp.classList.contains('hidden')) btn('empleos')?.classList.add('active');
+  };
+
+  // ---------- Página de resultados ----------
+  const uni = q('#postula-results-unified'); if (!uni) return;
+  const fsector = q('#fsector'), farea = q('#farea');
+  fsector?.parentElement?.classList.add('v8-fsector');
+  uni.classList.add('v8');
+  const aside = document.createElement('aside'); aside.id = 'v8-filtros'; aside.setAttribute('aria-label', 'Filtros');
+  aside.innerHTML = '<details class="v8-caja" open><summary><strong>Filtrar</strong><button type="button" class="v8-link" id="v8-limpiar">Limpiar</button></summary><div class="v8-cuerpo">' +
+    '<div class="v8-grupo"><span>Sector</span><div class="v8-chips" role="group" aria-label="Sector"><button type="button" data-v8-sector="" aria-pressed="true">Todos</button><button type="button" data-v8-sector="privado" aria-pressed="false">Privado</button><button type="button" data-v8-sector="estado" aria-pressed="false">Estado</button></div></div>' +
+    '<div id="v8-ranura-area"></div></div></details>' +
+    '<div class="v8-caja v8-foto"><img src="./postula-alerta-celular.webp" alt="Trabajador revisa una notificación en su celular" width="560" height="315" loading="lazy"><div><strong>No revises todos los días</strong><span id="v8-alerta-txt"></span><button type="button" id="v8-alerta-btn"></button></div></div>';
+  const principal = document.createElement('div'); principal.id = 'v8-principal';
+  while (uni.firstChild) principal.append(uni.firstChild);
+  uni.append(aside, principal);
+  new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n !== aside && n !== principal && n.parentNode === uni) principal.append(n); }).observe(uni, { childList: true });
+  const cuerpo = aside.querySelector('.v8-cuerpo'), caja = aside.querySelector('details');
+  const chipsSector = aside.querySelector('[data-v8-sector=privado]').closest('.v8-grupo');
+  if (!pe) chipsSector.hidden = true;
+
+  // Cabecera de resultados: título, estado y «Ordenar»
+  const cab = document.createElement('div'); cab.className = 'v8-cabecera';
+  const izq = document.createElement('div'); cab.append(izq);
+  const tit = q('#postula-results-title'), est = q('#postula-results-status');
+  principal.prepend(cab); izq.append(tit, est);
+  const ctr = q('#postula-result-controls');
+  const campo = id => q('#' + id)?.closest('#postula-result-controls > div');
+  const ord = campo('postula-results-order'); if (ord) { ord.classList.add('v8-orden'); const l = ord.querySelector('label'); if (l) l.textContent = 'Ordenar'; cab.append(ord); }
+  // Área (se mueve al costado solo en resultados) y filtros de la lista
+  const areaCampo = farea?.parentElement; const marcaArea = document.createComment('area');
+  if (areaCampo) areaCampo.before(marcaArea);
+  const ranura = aside.querySelector('#v8-ranura-area');
+  const lista = ['postula-results-age', 'postula-results-company', 'postula-results-career-level', 'postula-results-source'].map(campo).filter(Boolean);
+  const lAge = q('label[for=postula-results-age]'); if (lAge) lAge.textContent = 'Publicación';
+  lista.forEach(c => cuerpo.append(c));
+  if (ctr) ctr.classList.add('v8-vacio');
+
+  const modoResultados = () => !document.body.classList.contains('postula-sin-busqueda');
+  const acomodar = () => {
+    if (!areaCampo) return;
+    if (modoResultados()) { if (areaCampo.parentNode !== ranura) ranura.append(areaCampo); }
+    else if (areaCampo.parentNode === ranura) marcaArea.after(areaCampo);
+  };
+  new MutationObserver(() => { acomodar(); marcarPracticas(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  acomodar();
+  farea?.addEventListener('change', () => { if (modoResultados()) q('#buscar')?.click(); });
+
+  const pintarChips = () => aside.querySelectorAll('[data-v8-sector]').forEach(b => b.setAttribute('aria-pressed', String((fsector?.value || '') === b.dataset.v8Sector)));
+  aside.addEventListener('click', e => {
+    const c = e.target.closest('[data-v8-sector]');
+    if (c && fsector) { fsector.value = c.dataset.v8Sector; fsector.dispatchEvent(new Event('change', { bubbles: true })); pintarChips(); q('#buscar')?.click(); return; }
+    if (e.target.closest('#v8-limpiar')) {
+      e.preventDefault();
+      q('#postula-results-reset')?.click();
+      let otra = false;
+      if (fsector && fsector.value) { fsector.value = ''; otra = true; }
+      if (farea && farea.value) { farea.value = ''; otra = true; }
+      pintarChips(); if (otra) q('#buscar')?.click();
+    }
+    if (e.target.closest('#v8-alerta-btn')) {
+      const t = q('#alerta-toggle');
+      if (t && t.classList.contains('activa')) { btn('alertas')?.click(); window.scrollTo({ top: 0 }); } else t?.click();
+    }
+  });
+  fsector?.addEventListener('change', pintarChips);
+
+  // En celular, el panel de filtros empieza cerrado
+  const mq = matchMedia('(max-width:760px)');
+  const ajustarCaja = () => { caja.open = !mq.matches; };
+  ajustarCaja(); mq.addEventListener?.('change', ajustarCaja);
+  caja.querySelector('summary').addEventListener('click', e => { if (!mq.matches) e.preventDefault(); });
+
+  const textoBusqueda = () => {
+    const t = (q('#ftexto')?.value || '').trim();
+    const tipo = q('#ftipo'); const ta = tipo && tipo.value ? tipo.options[tipo.selectedIndex].text : '';
+    const d = q('#fdepto'); const dv = d && d.value && !/^todos?$/i.test(d.value) ? d.options[d.selectedIndex].text : '';
+    const area = farea && farea.value ? farea.options[farea.selectedIndex].text : '';
+    const que = t ? t.charAt(0).toUpperCase() + t.slice(1) : (/^practica/.test(tipo?.value || '') ? 'Prácticas' : area || (fsector?.value === 'estado' ? 'Empleos del Estado' : 'Vacantes'));
+    const donde = dv ? dv : (pe ? 'todo el Perú' : 'todo ' + (NOMBRES[window.POSTULA_PAIS] || 'el país'));
+    return { t, que, donde };
+  };
+  const pintarAlerta = () => {
+    const tg = q('#alerta-toggle'), activa = !!(tg && tg.classList.contains('activa'));
+        q('#v8-alerta-txt').textContent = activa ? 'Tu alerta de esta búsqueda te avisará en el celular cuando salgan vacantes nuevas.' : 'Activa una alerta de esta búsqueda y te avisaremos en el celular cuando salgan vacantes nuevas.';
+    q('#v8-alerta-btn').textContent = activa ? 'Ver mis alertas →' : '🔔 Activar alerta';
+  };
+  const tg = q('#alerta-toggle'); if (tg) new MutationObserver(pintarAlerta).observe(tg, { attributes: true, attributeFilter: ['class'] });
+  const alBuscar = () => {
+    setTimeout(() => { const { que, donde } = textoBusqueda(); if (tit) tit.textContent = que + ' en ' + donde; pintarChips(); pintarAlerta(); marcarPracticas(); }, 0);
+  };
+  document.addEventListener('postula:buscar', alBuscar);
+  document.addEventListener('click', e => { if (e.target.closest('#nav [data-tab]')) setTimeout(marcarPracticas, 0); });
+
+  // Banda de prácticas dentro de la lista (después de la tercera vacante)
+  const cajaRes = q('#postula-results-cards');
+  const banda = document.createElement('div'); banda.className = 'v8-banda postula-solo-pe';
+  banda.innerHTML = '<img src="./postula-practicas.webp" alt="Practicantes revisan juntos una laptop" width="1000" height="750" loading="lazy"><div><strong></strong><span>Hay prácticas preprofesionales y profesionales para tu carrera en empresas y en el Estado.</span><button type="button">Ver solo prácticas</button></div>';
+  banda.querySelector('button').addEventListener('click', irPracticas);
+  const colocarBanda = () => {
+    if (!cajaRes) return;
+    const tipo = q('#ftipo')?.value || '';
+    const arts = [...cajaRes.querySelectorAll(':scope > article.job')].filter(a => a.offsetParent !== null);
+    if (!pe || /^practica/.test(tipo) || arts.length < 4) { if (banda.parentNode) banda.remove(); return; }
+    const t = (q('#ftexto')?.value || '').trim();
+    banda.querySelector('strong').textContent = t ? '¿Buscas prácticas de ' + t + '?' : '¿Eres estudiante o egresado?';
+    if (banda.previousElementSibling !== arts[2]) arts[2].after(banda);
+  };
+  // Tarjetas: fuente en su propia línea y «Guardar» junto a «Postular»
+  const ordenarTarjeta = a => {
+    if (a.dataset.v8) return; a.dataset.v8 = '1';
+    const pill = [...a.querySelectorAll(':scope > .pill')].find(p => /^Fuente:/.test(p.textContent));
+    const sub = a.querySelector(':scope > p.muted');
+    if (pill && sub) { const s = document.createElement('span'); s.className = 'v8-fuente'; s.textContent = pill.textContent; sub.after(s); pill.remove(); }
+    const ap = a.querySelector(':scope > .postula-apply-link'), g = a.querySelector(':scope > [data-save-vacancy]');
+    if (ap && g) { ap.after(g); g.style.marginLeft = '8px'; }
+  };
+  let pendiente = false;
+  if (cajaRes) new MutationObserver(() => {
+    if (pendiente) return; pendiente = true;
+    requestAnimationFrame(() => { pendiente = false; cajaRes.querySelectorAll(':scope > article.job:not([data-v8])').forEach(ordenarTarjeta); colocarBanda(); });
+  }).observe(cajaRes, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'hidden'] });
+  pintarChips(); pintarAlerta();
+})();
+</script>
 </body></html>
