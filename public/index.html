@@ -2416,7 +2416,8 @@ function entry(article,source) {
  const company = article.dataset.company ?? displayCompany;
  const location = article.dataset.location ?? (source===0 ? label(article,'.pill') : displayLocation.join(' · '));
  const link = article.querySelector('a[href]');
- const url = link ? canonical(link.href) : '';
+ // varias convocatorias comparten el mismo enlace general (p. ej. SERVIR): el id del catálogo las distingue
+ const url = link ? canonical(link.href) + (article.dataset.catalogId ? '#postula-' + article.dataset.catalogId : '') : '';
  const apply = article.querySelector('button[data-apply]');
  const fixture = source===2 && article.dataset.fixture==='true';
  if(source===0 ? !apply : fixture ? Boolean(link) : !url)return null;
