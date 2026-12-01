@@ -3019,8 +3019,8 @@ document.addEventListener('click', e => {
 // Cifras reales en la portada
 (async () => {
   try {
-    const t = (await (await fetch(API + '/catalogo?limite=1')).json()).total;
-    if (t > 100) q('#postula-insignia').textContent = 'Más de ' + (Math.floor(t / 100) * 100).toLocaleString('es-PE') + ' vacantes · más de 1.000 fuentes · se actualiza varias veces al día';
+    const d = await (await fetch(API + '/total')).json(), t = d.total;
+    if (t > 100) q('#postula-insignia').textContent = 'Más de ' + (Math.floor(t / 1000) * 1000).toLocaleString('es-PE') + ' vacantes en ' + (d.n_paises || 1) + ' países · más de ' + (1000).toLocaleString('es-PE') + ' fuentes · se actualiza varias veces al día';
   } catch (e) {}
   try {
     const areas = await (await fetch(API + '/areas')).json();
