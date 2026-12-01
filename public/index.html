@@ -189,7 +189,10 @@ main{max-width:1240px;margin:0 auto}
 .postula-search-content #alerta-toggle.activa{background:#E8F5E9;color:#1B5E20;border-color:#A5D6A7}
 .postula-section-link{color:#fff}
 .postula-hero-foto{position:relative;align-self:stretch;min-height:400px}
-.postula-hero-foto video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% center;border-radius:20px;box-shadow:0 24px 50px rgba(3,20,40,.45)}
+.postula-search-hero{position:relative;isolation:isolate}
+.postula-search-hero>.v8-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%;z-index:-2}
+.postula-search-hero>.v8-velo{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,40,70,.95) 0%,rgba(9,40,70,.88) 42%,rgba(9,40,70,.45) 70%,rgba(9,40,70,.15) 100%)}
+.postula-hero-foto{background:transparent}
 .postula-hero-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% center;border-radius:20px;box-shadow:0 24px 50px rgba(3,20,40,.45)}
 .postula-flota{position:absolute;display:flex;gap:10px;align-items:center;max-width:250px;padding:10px 14px;border-radius:14px;background:#fff;color:#0B3A63;box-shadow:0 12px 28px rgba(3,20,40,.3);font-size:.82rem;line-height:1.3}
 .postula-flota strong{display:block;font-size:.95rem}
@@ -265,7 +268,9 @@ body.postula-sin-busqueda #postula-results-unified{display:none}
  header{padding:10px 16px}
  .postula-search-hero{grid-template-columns:minmax(0,1fr);gap:0;padding:0 0 20px;border-radius:20px}
  .postula-hero-foto{order:-1;min-height:210px;margin-bottom:18px}
- .postula-hero-foto img,.postula-hero-foto video{border-radius:0;box-shadow:none}
+ .postula-hero-foto img{border-radius:0;box-shadow:none}
+ .postula-search-hero>.v8-video{height:260px;inset:0 0 auto 0;object-position:50% 55%}
+ .postula-search-hero>.v8-velo{background:linear-gradient(180deg,rgba(9,40,70,.2) 0,rgba(9,40,70,.55) 160px,rgba(9,40,70,.95) 260px)}
  .postula-flota{display:none}
  .postula-search-content{padding:0 16px}
  .postula-search-content .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -352,7 +357,7 @@ html[data-europa] .postula-no-europa { display:none !important; }
 </header>
 <main><div id="notice" role="status"></div><div id="connection" class="muted" style="margin-bottom:12px">Comprobando conexión…</div><div class="nav" id="nav"><button data-tab="empleos" class="active">Empleos</button><button data-tab="cuenta">Mi cuenta</button><button data-tab="perfil">Mi perfil</button><button data-tab="cv">Mejorar mi CV</button><button data-tab="formacion">Formación</button><button data-tab="becas">Becas</button><button data-tab="alertas">Alertas</button><button data-tab="premium">⭐ Premium</button><button data-tab="publicar">Publicar vacante gratis</button><button data-tab="empresa">Empresa</button><button data-tab="postulaciones">Mis postulaciones<span id="yo-badge" class="yo-badge" hidden></span></button></div>
 <section id="empleos" class="panel">
-<div class="postula-search-hero">
+<div class="postula-search-hero"><video class="v8-video" src="./postula-portada.mp4" poster="./postula-portada-poster.webp" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-hidden="true"></video><div class="v8-velo" aria-hidden="true"></div>
  <div class="postula-search-content">
   <span class="postula-insignia" id="postula-insignia">Vacantes de todo el Perú · se actualiza varias veces al día</span>
   <h2>Tu próximo empleo en todo el Perú, <span>en una sola lista</span></h2>
@@ -370,7 +375,7 @@ html[data-europa] .postula-no-europa { display:none !important; }
   <p class="postula-populares postula-solo-pe"><span>Populares:</span> <a href="#" data-q="" data-d="Lima" data-t="practicas">Prácticas en Lima</a> · <a href="#" data-q="CAS" data-d="Piura" data-s="estado">CAS en Piura</a> · <a href="#" data-q="Ingeniero civil" data-d="Todos">Ingeniero civil</a> · <a href="#" data-q="remoto" data-d="Todos">Remoto</a></p>
   <a class="postula-section-link" href="#postula-areas">Explorar por área ↓</a>
  </div>
- <div class="postula-hero-foto" aria-hidden="true"><video class="v8-video" src="./postula-portada.mp4" poster="./postula-fondo-empleos.webp" autoplay muted loop playsinline preload="metadata" width="1280" height="720"></video>
+ <div class="postula-hero-foto" aria-hidden="true">
   <div class="postula-flota postula-flota-1"><svg viewBox="0 0 38 38"><rect width="38" height="38" rx="10" fill="#E3EEF9"/><path d="M12 19.5l4.5 4.5 9.5-10" fill="none" stroke="#0B3A63" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Vacantes nuevas cada día</strong>Empresas, Estado y portales</span></div>
   <div class="postula-flota postula-flota-2"><svg viewBox="0 0 38 38"><rect width="38" height="38" rx="19" fill="#FEF3DC"/><path d="M13 17a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S13 23 13 17" fill="none" stroke="#B26A00" stroke-width="2" stroke-linejoin="round"/><path d="M17.3 27.5a2 2 0 0 0 3.4 0" fill="none" stroke="#B26A00" stroke-width="2" stroke-linecap="round"/></svg><span><strong>Te avisamos de lo nuevo</strong>Activa alertas en tu celular</span></div>
  </div>
@@ -3457,7 +3462,7 @@ main{padding-top:16px}
 body:not(.postula-sin-busqueda) #empleos>:not(.postula-search-hero):not(#postula-results-unified){display:none!important}
 body:not(.postula-sin-busqueda) .postula-search-hero{display:block;padding:20px 24px;border-radius:18px;min-height:0;margin-bottom:24px}
 body:not(.postula-sin-busqueda) .postula-search-content>:not(.postula-search-fields){display:none!important}
-body:not(.postula-sin-busqueda) .postula-hero-foto{display:none!important}
+body:not(.postula-sin-busqueda) .postula-hero-foto,body:not(.postula-sin-busqueda) .postula-search-hero>.v8-video,body:not(.postula-sin-busqueda) .postula-search-hero>.v8-velo{display:none!important}
 body:not(.postula-sin-busqueda) .postula-search-fields{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;background:transparent;padding:0;box-shadow:none;border:0;margin:0}
 body:not(.postula-sin-busqueda) .postula-search-fields .grid{display:flex;flex-wrap:wrap;gap:12px;flex:1 1 520px;margin:0}
 body:not(.postula-sin-busqueda) .postula-search-fields .grid>div{flex:1 1 160px;grid-column:auto!important}
@@ -3508,7 +3513,14 @@ body:not(.postula-sin-busqueda) #alerta-nota{display:none}
 .v8-banda span{font-size:15px;line-height:1.45;color:#D4E4F5}
 .v8-banda button{align-self:flex-start;min-height:0;padding:10px 16px;border-radius:10px;border:0;background:#F5A524;color:#1B1300;font-weight:700;font-size:14px}
 @media (max-width:760px){
- .postula-masthead{padding:10px 16px}
+ .postula-masthead{padding:10px 16px;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important}
+ .postula-marca h1{font-size:17px;letter-spacing:.03em}
+ .postula-marca{gap:6px}
+ .postula-marca .postula-logo{width:32px;height:32px}
+ .v8-empresas,.v8-avatar.v8-ingresar{min-height:36px;padding:0 9px;font-size:13px}
+ .v8-avatar{width:36px;height:36px}
+ .v8-region-btn{min-height:36px}
+ .v8-emp{margin-left:6px}.v8-emp+.v8-cuenta{margin-left:6px}
  .v8-largo{display:none}.v8-corto{display:inline}
  .v8-region-tx{display:none}
  .v8-region-btn{padding:0 9px}
