@@ -3419,6 +3419,18 @@ header .postula-logo path:nth-of-type(1){stroke:#fff}header .postula-logo path:n
 .v8-menu .v8-premium{display:flex;flex-direction:column;gap:2px;background:#FFF6E5;border:1px solid #F5D9A0;margin:4px 0}
 .v8-menu .v8-premium:hover{background:#FDEBC8}
 .v8-menu .v8-premium small{font-size:12px;font-weight:400;color:#6B5A33}
+.v8-emp{position:relative;flex:none;margin-left:auto}
+.v8-emp+.v8-cuenta{margin-left:10px}
+.v8-empresas{min-height:40px;padding:0 16px;border-radius:10px;border:0;background:#F5A524;color:#1B1300;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.v8-empresas:hover{background:#E8961A}
+.v8-corto{display:none}
+.v8-menu .v8-ico{display:flex;align-items:center;gap:12px}
+.v8-menu .v8-ico svg{flex:none;color:#0B3A63}
+.v8-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.v8-menu .v8-ico .v8-tx{flex-direction:row;align-items:center;gap:8px}
+.v8-num{background:#C8102E;color:#fff;border-radius:999px;font-size:12px;padding:1px 8px;font-weight:700}
+.v8-avatar.v8-con-aviso{box-shadow:0 0 0 3px #fff,0 0 0 5px #C8102E}
+.v8-menu-emp{width:280px}
 .v8-tit{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6B7A8C;padding:10px 12px 2px}
 .v8-pie{display:flex;flex-direction:column;gap:8px;padding:10px 8px 4px;margin-top:6px;border-top:1px solid #E1E8F1}
 .v8-pie>div{display:flex;gap:8px}
@@ -3485,8 +3497,8 @@ body:not(.postula-sin-busqueda) #alerta-nota{display:none}
 .v8-banda button{align-self:flex-start;min-height:0;padding:10px 16px;border-radius:10px;border:0;background:#F5A524;color:#1B1300;font-weight:700;font-size:14px}
 @media (max-width:760px){
  .postula-masthead{padding:10px 16px}
- #nav button.v8-sec{display:none}
- #nav.abierto button.v8-sec{display:flex}
+ .v8-largo{display:none}.v8-corto{display:inline}
+ .v8-empresas{padding:0 12px;font-size:13px}
  #nav button.active,#nav button.v8-activa{background:#E3EEF9}
  #nav button{font-weight:500}
  main{padding-bottom:90px}
@@ -3503,7 +3515,76 @@ body:not(.postula-sin-busqueda) #alerta-nota{display:none}
 }
 #nav button[data-v8=practicas]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10 12 5 2 10l10 5 10-5z'/%3E%3Cpath d='M6 12v5c3 2 9 2 12 0v-5'/%3E%3C/svg%3E")}
 #nav button[data-tab=cv]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z'/%3E%3Cpath d='M14 3v6h6M8 13h8M8 17h5'/%3E%3C/svg%3E")}
+
+/* Pie de página ordenado (v8) */
+.postula-home-support{display:none!important}
+.v8-pie-sitio{background:#fff;border-top:1px solid #E1E8F1;margin-top:40px;color:#0B3A63}
+.v8-pie-in{max-width:1200px;margin:0 auto;padding:36px 24px 28px;display:flex;flex-direction:column;gap:32px}
+.v8-pie-sitio h2{font-family:"Space Grotesk",Inter,sans-serif;font-size:22px;margin:0 0 14px}
+.v8-pie-sitio h3{font-size:16px;margin:0 0 12px}
+.v8-tabs{display:flex;gap:6px;border-bottom:1px solid #E1E8F1;margin-bottom:16px;flex-wrap:wrap}
+.v8-tabs button{all:unset;cursor:pointer;padding:10px 16px;border:1px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;color:#2563A8;font-weight:500}
+.v8-tabs button[aria-selected=true]{border-color:#E1E8F1;background:#fff;color:#0B3A63;font-weight:600;margin-bottom:-1px}
+.v8-enlaces{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 24px}
+.v8-enlaces[hidden]{display:none}
+.v8-pie-sitio a,.v8-pie-sitio .v8-link-btn{color:#3F5470;text-decoration:none;font-size:15px}
+.v8-pie-sitio a:hover,.v8-pie-sitio .v8-link-btn:hover{color:#0B3A63;text-decoration:underline}
+.v8-link-btn{all:unset;cursor:pointer}
+.v8-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;padding-top:28px;border-top:1px solid #E1E8F1}
+.v8-cols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.v8-paises{text-align:center;padding-top:24px;border-top:1px solid #E1E8F1}
+.v8-paises p{margin:-6px 0 14px;color:#4A5A6E;font-size:14px}
+.v8-paises ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px}
+.v8-legal{text-align:center;border-top:1px solid #E1E8F1;padding-top:18px;color:#6B7A8C;font-size:13px}
+.v8-legal p{margin:4px 0}
+@media (max-width:760px){.v8-pie-in{padding:28px 16px 100px}.v8-enlaces{grid-template-columns:1fr 1fr}}
 </style>
+<script id="postula-v8-pie">
+(() => {
+  'use strict';
+  const q = s => document.querySelector(s);
+  const main = q('main'); if (!main) return;
+  const pais = (window.POSTULA_PAIS || 'PE');
+  const pe = pais === 'PE';
+  const extra = pe ? '' : '&pais=' + encodeURIComponent(pais);
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const enlace = (params, texto) => '<li><a href="/?' + params + extra + '">' + esc(texto) + '</a></li>';
+  const deptos = [...(q('#fdepto')?.options || [])].map(o => o.value).filter(v => v && !/^todos?$/i.test(v));
+  const CARGOS = ['asesor de ventas', 'atención al cliente', 'administrador', 'contador', 'asistente administrativo', 'auxiliar de almacén', 'chofer', 'enfermera', 'médico', 'ingeniero civil', 'ingeniero industrial', 'abogado', 'psicólogo', 'docente', 'cajero', 'recepcionista', 'técnico de mantenimiento', 'operario de producción', 'programador', 'vigilante'];
+  const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+  const lugar = deptos.map(d => enlace('departamento=' + encodeURIComponent(d), 'Empleos en ' + d)).join('');
+  const cargo = CARGOS.map(c => enlace('q=' + encodeURIComponent(c), 'Empleos de ' + c)).join('');
+  const tipo = [['tipo=practicas', 'Prácticas y trainee'], ['tipo=practica_pre', 'Prácticas preprofesionales'], ['tipo=practica_pro', 'Prácticas profesionales'], ['tipo=empleos', 'Solo empleos']].concat(pe ? [['sector=estado', 'Empleos en el Estado'], ['q=CAS', 'Convocatorias CAS'], ['sector=privado', 'Empleos en empresas privadas']] : []).map(([p, t]) => enlace(p, t)).join('');
+  const paises = [...(q('#postula-pais')?.options || [])].map(o => '<li><a href="/?pais=' + o.value + '" data-v8-pais="' + o.value + '">' + esc(o.textContent) + '</a></li>').join('');
+  const ir = (k, t) => '<li><button type="button" class="v8-link-btn" data-v8-tab-ir="' + k + '">' + esc(t) + '</button></li>';
+  const f = document.createElement('footer'); f.className = 'v8-pie-sitio';
+  f.innerHTML = '<div class="v8-pie-in">' +
+    '<section aria-labelledby="v8-bolsa-t"><h2 id="v8-bolsa-t">Bolsa de empleo según</h2>' +
+      '<div class="v8-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-v8-tabp="lugar">' + (pe ? 'Departamento' : 'Región') + '</button>' + (['PE', 'CO', 'ES'].includes(pais) ? '<button type="button" role="tab" aria-selected="false" data-v8-tabp="cargo">Cargos</button>' : '') + '<button type="button" role="tab" aria-selected="false" data-v8-tabp="tipo">Tipo de empleo</button></div>' +
+      '<ul class="v8-enlaces" data-v8-panel="lugar">' + lugar + '</ul><ul class="v8-enlaces" data-v8-panel="cargo" hidden>' + cargo + '</ul><ul class="v8-enlaces" data-v8-panel="tipo" hidden>' + tipo + '</ul></section>' +
+    '<div class="v8-cols">' +
+      '<div><h3>POSTULA</h3><ul><li><a href="/#postula-guia">Cómo funciona</a></li><li><a href="/#postula-ayuda-titulo">Preguntas frecuentes</a></li><li><a href="terminos.html">Términos y condiciones</a></li><li><a href="privacidad.html">Política de privacidad</a></li><li><a href="https://postula-jooble-test.inversionesgeneralesakg.workers.dev/prueba-jooble/legal.html#reclamaciones">📖 Libro de Reclamaciones</a></li><li><a href="mailto:contacto@postulaapp.com">Contacto</a></li></ul></div>' +
+      '<div><h3>Candidatos</h3><ul>' + ir('empleos', 'Buscar empleos') + '<li><button type="button" class="v8-link-btn" data-v8-practicas>Prácticas</button></li>' + ir('becas', 'Becas') + ir('formacion', 'Formación') + ir('cv', 'Mejorar mi CV') + ir('alertas', 'Mis alertas') + ir('postulaciones', 'Mis postulaciones') + ir('premium', 'Premium') + '</ul></div>' +
+      '<div><h3>Empresas</h3><ul>' + ir('publicar', 'Publicar vacante gratis') + ir('empresa', 'Panel de empresa') + '<li><a href="mailto:contacto@postulaapp.com?subject=Empresas">Contacto para empresas</a></li></ul></div>' +
+    '</div>' +
+    '<div class="v8-paises"><h3>POSTULA en otros países</h3><p>Vacantes de empresas, del Estado y de fuentes públicas en cada país</p><ul>' + paises + '</ul></div>' +
+    '<div class="v8-legal"></div></div>';
+  document.body.insertBefore(f, main.nextSibling);
+  // avisos legales que estaban sueltos al final de la página
+  const legal = f.querySelector('.v8-legal');
+  [...main.querySelectorAll(':scope > p.fine')].forEach(p => { if (/Términos y condiciones/.test(p.textContent)) p.remove(); else legal.append(p); });
+  const cr = document.createElement('p'); cr.textContent = '© ' + new Date().getFullYear() + ' POSTULA · INVERSIONES GENERALES AKG E.I.R.L. · RUC 20603737807'; legal.append(cr);
+  f.addEventListener('click', e => {
+    const t = e.target.closest('[data-v8-tabp]');
+    if (t) { f.querySelectorAll('[data-v8-tabp]').forEach(b => b.setAttribute('aria-selected', String(b === t))); f.querySelectorAll('[data-v8-panel]').forEach(u => { u.hidden = u.dataset.v8Panel !== t.dataset.v8Tabp; }); return; }
+    const b = e.target.closest('[data-v8-tab-ir]');
+    if (b) { document.querySelector('#nav [data-tab="' + b.dataset.v8TabIr + '"]')?.click(); window.scrollTo({ top: 0 }); return; }
+    if (e.target.closest('[data-v8-practicas]')) { document.querySelector('#nav [data-v8=practicas]')?.click(); window.scrollTo({ top: 0 }); return; }
+    const pz = e.target.closest('[data-v8-pais]');
+    if (pz) { e.preventDefault(); const sel = q('#postula-pais'); if (sel) { sel.value = pz.dataset.v8Pais; sel.dispatchEvent(new Event('change', { bubbles: true })); } }
+  });
+})();
+</script>
 <script id="postula-v8-js">
 (() => {
   'use strict';
@@ -3521,8 +3602,9 @@ body:not(.postula-sin-busqueda) #alerta-nota{display:none}
 
   const btn = k => nav.querySelector('[data-tab="' + k + '"]');
   const prac = document.createElement('button'); prac.type = 'button'; prac.dataset.v8 = 'practicas'; prac.textContent = 'Prácticas';
-  const orden = [btn('empleos'), prac, btn('alertas'), btn('postulaciones'), btn('cv')].filter(Boolean);
-  [...nav.querySelectorAll('[data-tab]')].forEach(b => b.classList.add(orden.includes(b) ? 'v8-top' : 'v8-sec'));
+  const orden = [btn('empleos'), prac, btn('becas'), btn('formacion'), btn('cv'), btn('alertas'), btn('postulaciones')].filter(Boolean);
+  const arriba = [btn('empleos'), prac, btn('becas'), btn('formacion'), btn('cv')];
+  [...nav.querySelectorAll('[data-tab]')].forEach(b => b.classList.add(arriba.includes(b) ? 'v8-top' : 'v8-sec'));
   prac.classList.add('v8-top');
   for (let i = orden.length - 1; i >= 0; i--) nav.prepend(orden[i]);
   nav.querySelectorAll('.nav-principal').forEach(b => b.classList.remove('nav-principal'));
@@ -3543,30 +3625,51 @@ body:not(.postula-sin-busqueda) #alerta-nota{display:none}
   cuenta.innerHTML = '<button type="button" class="v8-avatar v8-ingresar" aria-haspopup="true" aria-expanded="false">Ingresar</button><div class="v8-menu" role="menu" hidden></div>';
   mast.append(cuenta);
   const av = cuenta.querySelector('.v8-avatar'), menu = cuenta.querySelector('.v8-menu');
+const ICO = {"postulaciones": "<path d='M22 2 11 13'/><path d='M22 2 15 22l-4-9-9-4 20-7z'/>", "alertas": "<path d='M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9'/><path d='M13.7 21a2 2 0 0 1-3.4 0'/>", "guardadas": "<path d='M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/>", "perfil": "<circle cx='12' cy='8' r='4'/><path d='M4 21c0-4 4-6 8-6s8 2 8 6'/>", "cuenta": "<circle cx='12' cy='12' r='3'/><path d='M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'/>"};
+  const svg = k => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICO[k] || '') + '</svg>';
+  // Empresas: botón propio, separado de la cuenta del postulante
+  const emp = document.createElement('div'); emp.className = 'v8-emp';
+  emp.innerHTML = '<button type="button" class="v8-empresas" aria-haspopup="true" aria-expanded="false"><span class="v8-largo">Empresas · Publicar vacante</span><span class="v8-corto">Empresas</span></button><div class="v8-menu v8-menu-emp" role="menu" hidden><div class="v8-cab"><strong>¿Buscas personal?</strong><span>Publica tus vacantes gratis y recibe postulantes de todo el Perú.</span></div></div>';
+  cuenta.before(emp);
+  const empBtn = emp.querySelector('.v8-empresas'), empMenu = emp.querySelector('.v8-menu');
   const cabMenu = document.createElement('div'); cabMenu.className = 'v8-cab'; menu.append(cabMenu);
-  const item = (k, t, clase) => {
+  const item = (k, t, clase, ico, destino) => {
     const o = btn(k); if (!o) return null;
     const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.dataset.v8Ir = k;
     if (clase) b.className = clase;
-    if (Array.isArray(t)) { b.append(t[0]); const sm = document.createElement('small'); sm.textContent = t[1]; b.append(sm); } else b.textContent = t;
+    if (ico) b.insertAdjacentHTML('beforeend', svg(ico));
+    const tx = document.createElement('span'); tx.className = 'v8-tx';
+    if (Array.isArray(t)) { tx.append(t[0]); const sm = document.createElement('small'); sm.textContent = t[1]; tx.append(sm); } else tx.textContent = t;
+    b.append(tx);
     const sync = () => { b.hidden = o.hidden || (k === 'cuenta' && !usuario()); };
     sync(); new MutationObserver(sync).observe(o, { attributes: true, attributeFilter: ['hidden'] });
-    b.v8sync = sync; return b;
+    b.v8sync = sync; (destino || menu).append(b); return b;
   };
-  const titulo = t => { const d = document.createElement('div'); d.className = 'v8-tit'; d.textContent = t; return d; };
   const items = [];
-  const add = (...xs) => xs.forEach(x => { if (x) { menu.append(x); if (x.v8sync) items.push(x); } });
+  const add = b => { if (b && b.v8sync) items.push(b); return b; };
+  add(item('postulaciones', 'Mis postulaciones', 'v8-ico', 'postulaciones'));
+  add(item('alertas', 'Mis alertas', 'v8-ico', 'alertas'));
+  add(item('perfil', 'Mi perfil y CV', 'v8-ico', 'perfil'));
+  add(item('cuenta', 'Configuración de la cuenta', 'v8-ico', 'cuenta'));
   add(item('premium', ['⭐ Premium', 'Alertas al instante y herramientas con IA'], 'v8-premium'));
-  add(titulo('Para ti'), item('cuenta', 'Mi cuenta'), item('perfil', 'Mi perfil'), item('formacion', 'Formación'), item('becas', 'Becas'));
-  add(titulo('Empresas'), item('publicar', 'Publicar vacante gratis'), item('empresa', 'Panel de empresa'));
+  add(item('publicar', ['Publicar vacante gratis', 'Tu aviso aparece en POSTULA'], 'v8-premium v8-emp-item', null, empMenu));
+  add(item('empresa', ['Panel de empresa', 'Tus avisos y postulantes'], 'v8-emp-item', null, empMenu));
+  // contador de novedades de «Mis postulaciones»
+  const badge = q('#yo-badge');
+  const pintarBadge = () => { const n = badge && !badge.hidden ? badge.textContent.trim() : ''; const it = menu.querySelector('[data-v8-ir=postulaciones] .v8-tx'); if (!it) return; let c = it.querySelector('.v8-num'); if (n && n !== '0') { if (!c) { c = document.createElement('b'); c.className = 'v8-num'; it.append(c); } c.textContent = n; } else if (c) c.remove(); av.classList.toggle('v8-con-aviso', !!(n && n !== '0')); };
+  if (badge) new MutationObserver(pintarBadge).observe(badge, { attributes: true, childList: true, characterData: true, subtree: true });
   const pie = document.createElement('div'); pie.className = 'v8-pie';
   const fila = document.createElement('div'); pie.append(fila);
   document.querySelectorAll('.postula-masthead > .postula-pais').forEach(l => fila.append(l));
-  const libro = q('#postula-complaints-link'); if (libro) pie.append(libro);
   menu.append(pie);
+  const libroArriba = q('#postula-complaints-link'); if (libroArriba) libroArriba.hidden = true;
+  empBtn.addEventListener('click', e => { e.stopPropagation(); menu.hidden = true; av.setAttribute('aria-expanded', 'false'); empMenu.hidden = !empMenu.hidden; empBtn.setAttribute('aria-expanded', String(!empMenu.hidden)); });
+  empMenu.addEventListener('click', e => { const b = e.target.closest('[data-v8-ir]'); if (!b) return; empMenu.hidden = true; empBtn.setAttribute('aria-expanded', 'false'); btn(b.dataset.v8Ir)?.click(); window.scrollTo({ top: 0 }); });
+  document.addEventListener('click', e => { if (!emp.contains(e.target)) { empMenu.hidden = true; empBtn.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { empMenu.hidden = true; empBtn.setAttribute('aria-expanded', 'false'); } });
   const cerrar = () => { menu.hidden = true; av.setAttribute('aria-expanded', 'false'); };
   av.addEventListener('click', e => {
-    e.stopPropagation();
+    e.stopPropagation(); empMenu.hidden = true;
     menu.hidden = !menu.hidden; av.setAttribute('aria-expanded', menu.hidden ? 'false' : 'true');
   });
   menu.addEventListener('click', e => { const b = e.target.closest('[data-v8-ir]'); if (!b) return; cerrar(); btn(b.dataset.v8Ir)?.click(); window.scrollTo({ top: 0 }); });
@@ -3597,7 +3700,7 @@ body:not(.postula-sin-busqueda) #alerta-nota{display:none}
     av.textContent = ((pal[0] || 'P')[0] + ((pal[1] || '')[0] || '')).toUpperCase();
     av.classList.remove('v8-ingresar'); av.setAttribute('aria-label', 'Mi cuenta' + (u.email ? ': ' + u.email : ''));
   };
-  pintarAvatar(); setInterval(pintarAvatar, 2500);
+  pintarAvatar(); setInterval(pintarAvatar, 2500); pintarBadge();
 
   // Pestaña activa «Prácticas»
   const marcarPracticas = () => {
