@@ -3210,7 +3210,7 @@ function marcar(root) {
 const detCache = new Map(), detAbiertos = new Set();
 function pintarDetalle(d, r) {
   const caja = d.querySelector('.det-cuerpo'); if (!caja) return;
-  const lk = r.enlace ? '<a href="' + esc(r.enlace) + '" target="_blank" rel="noopener">Ver el aviso original' + (r.fuente ? ' en ' + esc(r.fuente) : '') + ' ↗</a>' : '';
+  const lk = r.enlace ? '<a href="' + esc(r.enlace) + '" target="_blank" rel="noopener">Ver el aviso original ↗</a>' : '';
   if (!r.disponible) { caja.innerHTML = '<p class="muted">No pudimos leer el detalle de este aviso desde aquí. ' + lk + '</p>'; return; }
   const chip = (ic, v) => v ? '<span>' + ic + ' ' + esc(v) + '</span>' : '';
   const lista = (tit, xs) => xs && xs.length ? '<div><h4>' + tit + '</h4><ul>' + xs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' : '';
@@ -3227,7 +3227,7 @@ async function cargarDetalle(d) {
   d.dataset.cargando = '1';
   d.querySelector('.det-cuerpo').innerHTML = '<p class="ia-cargando">Leyendo el aviso… (la primera vez puede tardar unos segundos)</p>';
   try {
-    const r = await (await fetch(API + '/detalle?id=' + encodeURIComponent(id))).json();
+    const r = await (await fetch(API + '/detalle?id=' + encodeURIComponent(id) + '&idioma=' + (window.POSTULA_IDIOMA || 'es'))).json();
     if (r.disponible !== undefined) detCache.set(id, r);
     document.querySelectorAll('details.vacancy-detalle[data-det-id="' + CSS.escape(id) + '"]').forEach(x => { if (x.open) pintarDetalle(x, r); });
   } catch (e) { d.querySelector('.det-cuerpo').innerHTML = '<p class="muted">No se pudo cargar. Cierra y vuelve a abrir para reintentar.</p>'; }
