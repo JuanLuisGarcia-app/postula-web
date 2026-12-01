@@ -189,6 +189,7 @@ main{max-width:1240px;margin:0 auto}
 .postula-search-content #alerta-toggle.activa{background:#E8F5E9;color:#1B5E20;border-color:#A5D6A7}
 .postula-section-link{color:#fff}
 .postula-hero-foto{position:relative;align-self:stretch;min-height:400px}
+.postula-hero-foto video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% center;border-radius:20px;box-shadow:0 24px 50px rgba(3,20,40,.45)}
 .postula-hero-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% center;border-radius:20px;box-shadow:0 24px 50px rgba(3,20,40,.45)}
 .postula-flota{position:absolute;display:flex;gap:10px;align-items:center;max-width:250px;padding:10px 14px;border-radius:14px;background:#fff;color:#0B3A63;box-shadow:0 12px 28px rgba(3,20,40,.3);font-size:.82rem;line-height:1.3}
 .postula-flota strong{display:block;font-size:.95rem}
@@ -264,7 +265,7 @@ body.postula-sin-busqueda #postula-results-unified{display:none}
  header{padding:10px 16px}
  .postula-search-hero{grid-template-columns:minmax(0,1fr);gap:0;padding:0 0 20px;border-radius:20px}
  .postula-hero-foto{order:-1;min-height:210px;margin-bottom:18px}
- .postula-hero-foto img{border-radius:0;box-shadow:none}
+ .postula-hero-foto img,.postula-hero-foto video{border-radius:0;box-shadow:none}
  .postula-flota{display:none}
  .postula-search-content{padding:0 16px}
  .postula-search-content .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -369,7 +370,7 @@ html[data-europa] .postula-no-europa { display:none !important; }
   <p class="postula-populares postula-solo-pe"><span>Populares:</span> <a href="#" data-q="" data-d="Lima" data-t="practicas">Prácticas en Lima</a> · <a href="#" data-q="CAS" data-d="Piura" data-s="estado">CAS en Piura</a> · <a href="#" data-q="Ingeniero civil" data-d="Todos">Ingeniero civil</a> · <a href="#" data-q="remoto" data-d="Todos">Remoto</a></p>
   <a class="postula-section-link" href="#postula-areas">Explorar por área ↓</a>
  </div>
- <div class="postula-hero-foto" aria-hidden="true"><img src="./postula-fondo-empleos.webp" alt="" width="1560" height="878">
+ <div class="postula-hero-foto" aria-hidden="true"><video class="v8-video" src="./postula-portada.mp4" poster="./postula-fondo-empleos.webp" autoplay muted loop playsinline preload="metadata" width="1280" height="720"></video>
   <div class="postula-flota postula-flota-1"><svg viewBox="0 0 38 38"><rect width="38" height="38" rx="10" fill="#E3EEF9"/><path d="M12 19.5l4.5 4.5 9.5-10" fill="none" stroke="#0B3A63" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Vacantes nuevas cada día</strong>Empresas, Estado y portales</span></div>
   <div class="postula-flota postula-flota-2"><svg viewBox="0 0 38 38"><rect width="38" height="38" rx="19" fill="#FEF3DC"/><path d="M13 17a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S13 23 13 17" fill="none" stroke="#B26A00" stroke-width="2" stroke-linejoin="round"/><path d="M17.3 27.5a2 2 0 0 0 3.4 0" fill="none" stroke="#B26A00" stroke-width="2" stroke-linecap="round"/></svg><span><strong>Te avisamos de lo nuevo</strong>Activa alertas en tu celular</span></div>
  </div>
@@ -3419,7 +3420,18 @@ header .postula-logo path:nth-of-type(1){stroke:#fff}header .postula-logo path:n
 .v8-menu .v8-premium{display:flex;flex-direction:column;gap:2px;background:#FFF6E5;border:1px solid #F5D9A0;margin:4px 0}
 .v8-menu .v8-premium:hover{background:#FDEBC8}
 .v8-menu .v8-premium small{font-size:12px;font-weight:400;color:#6B5A33}
-.v8-emp{position:relative;flex:none;margin-left:auto}
+.v8-oculto{display:none!important}
+.v8-region{position:relative;flex:none;margin-left:auto}
+@media (min-width:761px){#nav{flex-wrap:nowrap}#nav button{white-space:nowrap;padding:10px 12px}}
+@media (min-width:761px) and (max-width:1260px){.v8-largo{display:none}.v8-corto{display:inline}.v8-region-tx{display:none}}
+@media (min-width:761px) and (max-width:1060px){#nav button{padding:8px 8px;font-size:14px}.postula-marca h1{font-size:18px}.postula-masthead{gap:12px}}
+.v8-region-btn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid #D5E0EC;background:#fff;color:#0B3A63;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+.v8-region-btn:hover{background:#E3EEF9}
+.v8-menu-region{width:260px}
+.v8-menu-region .v8-pie{border-top:0;margin:0;padding:8px}
+.v8-menu-region .v8-campo{display:flex;flex-direction:column;gap:6px}
+.v8-et{font-size:12px;font-weight:600;color:#4A5A6E}
+.v8-emp{position:relative;flex:none;margin-left:10px}
 .v8-emp+.v8-cuenta{margin-left:10px}
 .v8-empresas{min-height:40px;padding:0 16px;border-radius:10px;border:0;background:#F5A524;color:#1B1300;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
 .v8-empresas:hover{background:#E8961A}
@@ -3498,6 +3510,8 @@ body:not(.postula-sin-busqueda) #alerta-nota{display:none}
 @media (max-width:760px){
  .postula-masthead{padding:10px 16px}
  .v8-largo{display:none}.v8-corto{display:inline}
+ .v8-region-tx{display:none}
+ .v8-region-btn{padding:0 9px}
  .v8-empresas{padding:0 12px;font-size:13px}
  #nav button.active,#nav button.v8-activa{background:#E3EEF9}
  #nav button{font-weight:500}
@@ -3603,12 +3617,13 @@ body:not(.postula-sin-busqueda) #alerta-nota{display:none}
   const btn = k => nav.querySelector('[data-tab="' + k + '"]');
   const prac = document.createElement('button'); prac.type = 'button'; prac.dataset.v8 = 'practicas'; prac.textContent = 'Prácticas';
   const orden = [btn('empleos'), prac, btn('becas'), btn('formacion'), btn('cv'), btn('alertas'), btn('postulaciones')].filter(Boolean);
-  const arriba = [btn('empleos'), prac, btn('becas'), btn('formacion'), btn('cv')];
+  const arriba = [btn('empleos'), btn('becas'), btn('formacion'), btn('cv')];
+  prac.classList.add('v8-oculto'); { const te = btn('empleos'); if (te) { const sp = [...te.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()); if (sp) sp.textContent = 'Empleos y prácticas'; else te.textContent = 'Empleos y prácticas'; } }
   [...nav.querySelectorAll('[data-tab]')].forEach(b => b.classList.add(arriba.includes(b) ? 'v8-top' : 'v8-sec'));
   prac.classList.add('v8-top');
   for (let i = orden.length - 1; i >= 0; i--) nav.prepend(orden[i]);
   nav.querySelectorAll('.nav-principal').forEach(b => b.classList.remove('nav-principal'));
-  [btn('empleos'), prac, btn('alertas'), btn('postulaciones')].forEach(b => b && b.classList.add('nav-principal'));
+  [btn('empleos'), btn('alertas'), btn('postulaciones'), btn('cv')].forEach(b => b && b.classList.add('nav-principal'));
   const mas = nav.querySelector('.nav-mas'); if (mas) nav.append(mas);
   mast.insertBefore(nav, mast.children[1] || null);
 
@@ -3658,18 +3673,25 @@ const ICO = {"postulaciones": "<path d='M22 2 11 13'/><path d='M22 2 15 22l-4-9-
   const badge = q('#yo-badge');
   const pintarBadge = () => { const n = badge && !badge.hidden ? badge.textContent.trim() : ''; const it = menu.querySelector('[data-v8-ir=postulaciones] .v8-tx'); if (!it) return; let c = it.querySelector('.v8-num'); if (n && n !== '0') { if (!c) { c = document.createElement('b'); c.className = 'v8-num'; it.append(c); } c.textContent = n; } else if (c) c.remove(); av.classList.toggle('v8-con-aviso', !!(n && n !== '0')); };
   if (badge) new MutationObserver(pintarBadge).observe(badge, { attributes: true, childList: true, characterData: true, subtree: true });
-  const pie = document.createElement('div'); pie.className = 'v8-pie';
-  const fila = document.createElement('div'); pie.append(fila);
-  document.querySelectorAll('.postula-masthead > .postula-pais').forEach(l => fila.append(l));
-  menu.append(pie);
+  const reg = document.createElement('div'); reg.className = 'v8-region';
+  reg.innerHTML = '<button type="button" class="v8-region-btn" aria-haspopup="true" aria-expanded="false" aria-label="País e idioma"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span class="v8-region-tx"></span></button><div class="v8-menu v8-menu-region" role="dialog" aria-label="País e idioma" hidden><div class="v8-pie"></div></div>';
+  emp.before(reg);
+  const regBtn = reg.querySelector('.v8-region-btn'), regMenu = reg.querySelector('.v8-menu'), regCaja = reg.querySelector('.v8-pie');
+  const sels = [...document.querySelectorAll('.postula-masthead > .postula-pais')];
+  sels.forEach((l, i) => { const t = document.createElement('span'); t.className = 'v8-et'; t.textContent = i === 0 ? 'País' : 'Idioma'; const caja = document.createElement('div'); caja.className = 'v8-campo'; caja.append(t, l); regCaja.append(caja); });
+  const pintarRegion = () => { const p = document.querySelector('#postula-pais'), i = sels[1] && sels[1].querySelector('select'); const tp = p ? p.options[p.selectedIndex].textContent.replace(/^[^A-Za-zÁÉÍÓÚÑ]+/, '').trim() : ''; const ti = i ? i.options[i.selectedIndex].textContent.trim() : ''; reg.querySelector('.v8-region-tx').textContent = tp; regBtn.title = tp + (ti ? ' · ' + ti : ''); };
+  pintarRegion(); sels.forEach(l => l.querySelector('select')?.addEventListener('change', pintarRegion));
+  regBtn.addEventListener('click', e => { e.stopPropagation(); menu.hidden = true; empMenu.hidden = true; regMenu.hidden = !regMenu.hidden; regBtn.setAttribute('aria-expanded', String(!regMenu.hidden)); });
+  document.addEventListener('click', e => { if (!reg.contains(e.target)) { regMenu.hidden = true; regBtn.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { regMenu.hidden = true; regBtn.setAttribute('aria-expanded', 'false'); } });
   const libroArriba = q('#postula-complaints-link'); if (libroArriba) libroArriba.hidden = true;
-  empBtn.addEventListener('click', e => { e.stopPropagation(); menu.hidden = true; av.setAttribute('aria-expanded', 'false'); empMenu.hidden = !empMenu.hidden; empBtn.setAttribute('aria-expanded', String(!empMenu.hidden)); });
+  empBtn.addEventListener('click', e => { e.stopPropagation(); menu.hidden = true; reg.querySelector('.v8-menu').hidden = true; av.setAttribute('aria-expanded', 'false'); empMenu.hidden = !empMenu.hidden; empBtn.setAttribute('aria-expanded', String(!empMenu.hidden)); });
   empMenu.addEventListener('click', e => { const b = e.target.closest('[data-v8-ir]'); if (!b) return; empMenu.hidden = true; empBtn.setAttribute('aria-expanded', 'false'); btn(b.dataset.v8Ir)?.click(); window.scrollTo({ top: 0 }); });
   document.addEventListener('click', e => { if (!emp.contains(e.target)) { empMenu.hidden = true; empBtn.setAttribute('aria-expanded', 'false'); } });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { empMenu.hidden = true; empBtn.setAttribute('aria-expanded', 'false'); } });
   const cerrar = () => { menu.hidden = true; av.setAttribute('aria-expanded', 'false'); };
   av.addEventListener('click', e => {
-    e.stopPropagation(); empMenu.hidden = true;
+    e.stopPropagation(); empMenu.hidden = true; reg.querySelector('.v8-menu').hidden = true;
     menu.hidden = !menu.hidden; av.setAttribute('aria-expanded', menu.hidden ? 'false' : 'true');
   });
   menu.addEventListener('click', e => { const b = e.target.closest('[data-v8-ir]'); if (!b) return; cerrar(); btn(b.dataset.v8Ir)?.click(); window.scrollTo({ top: 0 }); });
@@ -3701,9 +3723,10 @@ const ICO = {"postulaciones": "<path d='M22 2 11 13'/><path d='M22 2 15 22l-4-9-
     av.classList.remove('v8-ingresar'); av.setAttribute('aria-label', 'Mi cuenta' + (u.email ? ': ' + u.email : ''));
   };
   pintarAvatar(); setInterval(pintarAvatar, 2500); pintarBadge();
+  { const vid = q('.v8-video'); if (vid && matchMedia('(prefers-reduced-motion: reduce)').matches) { vid.removeAttribute('autoplay'); vid.pause(); } }
 
   // Pestaña activa «Prácticas»
-  const marcarPracticas = () => {
+  const marcarPracticas = () => { return;
     const t = q('#ftipo'), emp = q('#empleos');
     const on = !!(t && /^practica/.test(t.value) && emp && !emp.classList.contains('hidden') && !document.body.classList.contains('postula-sin-busqueda'));
     prac.classList.toggle('v8-activa', on);
