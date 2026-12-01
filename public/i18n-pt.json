@@ -11,7 +11,6 @@
 "Publicar vacante gratis": "Publicar vaga grátis",
 "Mis postulaciones": "As minhas candidaturas",
 "Más": "Mais",
-"Vacantes de todo el Perú · se actualiza 3 veces al día": "Vagas {EN} · atualizadas 3 vezes por dia",
 "Tu próximo empleo en todo el Perú,": "O seu próximo emprego {EN},",
 "en una sola lista": "numa única lista",
 "Nosotros buscamos en empresas, el Estado y portales. Tú solo eliges y postulas.": "Nós procuramos em empresas, serviços públicos e portais. Você só escolhe e se candidata.",
@@ -215,5 +214,6 @@
 "También publicada en": "Também publicada em",
 "Región": "Região",
 "Estado federado": "Estado federado",
-"Empresa": "Empresa"
+"Empresa": "Empresa",
+"Vacantes de todo el Perú · se actualiza varias veces al día": "Vagas {EN} · atualizadas várias vezes por dia"
 }

@@ -11,7 +11,6 @@
 "Publicar vacante gratis": "Publier une offre gratuitement",
 "Mis postulaciones": "Mes candidatures",
 "Más": "Plus",
-"Vacantes de todo el Perú · se actualiza 3 veces al día": "Offres d'emploi : {P} · mises à jour 3 fois par jour",
 "Tu próximo empleo en todo el Perú,": "Votre prochain emploi {EN},",
 "en una sola lista": "dans une seule liste",
 "Nosotros buscamos en empresas, el Estado y portales. Tú solo eliges y postulas.": "Nous cherchons auprès des entreprises, des services publics et des portails. Vous n'avez qu'à choisir et postuler.",
@@ -215,5 +214,6 @@
 "También publicada en": "Également publiée sur",
 "Región": "Région",
 "Estado federado": "Land",
-"Empresa": "Entreprise"
+"Empresa": "Entreprise",
+"Vacantes de todo el Perú · se actualiza varias veces al día": "Offres d'emploi : {P} · mises à jour plusieurs fois par jour"
 }

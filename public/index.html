@@ -352,7 +352,7 @@ html[data-europa] .postula-no-europa { display:none !important; }
 <section id="empleos" class="panel">
 <div class="postula-search-hero">
  <div class="postula-search-content">
-  <span class="postula-insignia" id="postula-insignia">Vacantes de todo el Perú · se actualiza 3 veces al día</span>
+  <span class="postula-insignia" id="postula-insignia">Vacantes de todo el Perú · se actualiza varias veces al día</span>
   <h2>Tu próximo empleo en todo el Perú, <span>en una sola lista</span></h2>
   <p class="postula-search-intro">Nosotros buscamos en empresas, el Estado y portales. Tú solo eliges y postulas.</p>
   <div class="postula-search-fields">
@@ -696,7 +696,7 @@ html[data-europa] .postula-no-europa { display:none !important; }
 </section>
 <section id="alertas" class="panel hidden">
  <h2>Mis alertas</h2>
- <p>Busca como siempre en <button type="button" class="secondary" data-tab="empleos">Empleos</button> y toca <strong>«🔔 Activar alertas»</strong> junto al botón de búsqueda. POSTULA revisa sus fuentes 3 veces al día (1 p. m., 6 p. m. y 10 p. m.) y te envía una notificación cuando salen vacantes nuevas de esa búsqueda. Para dejar de recibirlas, toca «Desactivar».</p>
+ <p>Busca como siempre en <button type="button" class="secondary" data-tab="empleos">Empleos</button> y toca <strong>«🔔 Activar alertas»</strong> junto al botón de búsqueda. POSTULA revisa sus fuentes varias veces al día y te avisa cuando salen vacantes nuevas de esa búsqueda: con el plan gratis, en un resumen al día; con Premium, apenas salen. Para dejar de recibirlas, toca «Desactivar».</p>
  <div id="alertas-push" class="note"></div>
  <div id="alertas-correo" class="note" hidden><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="alertas-correo-activo"> Recibir también las alertas por correo</label><p class="fine" id="alertas-correo-txt"></p></div>
  <div id="alertas-wa" class="note" hidden></div>
@@ -822,7 +822,7 @@ let recoveryUserId = null;
 async function init(){
  try {
   const c=window.POSTULA_CONFIG;
-  if(!c?.url||!c?.anonKey||!window.supabase)throw Error('No se cargó config.js o la biblioteca de Supabase. Comprueba que ambos estén disponibles en GitLab Pages.');
+  if(!c?.url||!c?.anonKey||!window.supabase)throw Error('No se pudo conectar con el servicio de cuentas. Revisa tu conexión a internet y vuelve a cargar la página.');
   client=window.supabase.createClient(c.url,c.anonKey);
   client.auth.onAuthStateChange((event,session)=>{
    user=session?.user||null;
@@ -3019,7 +3019,7 @@ document.addEventListener('click', e => {
 (async () => {
   try {
     const t = (await (await fetch(API + '/catalogo?limite=1')).json()).total;
-    if (t > 100) q('#postula-insignia').textContent = 'Más de ' + (Math.floor(t / 100) * 100).toLocaleString('es-PE') + ' vacantes · más de 380 fuentes · se actualiza 3 veces al día';
+    if (t > 100) q('#postula-insignia').textContent = 'Más de ' + (Math.floor(t / 100) * 100).toLocaleString('es-PE') + ' vacantes · más de 1.000 fuentes · se actualiza varias veces al día';
   } catch (e) {}
   try {
     const areas = await (await fetch(API + '/areas')).json();
