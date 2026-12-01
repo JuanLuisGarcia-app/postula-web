@@ -2847,7 +2847,7 @@ function pintarAlertas(r) {
   const permiso = soportaPush() ? Notification.permission : 'no';
   if (estado) estado.innerHTML = (permiso === 'granted' && r?.dispositivos ? '<strong>🔔 Notificaciones activadas</strong> en ' + r.dispositivos + ' dispositivo' + (r.dispositivos === 1 ? '' : 's') + '.' : '<strong>Notificaciones desactivadas en este dispositivo.</strong> ' + esc(permiso === 'denied' ? TXT_PUSH.denegado : (!soportaPush() ? (esIOS() && !instalada() ? TXT_PUSH.ios : TXT_PUSH['no-soportado']) : 'Actívalas para que te lleguen los avisos.'))) +
     '<div class="yo-acciones">' + (soportaPush() && permiso !== 'denied' ? '<button type="button" data-push-activar>' + (permiso === 'granted' && r?.dispositivos ? 'Volver a registrar este dispositivo' : 'Activar notificaciones aquí') + '</button>' : '') + (r?.dispositivos ? '<button type="button" class="secondary" data-push-prueba>Enviar notificación de prueba</button>' : '') + '</div>';
-  box.innerHTML = alertas.length ? alertas.map(a => '<article class="job" data-alerta="' + esc(a.id) + '"><h3>🔔 ' + esc(a.descripcion || describir(a)) + '</h3><p class="fine">' +
+  box.innerHTML = alertas.length ? alertas.map(a => '<article class="job" data-alerta="' + esc(a.id) + '"><h3>' + (a.pausada ? '⏸️ ' : '🔔 ') + esc(a.descripcion || describir(a)) + '</h3>' + (a.pausada ? '<p class="fine"><strong>En pausa:</strong> con el plan gratis recibes avisos de 1 alerta. Hazte Premium para activar todas.</p>' : '') + '<p class="fine">' +
     (a.ultimo_envio ? 'Última revisión: ' + esc(new Date(a.ultimo_envio).toLocaleString('es-PE', { timeZone: 'America/Lima', dateStyle: 'medium', timeStyle: 'short' })) + ' · ' + (a.ultimas ? a.ultimas + ' nueva' + (a.ultimas === 1 ? '' : 's') : 'sin vacantes nuevas') : 'Activa desde ' + esc(new Date(a.creado).toLocaleDateString('es-PE', { timeZone: 'America/Lima' })) + ' · la primera revisión será en la próxima actualización (1 p. m., 6 p. m. o 10 p. m.)') +
     '</p><div class="yo-acciones"><button type="button" data-alerta-ver>Ver vacantes</button><button type="button" class="secondary" data-alerta-quitar>Desactivar</button></div></article>').join('')
     : '<p class="muted">Todavía no tienes alertas. Haz una búsqueda en Empleos y toca «🔔 Activar alertas».</p>';
@@ -2932,7 +2932,7 @@ document.addEventListener('click', async e => {
   const al = b.closest('[data-alerta]');
   if (al) {
     const a = alertas.find(x => x.id === al.dataset.alerta); if (!a) return;
-    if (b.dataset.alertaVer !== undefined) return aplicarBusqueda(a);
+    if (b.dataset.alertaVer !== undefined) { if (a.pais && a.pais !== (window.POSTULA_PAIS || 'PE') && a.url) { location.href = a.url; return; } return aplicarBusqueda(a); }
     try { await api('/yo/alertas?id=' + encodeURIComponent(a.id), { method: 'DELETE' }); aviso('Alerta desactivada.'); cargarAlertas(); } catch (ex) { fallo(ex); }
     return;
   }
