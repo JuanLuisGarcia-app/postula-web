@@ -213,6 +213,11 @@ main{max-width:1240px;margin:0 auto}
 .postula-area>span{display:flex;flex-direction:column;gap:2px;padding:12px 16px 14px}
 .postula-area strong{font-size:1.02rem}
 .postula-area small{color:#4A5A6E;font-size:.85rem;font-weight:400}
+.postula-areas-total{color:#4A5A6E;font-size:.95rem;margin-left:10px;margin-right:auto}
+.postula-areas-todas{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.postula-areas-todas button{display:inline-flex;align-items:center;gap:6px;margin:0;padding:8px 14px;border:1px solid #D5DFEB;border-radius:999px;background:#fff;color:#0B3A63;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.postula-areas-todas button:hover{border-color:#0B3A63;background:#F2F6FB}
+.postula-areas-todas button span{color:#4A5A6E;font-weight:400}
 .postula-banda{display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,32px);align-items:center;padding:clamp(18px,3vw,32px);border-radius:24px;background:#FEF3DC;color:#3A2A08}
 .postula-banda>img{flex:0 0 min(100%,340px);height:240px;object-fit:cover;border-radius:18px}
 .postula-banda>div{flex:1 1 320px;min-width:0}
@@ -430,17 +435,18 @@ html[data-europa] .postula-no-europa { display:none !important; }
 </details>
 </div>
 <div class="postula-bloque" role="region" id="postula-areas" aria-labelledby="postula-areas-titulo">
- <div class="postula-bloque-top"><h3 id="postula-areas-titulo">Explora por área</h3><button type="button" class="postula-link" data-ver-areas>Ver todas las áreas →</button></div>
+ <div class="postula-bloque-top"><h3 id="postula-areas-titulo">Explora por área</h3><span id="postula-areas-total" class="postula-areas-total" hidden></span><button type="button" class="postula-link" data-ver-areas>Ver todas las áreas →</button></div>
  <div class="postula-areas-grid">
   <button type="button" class="postula-area" data-area="Ingeniería"><img src="./postula-area-ingenieria.webp" alt="" width="900" height="675" loading="lazy"><span><strong>Ingeniería y obras</strong><small data-area-n="Ingeniería">Civil, minas, industrial</small></span></button>
   <button type="button" class="postula-area" data-area="Salud"><img src="./postula-area-salud.webp" alt="" width="900" height="675" loading="lazy"><span><strong>Salud</strong><small data-area-n="Salud">Médicos, enfermería, técnicos</small></span></button>
   <button type="button" class="postula-area" data-area="Ventas y comercial"><img src="./postula-area-ventas.webp" alt="" width="900" height="675" loading="lazy"><span><strong>Ventas y comercial</strong><small data-area-n="Ventas y comercial">Asesores, tiendas, retail</small></span></button>
-  <button type="button" class="postula-area" data-area="Administración y oficina"><img src="./postula-area-administracion.webp" alt="" width="900" height="675" loading="lazy"><span><strong>Administración</strong><small data-area-n="Administración y oficina">Oficina, contabilidad, RR. HH.</small></span></button>
+  <button type="button" class="postula-area" data-area="Administración y oficina"><img src="./postula-area-administracion.webp" alt="" width="900" height="675" loading="lazy"><span><strong>Administración</strong><small data-area-n="Administración y oficina">Oficina, asistentes, secretariado</small></span></button>
   <button type="button" class="postula-area" data-area="Tecnología e informática"><img src="./postula-guia-buscar.webp" alt="" width="560" height="315" loading="lazy"><span><strong>Tecnología</strong><small data-area-n="Tecnología e informática">Sistemas, soporte, desarrollo</small></span></button>
   <button type="button" class="postula-area" data-area="Agro y pesca"><img src="./postula-area-agro.webp" alt="" width="900" height="675" loading="lazy"><span><strong>Agro y pesca</strong><small data-area-n="Agro y pesca">Campo, planta, cosecha</small></span></button>
   <button type="button" class="postula-area" data-area="Logística, almacén y transporte"><img src="./postula-area-logistica.webp" alt="" width="900" height="675" loading="lazy"><span><strong>Logística y transporte</strong><small data-area-n="Logística, almacén y transporte">Almacén, conductores, reparto</small></span></button>
   <button type="button" class="postula-area" data-sector="estado"><img src="./postula-area-estado.webp" alt="" width="900" height="675" loading="lazy"><span><strong>Estado (CAS y 276)</strong><small data-sector-n="estado">Ministerios, municipios, regiones</small></span></button>
  </div>
+ <div id="postula-areas-todas" class="postula-areas-todas" role="list" aria-label="Todas las áreas" hidden></div>
 </div>
 <div class="postula-bloque" role="region" aria-labelledby="postula-practicas-titulo">
  <div class="postula-banda">
@@ -3009,7 +3015,7 @@ document.addEventListener('click', e => {
   if (t.matches('#nav [data-tab]')) { q('#nav')?.classList.remove('abierto'); return; }
   if (t.classList.contains('nav-mas')) { const n = q('#nav'); n.classList.toggle('abierto'); t.setAttribute('aria-expanded', n.classList.contains('abierto') ? 'true' : 'false'); return; }
   const enfocar = id => { const x = q(id); x?.scrollIntoView?.({ behavior: 'smooth', block: 'center' }); setTimeout(() => x?.focus(), 300); };
-  if (t.dataset.verAreas !== undefined) return enfocar('#farea');
+  if (t.dataset.verAreas !== undefined) { const todas = q('#postula-areas-todas'); if (todas && !todas.hidden) { todas.scrollIntoView?.({ behavior: 'smooth', block: 'center' }); todas.querySelector('button')?.focus({ preventScroll: true }); return; } return enfocar('#farea'); }
   if (t.dataset.verDeptos !== undefined) return enfocar('#fdepto');
   if (t.dataset.area) return lanzar({ area: t.dataset.area });
   if (t.dataset.sector) return lanzar({ sector: t.dataset.sector });
@@ -3033,6 +3039,16 @@ document.addEventListener('click', e => {
   } catch (e) {}
   try {
     const areas = await (await fetch(API + '/areas')).json();
+    const lista = (Array.isArray(areas) ? areas : []).filter(a => a.area && a.n);
+    const todas = q('#postula-areas-todas');
+    if (todas && lista.length) {
+      todas.replaceChildren(...lista.map(a => { const b = document.createElement('button'); b.type = 'button'; b.dataset.area = a.area; b.setAttribute('role', 'listitem'); b.append(a.area + ' '); const n = document.createElement('span'); n.textContent = Number(a.n).toLocaleString('es-PE'); b.append(n); return b; }));
+      todas.hidden = false;
+    }
+    try {
+      const tot = (await (await fetch(API + '/catalogo?limite=1')).json()).total;
+      const et = q('#postula-areas-total'); if (et && tot > 0) { et.textContent = Number(tot).toLocaleString('es-PE') + ' vacantes en Perú'; et.hidden = false; }
+    } catch (e) {}
     for (const a of (Array.isArray(areas) ? areas : [])) {
       const el = document.querySelector('[data-area-n="' + CSS.escape(String(a.area || '')) + '"]');
       if (el && a.n) el.textContent = Number(a.n).toLocaleString('es-PE') + ' vacantes · ' + el.textContent;
