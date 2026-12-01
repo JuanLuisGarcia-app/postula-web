@@ -2240,9 +2240,11 @@ async function load(search) {
     if (search !== active) return;
     const frag = document.createDocumentFragment();
     for (const o of pages.flat().concat(vivas)) {
-      if (search.seen.has(o.id) || (o.enlace && search.seenUrl.has(o.enlace))) continue;
+      // el enlace solo sirve para descartar repetidos si es propio del aviso: SERVIR usa una página general para todas sus convocatorias
+      const enlaceUnico = o.enlace && !/servir\.gob\.pe\/DifusionOfertasExterno|simo\.cnsc\.gov\.co\/#|\/consultas\/ofertas_laborales/i.test(o.enlace);
+      if (search.seen.has(o.id) || (enlaceUnico && search.seenUrl.has(o.enlace))) continue;
       search.seen.add(o.id);
-      if (o.enlace) search.seenUrl.add(o.enlace);
+      if (enlaceUnico) search.seenUrl.add(o.enlace);
       frag.append(card(o));
     }
     results.append(frag);
