@@ -213,6 +213,7 @@ main{max-width:1240px;margin:0 auto}
 .postula-area>span{display:flex;flex-direction:column;gap:2px;padding:12px 16px 14px}
 .postula-area strong{font-size:1.02rem}
 .postula-area small{color:#4A5A6E;font-size:.85rem;font-weight:400}
+article:has(button[data-save-vacancy]) button[data-seguir]{display:none}
 .postula-areas-total{color:#4A5A6E;font-size:.95rem;margin-left:10px;margin-right:auto}
 .postula-areas-todas{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .postula-areas-todas button{display:inline-flex;align-items:center;gap:6px;margin:0;padding:8px 14px;border:1px solid #D5DFEB;border-radius:999px;background:#fff;color:#0B3A63;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;white-space:nowrap}
@@ -700,10 +701,9 @@ html[data-europa] .postula-no-europa { display:none !important; }
    <p><button type="submit">Agregar</button></p>
   </form>
  </details>
- <h3 id="seguimiento-title" tabindex="-1">Vacantes guardadas y entrevistas</h3>
- <p class="muted">Guarda vacantes desde los resultados y anota tu avance. El seguimiento se guarda en este navegador.</p>
+ <div hidden><h3 id="seguimiento-title" tabindex="-1">Vacantes guardadas</h3>
  <p id="seguimiento-status" role="status" class="muted"></p>
- <div id="seguimiento-list"></div>
+ <div id="seguimiento-list"></div></div>
  <h3>Postulaciones enviadas desde POSTULA</h3>
  <div id="mispostulaciones"></div>
 </section>
@@ -2908,6 +2908,43 @@ async function cargarNovedades() {
   try { novedades = (await api('/yo/novedades')).novedades || []; } catch (e) { novedades = []; }
   badge(novedades.filter(n => !n.leida).length); pintarNovedades();
 }
+function localDT(iso) { if (!iso) return ''; const d = new Date(iso); if (isNaN(d)) return ''; const z = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + 'T' + z(d.getHours()) + ':' + z(d.getMinutes()); }
+let sigoSet = new Set();
+window.postulaGuardadas = sigoSet;
+function marcarGuardadas() { document.querySelectorAll('button[data-save-vacancy]').forEach(b => { const a = b.closest('article'); const k = a?.dataset.catalogId || ''; const u = a?.dataset.trackedUrl || ''; const si = sigoSet.has(k) || sigoSet.has(u); const t = si ? 'Guardada ✓ · ver seguimiento' : 'Guardar vacante'; if (b.textContent !== t) b.textContent = t; if (b.getAttribute('aria-pressed') !== String(si)) b.setAttribute('aria-pressed', String(si)); }); }
+async function refrescarGuardadas() { if (!sesion()) { sigoSet.clear(); marcarGuardadas(); return; } try { const { seguimientos } = await api('/yo/seguimientos'); sigoSet.clear(); for (const x of seguimientos) { if (x.oferta_id) sigoSet.add(x.oferta_id); if (x.enlace) sigoSet.add(x.enlace); } marcarGuardadas(); } catch (e) {} }
+// «Guardar vacante» guarda en la cuenta (Mis postulaciones), no en el navegador
+window.postulaGuardar = async (card, button) => {
+  const k = card.dataset.catalogId || '', u = card.dataset.trackedUrl || '';
+  if (sigoSet.has(k) || sigoSet.has(u)) { document.querySelector('[data-tab="postulaciones"]')?.click(); return; }
+  if (!sesion()) { aviso('Inicia sesión (botón «Ingresar» arriba) para guardar vacantes en tu cuenta. Así las ves en cualquier celular o computadora.', true); return; }
+  button.disabled = true;
+  try {
+    const r = await api('/yo/seguimientos', { method: 'POST', body: { oferta_id: k || undefined, puesto: card.dataset.trackedTitle || '', entidad: card.dataset.trackedCompany || '', enlace: u } });
+    if (k) sigoSet.add(k); if (u) sigoSet.add(u); marcarGuardadas();
+    aviso(r.ya ? 'Ya la tenías guardada. Está en Mis postulaciones.' : 'Guardada en Mis postulaciones. Te recordaremos el cierre y podrás anotar tu entrevista.');
+    cargarNovedades();
+  } catch (ex) { fallo(ex); } finally { button.disabled = false; }
+};
+// Pasa a la cuenta lo que se había guardado antes en este navegador (una sola vez)
+async function migrarGuardadasLocales() {
+  if (!sesion()) return;
+  const mapa = { 'Guardada': 'interesa', 'Postulada': 'postule', 'Entrevista': 'entrevista', 'Cerrada': 'resultado' };
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i); if (!k || !k.startsWith('postula.oportunidades.v1:')) continue;
+    let st; try { st = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { continue; }
+    if (!st || !Array.isArray(st.saved) || !st.saved.length) continue;
+    const quedan = [];
+    for (const j of st.saved) {
+      try { await api('/yo/seguimientos', { method: 'POST', body: { puesto: j.title || '', entidad: j.company || '', enlace: j.url || '', etapa: mapa[j.status] || 'interesa', notas: j.notes || '', entrevista: j.when ? new Date(j.when).toISOString() : undefined } }); }
+      catch (e) { quedan.push(j); }
+    }
+    try { localStorage.setItem(k, JSON.stringify({ ...st, saved: quedan })); } catch (e) {}
+  }
+}
+document.addEventListener('postula:session', async () => { await migrarGuardadasLocales().catch(() => null); refrescarGuardadas(); });
+let marcaPend = 0; new MutationObserver(() => { if (marcaPend) return; marcaPend = requestAnimationFrame(() => { marcaPend = 0; marcarGuardadas(); }); }).observe(document.body, { childList: true, subtree: true });
+
 async function cargarSigo() {
   const box = q('#sigo-lista'); if (!box) return;
   if (!sesion()) { box.innerHTML = '<p class="muted">Inicia sesión para ver las convocatorias que sigues.</p>'; pintarNovedades(); return; }
@@ -2917,14 +2954,16 @@ async function cargarSigo() {
     box.innerHTML = seguimientos.length ? seguimientos.map(s => {
       const href = urlOk(s.enlace), res = urlOk(s.url_resultados), c = cierreTxt(s.vence);
       const pillCierre = c && s.vence.slice(0, 10) >= hoyLima() && s.etapa === 'interesa';
-      return '<article class="job" data-sigo="' + esc(s.id) + '"><span class="pill">' + esc(ETAPA[s.etapa] || 'Me interesa') + '</span>' + (pillCierre ? ' <span class="pill yo-cierra">' + esc(c) + '</span>' : '') +
+      return '<article class="job" data-sigo="' + esc(s.id) + '"><span class="pill">' + esc(ETAPA[s.etapa] || 'Me interesa') + '</span>' + (pillCierre ? ' <span class="pill yo-cierra">' + esc(c) + '</span>' : '') + (s.entrevista && s.entrevista > new Date().toISOString() ? ' <span class="pill yo-cierra">🎤 Entrevista: ' + esc(new Date(s.entrevista).toLocaleString('es-PE', { timeZone: 'America/Lima', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + '</span>' : '') +
         '<h3>' + esc(s.puesto) + '</h3><p class="muted">' + esc([s.entidad, s.departamento].filter(Boolean).join(' · ')) + (c && !pillCierre ? ' · Cierre: ' + esc(s.vence.slice(8, 10) + '/' + s.vence.slice(5, 7) + '/' + s.vence.slice(0, 4)) : '') + '</p>' +
         '<div class="yo-seg-campos"><div><label>Etapa</label><select data-campo="etapa">' + Object.entries(ETAPA).map(([k, v]) => '<option value="' + k + '"' + (k === s.etapa ? ' selected' : '') + '>' + v + '</option>').join('') + '</select></div>' +
         '<div><label>N.° de convocatoria</label><input data-campo="convocatoria" maxlength="80" value="' + esc(s.convocatoria || '') + '" placeholder="Ej. CAS 045-2026 (opcional)"></div>' +
+        '<div><label>Entrevista (día y hora)</label><input data-campo="entrevista" type="datetime-local" value="' + esc(localDT(s.entrevista)) + '"></div>' +
+        '<div style="grid-column:1/-1"><label>Notas o próximos pasos</label><textarea data-campo="notas" maxlength="500" rows="2" placeholder="Ej. llevar DNI, preguntar por el sueldo">' + esc(s.notas || '') + '</textarea></div>' +
         '<div style="grid-column:1/-1"><label>Página donde publican los resultados</label><input data-campo="url_resultados" type="url" maxlength="600" value="' + esc(s.url_resultados || '') + '" placeholder="Opcional: POSTULA la busca sola"></div></div>' +
         (res ? '<p class="fine">Vigilando: ' + esc(s.estado_rev || 'pendiente de la primera revisión') + '</p>' : '<p class="fine">Automático: si es del Estado, POSTULA busca sola la página de la convocatoria en gob.pe; si es de una empresa, te avisa cuando retiren el aviso. Siempre te recordamos el cierre. Si las bases indican otra página, pégala aquí.</p>') +
         '<div class="yo-acciones"><button type="button" data-sigo-guardar>Guardar cambios</button>' + (href ? '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">Ver aviso ↗</a>' : '') + (res ? '<a href="' + esc(res) + '" target="_blank" rel="noopener noreferrer">Ver página de resultados ↗</a>' : '') + '<button type="button" class="secondary" data-sigo-quitar>Dejar de seguir</button></div></article>';
-    }).join('') : '<p class="muted">Todavía no sigues convocatorias. Usa «Seguir esta convocatoria» en cualquier vacante o agrégala a mano.</p>';
+    }).join('') : '<p class="muted">Todavía no guardas vacantes. Toca «Guardar vacante» en cualquier resultado o agrégala a mano.</p>';
     cargarNovedades();
   } catch (e) { box.innerHTML = '<p class="muted">' + esc(e.message) + '</p>'; }
 }
@@ -2965,6 +3004,7 @@ document.addEventListener('click', async e => {
   }
   const body = { id };
   art.querySelectorAll('[data-campo]').forEach(i => { body[i.dataset.campo] = i.value.trim(); });
+  if ('entrevista' in body) body.entrevista = body.entrevista ? new Date(body.entrevista).toISOString() : '';
   if (body.url_resultados && !urlOk(body.url_resultados)) return aviso('El enlace de resultados no es válido. Debe empezar con https://', true);
   b.disabled = true;
   try { await api('/yo/seguimientos', { method: 'PUT', body }); aviso('Cambios guardados.'); await cargarSigo(); } catch (ex) { fallo(ex); } finally { b.disabled = false; }

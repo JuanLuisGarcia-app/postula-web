@@ -114,6 +114,7 @@ export function bindOpportunities(doc,request=fetch){
   }
  }
  function updateButtons(){
+  if(globalThis.postulaGuardadas)return;
   for(const button of cards.querySelectorAll('[data-save-vacancy]')){
    const id=button.closest('[data-tracked-id]')?.dataset.trackedId;
    const isSaved=state.saved.some(job=>job.id===id);
@@ -176,6 +177,7 @@ export function bindOpportunities(doc,request=fetch){
   if(!button)return;
   const card=button.closest('[data-tracked-id]');
   if(!card)return;
+  if(typeof globalThis.postulaGuardar==='function'){globalThis.postulaGuardar(card,button);return}
   const job=cardRecord(card);
   if(state.saved.some(item=>item.id===job.id)){
    get('nav').querySelector('[data-tab="postulaciones"]').click();
