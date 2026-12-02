@@ -2222,13 +2222,10 @@ function card(o) {
     link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.className = 'postula-apply-link';
     a.append(link);
     const conv = String(o.modalidad || '').split(' · ').slice(1).join(' · ');
-    if (listaGob) a.append(txt('p', 'Se abre la lista de convocatorias de ' + (o.empresa || 'la entidad') + ' en gob.pe. Busca «' + o.puesto + '»' + (conv ? ' (' + conv + ')' : '') + '. Talento Perú no tiene enlace directo por aviso.', 'fine'));
-    else if (portalTP) {
-      const pista = txt('p', 'Talento Perú no tiene enlace directo por aviso. En el buscador, escribe la entidad «' + (o.empresa || '') + '» y busca «' + o.puesto + '». ', 'fine');
-      const copiar = txt('button', 'Copiar nombre de la entidad', 'secondary');
-      copiar.type = 'button'; copiar.style.cssText = 'padding:2px 8px;font-size:12px';
-      copiar.addEventListener('click', () => { navigator.clipboard?.writeText(o.empresa || '').then(() => { copiar.textContent = 'Copiado ✓'; }).catch(() => {}); });
-      pista.append(copiar); a.append(pista);
+    if (listaGob || portalTP) {
+      const ver = txt('button', '📄 Ver ficha y cómo postular', 'secondary');
+      ver.type = 'button'; ver.className = 'secondary postula-ver-ficha';
+      a.append(ver);
     }
   }
   if (o.fuentes && o.fuentes !== o.fuente) a.append(txt('p', T('También publicada en') + ': ' + o.fuentes.split(' · ').filter(f => f !== o.fuente).join(', '), 'fine'));
@@ -3254,6 +3251,8 @@ st.textContent = `
 .ia-premium button{background:#F5A524;color:#1B1300;border:0;font-weight:700;margin-top:8px}
 .vacancy-detalle{margin-top:10px;border-top:1px solid #E1E8F1;padding-top:8px}
 .vacancy-detalle>summary{cursor:pointer;font-weight:700;color:#0B3A63;padding:4px 0}
+.det-pasos{background:#F2F6FB;border-radius:10px;padding:10px 14px;margin:10px 0}.det-pasos h4{margin:0 0 6px}.det-pasos ol{margin:0;padding-left:20px}.det-pasos li{margin:4px 0}
+.postula-ver-ficha{margin-left:8px}
 .det-cuerpo{padding:6px 0 4px}.det-cuerpo p{margin:6px 0}
 .det-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.det-chips span{background:#F2F5FA;border:1px solid #E1E8F1;border-radius:999px;padding:4px 10px;font-size:.88rem}
 .det-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 18px}.det-cols h4{margin:8px 0 2px;font-size:.95rem}.det-cols ul{margin:0;padding-left:20px}
@@ -3284,7 +3283,8 @@ function marcar(root) {
 const detCache = new Map(), detAbiertos = new Set();
 function pintarDetalle(d, r) {
   const caja = d.querySelector('.det-cuerpo'); if (!caja) return;
-  const lk = r.enlace ? '<a href="' + esc(r.enlace) + '" target="_blank" rel="noopener">Ver el aviso original ↗</a>' : '';
+  let lk = r.enlace ? '<a href="' + esc(r.enlace) + '" target="_blank" rel="noopener">Ver el aviso original ↗</a>' : '';
+  if (r.ficha_estado) lk = r.enlace ? '<a href="' + esc(r.enlace) + '" target="_blank" rel="noopener">' + (/\/tipos\/80-/.test(r.enlace) ? 'Ver convocatorias de la entidad ↗' : 'Abrir Talento Perú ↗') + '</a>' : '';
   if (!r.disponible) { caja.innerHTML = '<p class="muted">No pudimos leer el detalle de este aviso desde aquí. ' + lk + '</p>'; return; }
   const chip = (ic, v) => v ? '<span>' + ic + ' ' + esc(v) + '</span>' : '';
   const lista = (tit, xs) => xs && xs.length ? '<div><h4>' + tit + '</h4><ul>' + xs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' : '';
@@ -3292,7 +3292,9 @@ function pintarDetalle(d, r) {
     '<div class="det-chips">' + chip('💰', r.sueldo) + chip('🕒', r.horario) + chip('📍', r.modalidad) + chip('📄', r.contrato) + chip('⏳ Cierra:', r.cierre) + '</div>' +
     '<div class="det-cols">' + lista('Qué harás', r.funciones) + lista('Qué piden', r.requisitos) + lista('Beneficios', r.beneficios) + '</div>' +
     (r.como_postular ? '<p><strong>Cómo postular:</strong> ' + esc(r.como_postular) + '</p>' : '') +
-    (r.parcial ? '<p class="det-pie">Esta entidad no permite leer el aviso completo desde aquí. Revisa los requisitos y las bases en el aviso original. ' + lk + '</p>'
+    (r.pasos && r.pasos.length ? '<div class="det-pasos"><h4>Cómo postular</h4><ol>' + r.pasos.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' + (r.entidad ? '<p><button type="button" class="secondary" data-copiar-entidad="' + esc(r.entidad) + '">Copiar nombre de la entidad</button> ' + lk + '</p>' : '') + '</div>' : '') +
+    (r.ficha_estado ? '<p class="det-pie">Talento Perú no tiene una página propia por aviso; por eso armamos esta ficha con los datos de la convocatoria. Las funciones y requisitos están en las bases de la entidad.</p>' :
+     r.parcial ? '<p class="det-pie">Esta entidad no permite leer el aviso completo desde aquí. Revisa los requisitos y las bases en el aviso original. ' + lk + '</p>'
                : '<p class="det-pie">Resumen hecho con IA a partir del aviso publicado. Revisa los datos en el aviso original antes de postular. ' + lk + '</p>');
 }
 async function cargarDetalle(d) {
@@ -3313,6 +3315,8 @@ function restaurarDetalles() {
     if (detAbiertos.has(d.dataset.detId) && !d.open) { d.open = true; if (detCache.has(d.dataset.detId)) pintarDetalle(d, detCache.get(d.dataset.detId)); }
   });
 }
+document.addEventListener('click', e => { const v = e.target.closest('.postula-ver-ficha'); if (!v) return; const d = v.closest('article')?.querySelector('details.vacancy-detalle'); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } });
+document.addEventListener('click', e => { const b = e.target.closest('[data-copiar-entidad]'); if (!b) return; navigator.clipboard?.writeText(b.dataset.copiarEntidad).then(() => { b.textContent = 'Copiado ✓'; }).catch(() => {}); });
 document.addEventListener('toggle', e => {
   const d = e.target; if (!d.matches || !d.matches('details.vacancy-detalle')) return;
   if (d.open) { detAbiertos.add(d.dataset.detId); cargarDetalle(d); } else detAbiertos.delete(d.dataset.detId);
