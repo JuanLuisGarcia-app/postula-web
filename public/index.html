@@ -2217,10 +2217,19 @@ function card(o) {
   if (extra.length) a.append(txt('p', extra.join(' · '), 'fine'));
   const href = safeUrl(o.enlace);
   if (href) {
-    const link = txt('a', T('Postular ↗'));
+    const listaGob = /\/informes-publicaciones\/tipos\/80-/.test(href), pubGob = !listaGob && /gob\.pe\/institucion\/[^/]+\/informes-publicaciones\/\d+/.test(href), portalTP = /DifusionOfertasExterno/.test(href);
+    const link = txt('a', T(listaGob ? 'Ver convocatorias de la entidad ↗' : pubGob ? 'Ver convocatoria y bases ↗' : portalTP ? 'Postular en Talento Perú ↗' : 'Postular ↗'));
     link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.className = 'postula-apply-link';
     a.append(link);
-    if (isTalento(o)) a.append(txt('p', 'Se abre el listado oficial de Talento Perú: busca el puesto por su nombre.', 'fine'));
+    const conv = String(o.modalidad || '').split(' · ').slice(1).join(' · ');
+    if (listaGob) a.append(txt('p', 'Se abre la lista de convocatorias de ' + (o.empresa || 'la entidad') + ' en gob.pe. Busca «' + o.puesto + '»' + (conv ? ' (' + conv + ')' : '') + '. Talento Perú no tiene enlace directo por aviso.', 'fine'));
+    else if (portalTP) {
+      const pista = txt('p', 'Talento Perú no tiene enlace directo por aviso. En el buscador, escribe la entidad «' + (o.empresa || '') + '» y busca «' + o.puesto + '». ', 'fine');
+      const copiar = txt('button', 'Copiar nombre de la entidad', 'secondary');
+      copiar.type = 'button'; copiar.style.cssText = 'padding:2px 8px;font-size:12px';
+      copiar.addEventListener('click', () => { navigator.clipboard?.writeText(o.empresa || '').then(() => { copiar.textContent = 'Copiado ✓'; }).catch(() => {}); });
+      pista.append(copiar); a.append(pista);
+    }
   }
   if (o.fuentes && o.fuentes !== o.fuente) a.append(txt('p', T('También publicada en') + ': ' + o.fuentes.split(' · ').filter(f => f !== o.fuente).join(', '), 'fine'));
   return a;
