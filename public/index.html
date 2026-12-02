@@ -684,7 +684,7 @@ html[data-europa] .postula-no-europa { display:none !important; }
 <section id="postulaciones" class="panel hidden">
  <h2>Mis postulaciones</h2>
  <h3 id="sigo-title">Convocatorias que sigo</h3>
- <p class="muted">Se guardan en tu cuenta. POSTULA te recuerda el cierre y, si pegas el enlace de la página donde la entidad publica los resultados (las bases lo indican), la revisa tres veces al día y te avisa cuando aparece un documento nuevo: resultados, entrevistas o comunicados.</p>
+ <p class="muted">Se guardan en tu cuenta. POSTULA te recuerda el cierre y lo demás lo hace sola: en las convocatorias del Estado encuentra la página de resultados en gob.pe, la revisa tres veces al día y te avisa cuando sale algo nuevo (resultados, entrevistas, comunicados); en las de empresas te avisa cuando retiran el aviso. Pon el N.° de convocatoria para que la encuentre con precisión.</p>
  <div id="sigo-novedades"></div>
  <div id="sigo-lista"><p class="muted">Inicia sesión para ver las convocatorias que sigues.</p></div>
  <details id="sigo-manual"><summary>Agregar una convocatoria a mano</summary>
@@ -2920,7 +2920,7 @@ async function cargarSigo() {
       return '<article class="job" data-sigo="' + esc(s.id) + '"><span class="pill">' + esc(ETAPA[s.etapa] || 'Me interesa') + '</span>' + (pillCierre ? ' <span class="pill yo-cierra">' + esc(c) + '</span>' : '') +
         '<h3>' + esc(s.puesto) + '</h3><p class="muted">' + esc([s.entidad, s.departamento].filter(Boolean).join(' · ')) + (c && !pillCierre ? ' · Cierre: ' + esc(s.vence.slice(8, 10) + '/' + s.vence.slice(5, 7) + '/' + s.vence.slice(0, 4)) : '') + '</p>' +
         '<div class="yo-seg-campos"><div><label>Etapa</label><select data-campo="etapa">' + Object.entries(ETAPA).map(([k, v]) => '<option value="' + k + '"' + (k === s.etapa ? ' selected' : '') + '>' + v + '</option>').join('') + '</select></div>' +
-        '<div><label>N.° de convocatoria</label><input data-campo="convocatoria" maxlength="80" value="' + esc(s.convocatoria || '') + '" placeholder="Ej. CAS 045-2026"></div>' +
+        '<div><label>N.° de convocatoria</label><input data-campo="convocatoria" maxlength="80" value="' + esc(s.convocatoria || '') + '" placeholder="Ej. CAS 045-2026 (opcional)"></div>' +
         '<div style="grid-column:1/-1"><label>Página donde publican los resultados</label><input data-campo="url_resultados" type="url" maxlength="600" value="' + esc(s.url_resultados || '') + '" placeholder="Opcional: POSTULA la busca sola"></div></div>' +
         (res ? '<p class="fine">Vigilando: ' + esc(s.estado_rev || 'pendiente de la primera revisión') + '</p>' : '<p class="fine">Automático: si es del Estado, POSTULA busca sola la página de la convocatoria en gob.pe; si es de una empresa, te avisa cuando retiren el aviso. Siempre te recordamos el cierre. Si las bases indican otra página, pégala aquí.</p>') +
         '<div class="yo-acciones"><button type="button" data-sigo-guardar>Guardar cambios</button>' + (href ? '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">Ver aviso ↗</a>' : '') + (res ? '<a href="' + esc(res) + '" target="_blank" rel="noopener noreferrer">Ver página de resultados ↗</a>' : '') + '<button type="button" class="secondary" data-sigo-quitar>Dejar de seguir</button></div></article>';
