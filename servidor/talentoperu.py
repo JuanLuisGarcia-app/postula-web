@@ -74,7 +74,7 @@ def pagina_txt(html):
     return (int(m.group(1)), int(m.group(2))) if m else (None, None)
 
 DETALLE = "/var/lib/postula/talentoperu_detalle.json"
-MAX_DETALLES = 600  # avisos nuevos por corrida (con pausa entre cada uno)
+MAX_DETALLES = 1500  # avisos nuevos por corrida (con pausa entre cada uno)
 
 def clave(o):
     return "|".join([o.get("puesto", ""), o.get("entidad", ""), o.get("convocatoria", ""), o.get("ubicacion", "")])
@@ -205,10 +205,15 @@ def main():
         d = dict(datos)
         d.update({"javax.faces.partial.ajax": "true", "javax.faces.source": sig, "javax.faces.partial.execute": "@all",
                   "javax.faces.partial.render": "frmLstOfertsLabo:mensaje frmLstOfertsLabo", sig: sig, "javax.faces.ViewState": vs})
-        try:
-            xml = pedir(d)
-        except Exception as e:
-            print("error en página", actual + 1, type(e).__name__); break
+        xml = None
+        for intento in range(3):
+            try:
+                xml = pedir(d); break
+            except Exception as e:
+                print("error en página", actual + 1, type(e).__name__, "intento", intento + 1)
+                time.sleep(15 * (intento + 1))
+        if xml is None:
+            break
         cuerpo = "".join(re.findall(r"<!\[CDATA\[([\s\S]*?)\]\]>", xml)) or xml
         nuevo, _ = pagina_txt(cuerpo)
         if not nuevo or nuevo <= actual:
