@@ -3293,7 +3293,7 @@ function pintarDetalle(d, r) {
     '<div class="det-cols">' + lista('Qué harás', r.funciones) + lista('Qué piden', r.requisitos) + lista('Beneficios', r.beneficios) + '</div>' +
     (r.como_postular ? '<p><strong>Cómo postular:</strong> ' + esc(r.como_postular) + '</p>' : '') +
     (r.pasos && r.pasos.length ? '<div class="det-pasos"><h4>Cómo postular</h4><ol>' + r.pasos.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' + (r.entidad ? '<p><button type="button" class="secondary" data-copiar-entidad="' + esc(r.entidad) + '">Copiar nombre de la entidad</button> ' + lk + '</p>' : '') + '</div>' : '') +
-    (r.ficha_estado ? '<p class="det-pie">Talento Perú no tiene una página propia por aviso; por eso armamos esta ficha con los datos de la convocatoria. Las funciones y requisitos están en las bases de la entidad.</p>' :
+    (r.ficha_estado ? '<p class="det-pie">' + ((r.funciones && r.funciones.length) || (r.requisitos && r.requisitos.length) ? 'Resumen hecho a partir del detalle oficial publicado en Talento Perú. Revisa las bases de la entidad antes de postular.' : 'Talento Perú no tiene una página propia por aviso; por eso armamos esta ficha con los datos de la convocatoria. Las funciones y requisitos están en las bases de la entidad.') + '</p>' :
      r.parcial ? '<p class="det-pie">Esta entidad no permite leer el aviso completo desde aquí. Revisa los requisitos y las bases en el aviso original. ' + lk + '</p>'
                : '<p class="det-pie">Resumen hecho con IA a partir del aviso publicado. Revisa los datos en el aviso original antes de postular. ' + lk + '</p>');
 }

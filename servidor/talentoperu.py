@@ -35,7 +35,9 @@ def ofertas_de(html):
         entidad = limpiar((re.search(r'nombre-entidad[^>]*>[\s\S]*?<b>([\s\S]*?)</b>', b) or [None, ""])[1])
         if not puesto:
             continue
+        boton = re.search(r'<button id="([^"]+)"[^>]*title="\u00a1Ver m\u00e1s!"', b) or re.search(r'<button id="([^"]+)"[^>]*>(?:(?!</button>)[\s\S])*?Ver m', b)
         salida.append({
+            "_boton": boton.group(1) if boton else None,
             "puesto": puesto, "entidad": entidad,
             "ubicacion": campo(b, "Ubicación:"), "convocatoria": campo(b, "Número de Convocatoria:"),
             "vacantes": campo(b, "Cantidad de Vacantes:"), "remuneracion": campo(b, "Remuneración:"),
@@ -70,6 +72,117 @@ def viewstate(xml, anterior):
 def pagina_txt(html):
     m = re.search(r"Página\s+(\d+)\s+de\s+(\d+)", limpiar(html))
     return (int(m.group(1)), int(m.group(2))) if m else (None, None)
+
+DETALLE = "/var/lib/postula/talentoperu_detalle.json"
+MAX_DETALLES = 600  # avisos nuevos por corrida (con pausa entre cada uno)
+
+def clave(o):
+    return "|".join([o.get("puesto", ""), o.get("entidad", ""), o.get("convocatoria", ""), o.get("ubicacion", "")])
+
+def texto_detalle(html, puesto):
+    h = re.sub(r"<(script|style|noscript|nav|header|footer)[\s\S]*?</\1>", " ", html, flags=re.I)
+    m = re.search(r'id="main-content-sidel"', h)
+    if m:
+        h = h[m.start():]
+    t = limpiar(h)
+    i = t.upper().find((puesto or "").upper()[:30]) if puesto else -1
+    if i > 0:
+        t = t[i:]
+    t = re.sub(r"(Ofertas Laborales \(Convocatoria Pública\)|Prácticas|Contratación Directa[^.]{0,60}|Cooperación Laboral[^.]{0,60}|Ver Convocatorias Talento V\.2)", " ", t)
+    return re.sub(r"\s+", " ", t).strip()[:3000]
+
+def detalles():
+    """Abre «¡Ver más!» de los avisos que aún no tienen detalle y lo agrega al JSON. Si algo falla, el listado ya guardado no se toca."""
+    try:
+        with open(SALIDA, encoding="utf-8") as fh:
+            res = json.load(fh)
+    except Exception:
+        return
+    try:
+        with open(DETALLE, encoding="utf-8") as fh:
+            cache = json.load(fh)
+    except Exception:
+        cache = {}
+    vigentes = {clave(o) for o in res.get("ofertas", [])}
+    cache = {k: v for k, v in cache.items() if k in vigentes}
+    faltan = sum(1 for o in res.get("ofertas", []) if clave(o) not in cache)
+    hechos = 0
+    sesiones = 0
+    while faltan and hechos < MAX_DETALLES and sesiones < 4:
+        sesiones += 1
+        fallos = 0
+        antes = hechos
+        global jar, op
+        jar = http.cookiejar.CookieJar()
+        op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+        try:
+            html = pedir()
+            cuerpo = html
+            actual, total = pagina_txt(html)
+            datos, sig = formulario(html)
+            vs = datos.get("javax.faces.ViewState", "")
+            while hechos < MAX_DETALLES:
+                for o in ofertas_de(cuerpo):
+                    if hechos >= MAX_DETALLES or not o.get("_boton") or clave(o) in cache:
+                        continue
+                    time.sleep(PAUSA)
+                    d = dict(datos)
+                    d.update({o["_boton"]: o["_boton"], "javax.faces.ViewState": vs})
+                    try:
+                        cab = {"User-Agent": UA, "Accept-Language": "es-PE,es;q=0.9", "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"}
+                        with op.open(urllib.request.Request(URL, data=urllib.parse.urlencode(d).encode(), headers=cab), timeout=40) as r:
+                            det = r.read().decode("utf-8", "replace")
+                        t = texto_detalle(det, o["puesto"])
+                        if len(t) > 150:
+                            cache[clave(o)] = t
+                            hechos += 1
+                            fallos = 0
+                        else:
+                            fallos += 1
+                    except Exception as e:
+                        fallos += 1
+                        print("detalle con error:", type(e).__name__)
+                    if fallos >= 3:
+                        break
+                if fallos >= 3:
+                    print("detalles: 3 fallos seguidos, nueva sesión")
+                    break
+                if not sig or not total or not actual or actual >= total:
+                    break
+                time.sleep(PAUSA)
+                d = dict(datos)
+                d.update({"javax.faces.partial.ajax": "true", "javax.faces.source": sig, "javax.faces.partial.execute": "@all",
+                          "javax.faces.partial.render": "frmLstOfertsLabo:mensaje frmLstOfertsLabo", sig: sig, "javax.faces.ViewState": vs})
+                xml = pedir(d)
+                cuerpo = "".join(re.findall(r"<!\[CDATA\[([\s\S]*?)\]\]>", xml)) or xml
+                nuevo, _ = pagina_txt(cuerpo)
+                if not nuevo or nuevo <= actual:
+                    print("detalles: la paginación no avanzó en", actual)
+                    break
+                actual = nuevo
+                vs = viewstate(xml, vs)
+                d2, sig2 = formulario(cuerpo)
+                if d2: datos.update(d2)
+                sig = sig2 or sig
+        except Exception as e:
+            print("detalles detenidos:", type(e).__name__, str(e)[:120])
+        if hechos == antes:
+            break
+        faltan = sum(1 for o in res.get("ofertas", []) if clave(o) not in cache)
+    tmp = DETALLE + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(cache, fh, ensure_ascii=False)
+    os.replace(tmp, DETALLE)
+    for o in res.get("ofertas", []):
+        o.pop("_boton", None)
+        if clave(o) in cache:
+            o["detalle"] = cache[clave(o)]
+    res["detalles"] = sum(1 for o in res.get("ofertas", []) if o.get("detalle"))
+    tmp = SALIDA + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(res, fh, ensure_ascii=False)
+    os.replace(tmp, SALIDA)
+    print(f"detalles: {hechos} nuevos, {res['detalles']} avisos con detalle")
 
 def main():
     maximo = int(sys.argv[1]) if len(sys.argv) > 1 else 1000
@@ -126,6 +239,10 @@ def _estado(ok, **datos):
 if __name__ == "__main__":
     try:
         main()
+        try:
+            detalles()
+        except Exception as e:
+            print("detalles con error:", type(e).__name__, str(e)[:200])
         _estado(True)
     except Exception as e:
         import traceback

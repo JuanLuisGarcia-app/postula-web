@@ -1,5 +1,5 @@
 # archivo.py  sha256  servicio-a-reiniciar (opcional)
 # Las líneas que empiezan con # se ignoran.
 puente.py 89b9e94504a8e68ea96bbc6a94a2507132f26ef53499893f58c603c0ec55175b postula-puente.service
-talentoperu.py 502dcb929efc934464e39745ea92dc955dd8698f785b66aa876b147e11b26bec
+talentoperu.py b644bed367b7aca79d464867d882393bb34ad3c6c9a89b2a4f855042e68984ee
 practicas.py 445b1009e9a288d882c46332ea4a3f0d6054f5681e9cc974536151259a870beb
