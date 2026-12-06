@@ -3959,4 +3959,34 @@ const ICO = {"postulaciones": "<path d='M22 2 11 13'/><path d='M22 2 15 22l-4-9-
   pintarChips(); pintarAlerta();
 })();
 </script>
+<script id="postula-metricas">
+// Medición anónima: cuenta visitas, búsquedas y clics por día (sin IP, sin correo, sin datos personales)
+(() => {
+  const URL_EV = 'https://postula-catalogo.inversionesgeneralesakg.workers.dev/ev';
+  const p = new URLSearchParams(location.search);
+  let origen = '';
+  try { origen = (p.get('r') || p.get('utm_source') || sessionStorage.getItem('postula_origen') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30); if (origen) sessionStorage.setItem('postula_origen', origen); } catch (e) {}
+  if (!origen && document.referrer && !document.referrer.includes(location.host)) { try { origen = new URL(document.referrer).hostname.replace(/^www\./, '').replace(/\..*$/, '').slice(0, 30); sessionStorage.setItem('postula_origen', origen); } catch (e) {} }
+  const ev = e => { try { const b = JSON.stringify({ e, o: origen }); if (!(navigator.sendBeacon && navigator.sendBeacon(URL_EV, new Blob([b], { type: 'text/plain' })))) fetch(URL_EV, { method: 'POST', body: b, keepalive: true, mode: 'no-cors' }); } catch (x) {} };
+  const unaVezAlDia = (clave, e) => { try { const hoy = new Date().toISOString().slice(0, 10); if (localStorage.getItem(clave) === hoy) return; localStorage.setItem(clave, hoy); } catch (x) {} ev(e); };
+  if (!/bot|crawl|spider|preview|headless/i.test(navigator.userAgent)) unaVezAlDia('postula_ev_visita', 'visita');
+  window.postulaEv = ev;
+  const f0 = window.fetch;
+  window.fetch = function (u, init) {
+    try {
+      const s = String(u && u.url || u || ''), m = String(init && init.method || 'GET').toUpperCase();
+      if (/\/catalogo\?/.test(s) && /desde_n=0/.test(s) && /[?&](q|departamento|area|tipo|sector)=/.test(s)) ev('busqueda');
+      else if (/\/yo\/alertas/.test(s) && m === 'POST') ev('alerta');
+      else if (/\/detalle\?/.test(s)) ev('ficha');
+      else if (/\/publicar$/.test(s) && m === 'POST') ev('publicar');
+    } catch (x) {}
+    return f0.apply(this, arguments);
+  };
+  document.addEventListener('click', e => {
+    if (e.target.closest('a.postula-apply-link')) ev('postular');
+    else if (e.target.closest('[data-save-vacancy]')) ev('guardar');
+  }, true);
+  document.addEventListener('postula:session', () => unaVezAlDia('postula_ev_sesion', 'sesion'));
+})();
+</script>
 </body></html>
