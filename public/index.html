@@ -2217,12 +2217,12 @@ function card(o) {
   if (extra.length) a.append(txt('p', extra.join(' · '), 'fine'));
   const href = safeUrl(o.enlace);
   if (href) {
-    const listaGob = /\/informes-publicaciones\/tipos\/80-/.test(href), pubGob = !listaGob && /gob\.pe\/institucion\/[^/]+\/informes-publicaciones\/\d+/.test(href), portalTP = /DifusionOfertasExterno/.test(href);
-    const link = txt('a', T(listaGob ? 'Ver convocatorias de la entidad ↗' : pubGob ? 'Ver convocatoria y bases ↗' : portalTP ? 'Postular en Talento Perú ↗' : 'Postular ↗'));
+    const listaGob = /\/informes-publicaciones\/tipos\/80-/.test(href), pubGob = !listaGob && /gob\.pe\/institucion\/[^/]+\/informes-publicaciones\/\d+/.test(href), portalTP = /DifusionOfertasExterno/.test(href), webEnt = !listaGob && !pubGob && !portalTP && /Talento Per[uú]/i.test(o.fuente || '');
+    const link = txt('a', T(listaGob ? 'Ver convocatorias de la entidad ↗' : pubGob ? 'Ver convocatoria y bases ↗' : portalTP ? 'Postular en Talento Perú ↗' : webEnt ? 'Ver convocatoria en la web de la entidad ↗' : 'Postular ↗'));
     link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.className = 'postula-apply-link';
     a.append(link);
     const conv = String(o.modalidad || '').split(' · ').slice(1).join(' · ');
-    if (listaGob || portalTP) {
+    if (listaGob || portalTP || webEnt) {
       const ver = txt('button', '📄 Ver ficha y cómo postular', 'secondary');
       ver.type = 'button'; ver.className = 'secondary postula-ver-ficha';
       a.append(ver);
@@ -3284,7 +3284,7 @@ const detCache = new Map(), detAbiertos = new Set();
 function pintarDetalle(d, r) {
   const caja = d.querySelector('.det-cuerpo'); if (!caja) return;
   let lk = r.enlace ? '<a href="' + esc(r.enlace) + '" target="_blank" rel="noopener">Ver el aviso original ↗</a>' : '';
-  if (r.ficha_estado) lk = r.enlace ? '<a href="' + esc(r.enlace) + '" target="_blank" rel="noopener">' + (/\/tipos\/80-/.test(r.enlace) ? 'Ver convocatorias de la entidad ↗' : 'Abrir Talento Perú ↗') + '</a>' : '';
+  if (r.ficha_estado) lk = r.enlace ? '<a href="' + esc(r.enlace) + '" target="_blank" rel="noopener">' + (/\/tipos\/80-/.test(r.enlace) ? 'Ver convocatorias de la entidad ↗' : /servir\.gob\.pe/.test(r.enlace) ? 'Abrir Talento Perú ↗' : 'Ver convocatoria en la web de la entidad ↗') + '</a>' : '';
   if (!r.disponible) { caja.innerHTML = '<p class="muted">No pudimos leer el detalle de este aviso desde aquí. ' + lk + '</p>'; return; }
   const chip = (ic, v) => v ? '<span>' + ic + ' ' + esc(v) + '</span>' : '';
   const lista = (tit, xs) => xs && xs.length ? '<div><h4>' + tit + '</h4><ul>' + xs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' : '';
