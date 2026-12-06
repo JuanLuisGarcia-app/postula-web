@@ -3048,7 +3048,7 @@ if (soportaPush() && Notification.permission === 'granted') navigator.serviceWor
   history.replaceState(null, '', location.pathname + location.hash);
   setTimeout(() => {
     if (tieneBusqueda) aplicarBusqueda({ q: p.get('q') || '', departamento: p.get('departamento') || '', area: p.get('area') || '', tipo: p.get('tipo') || '', sector: p.get('sector') || '' });
-    else if (['alertas', 'postulaciones'].includes(ver) && typeof tab === 'function') { tab(ver); if (ver === 'postulaciones') cargarSigo(); else cargarAlertas(); }
+    else if (['alertas', 'postulaciones', 'publicar'].includes(ver) && typeof tab === 'function') { tab(ver); if (ver === 'postulaciones') cargarSigo(); else if (ver === 'alertas') cargarAlertas(); }
   }, 1200);
 })();
 
