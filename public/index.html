@@ -149,6 +149,7 @@ main { max-width: 1192px; padding: clamp(12px, 2.5vw, 24px); }
 .vacancy-training-content li + li { margin-top: 10px; }
 .vacancy-training-content li p { margin: 3px 0 0; }
 .vacancy-training-status:empty, #postula-results-action-status:empty, #seguimiento-status:empty, #formacion-related-note[hidden] { display: none; }
+.auth-google{max-width:420px;margin:0 0 18px}.btn-google{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff;color:#1f2937;border:1px solid #d1d5db;border-radius:10px;padding:12px 16px;font-weight:600;cursor:pointer}.btn-google:hover{background:#f9fafb}.auth-o{display:flex;align-items:center;gap:10px;color:#6b7280;font-size:.85rem;margin:14px 0 0}.auth-o:before,.auth-o:after{content:"";flex:1;border-top:1px solid #e5e7eb}.postula-avisame{font-size:.85rem;margin:10px 8px 0 0}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style id="postula-v7">
 /* ===== POSTULA v7: rediseño con fotos (azul #0B3A63 + ámbar #F5A524) ===== */
@@ -556,7 +557,7 @@ html[data-europa] .postula-no-europa { display:none !important; }
 <div id="getonboard-results" hidden></div><span id="getonboard-status" hidden></span>
 </div>
 </section>
-<section id="cuenta" class="panel hidden"><h2>Registro e inicio de sesión</h2><div id="sesion"></div><div id="authforms" class="grid"><form id="ingreso"><h3>Iniciar sesión</h3><label>Correo electrónico</label><input name="email" type="email" autocomplete="username" required><label>Contraseña</label><input name="password" type="password" autocomplete="current-password" required><p><button>Ingresar</button></p><button type="button" class="secondary" id="recuperar">Olvidé mi contraseña</button></form><form id="registro"><h3>Crear cuenta</h3><label>Tipo de cuenta</label><select name="tipo" id="registro-tipo"><option value="postulante">Postulante</option><option value="empresa">Empresa</option></select><div id="registro-postulante"><p class="muted">Tras confirmar tu correo, podrás consultar tus nombres y apellidos con tu DNI.</p></div><div id="registro-empresa" class="hidden"><label>RUC de la empresa (11 dígitos)</label><input name="ruc" id="registro-ruc" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" placeholder="Ingresa el RUC"><p class="fine">El RUC se consultará a través de un servicio seguro. La consulta no acredita representación legal.</p></div><label>DNI del titular de la cuenta (8 dígitos)</label><input name="dni" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" autocomplete="off" required placeholder="8 dígitos"><p class="fine">Después de iniciar sesión deberás consultar el DNI en Mi perfil. El número escrito aquí no se guarda todavía. No se publicará.</p><label>Correo electrónico</label><input name="email" type="email" required><label>Contraseña (mínimo 8 caracteres)</label><input name="password" type="password" minlength="8" required><p class="fine">Al registrarte aceptas los <a href="terminos.html" target="_blank">términos y condiciones</a> y la <a href="privacidad.html" target="_blank">política de privacidad</a>.</p><p><button>Registrarme</button></p><p class="fine">Es posible que Supabase solicite confirmar tu correo antes de iniciar sesión.</p></form></div><form id="auth-recovery" class="hidden">
+<section id="cuenta" class="panel hidden"><h2>Registro e inicio de sesión</h2><div id="sesion"></div><div id="auth-google" class="auth-google"><button type="button" id="btn-google" class="btn-google"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Continuar con Google</button><p class="fine">Es lo más rápido: sin contraseña ni confirmación por correo.</p><p class="auth-o"><span>o con tu correo</span></p></div><div id="authforms" class="grid"><form id="ingreso"><h3>Iniciar sesión</h3><label>Correo electrónico</label><input name="email" type="email" autocomplete="username" required><label>Contraseña</label><input name="password" type="password" autocomplete="current-password" required><p><button>Ingresar</button></p><button type="button" class="secondary" id="recuperar">Olvidé mi contraseña</button></form><form id="registro"><h3>Crear cuenta</h3><label>Tipo de cuenta</label><select name="tipo" id="registro-tipo"><option value="postulante">Postulante</option><option value="empresa">Empresa</option></select><div id="registro-postulante"><p class="muted">Solo necesitas tu correo y una contraseña. Podrás completar tu perfil después.</p></div><div id="registro-empresa" class="hidden"><label>RUC de la empresa (11 dígitos)</label><input name="ruc" id="registro-ruc" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" placeholder="Ingresa el RUC"><p class="fine">El RUC se consultará a través de un servicio seguro. La consulta no acredita representación legal.</p></div><div id="registro-dni" class="hidden"><label>DNI del titular de la cuenta (8 dígitos)</label><input name="dni" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" autocomplete="off" placeholder="8 dígitos"><p class="fine">Después de iniciar sesión deberás consultar el DNI en Mi perfil. No se publicará.</p></div><label>Correo electrónico</label><input name="email" type="email" required><label>Contraseña (mínimo 8 caracteres)</label><input name="password" type="password" minlength="8" required><p class="fine">Al registrarte aceptas los <a href="terminos.html" target="_blank">términos y condiciones</a> y la <a href="privacidad.html" target="_blank">política de privacidad</a>.</p><p><button>Registrarme</button></p><p class="fine">Te enviaremos un correo para confirmar tu cuenta.</p></form></div><form id="auth-recovery" class="hidden">
 <h3>Restablecer contraseña</h3>
 <label for="recovery-password">Nueva contraseña (mínimo 8 caracteres)</label>
 <input id="recovery-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
@@ -773,7 +774,7 @@ function clean(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'
 function err(e){msg(e?.message||String(e),true)}
 function tab(name){document.querySelectorAll('main section').forEach(e=>e.classList.toggle('hidden',e.id!==name));document.querySelectorAll('[data-tab]').forEach(e=>e.classList.toggle('active',e.dataset.tab===name));if(name==='empleos')search();if(name==='empresa')loadCompanies();if(name==='postulaciones')loadApplications();if(name==='perfil')loadProfile()}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
-function updateRegistration(){const isCompany=$('#registro-tipo').value==='empresa';$('#registro-postulante').classList.toggle('hidden',isCompany);$('#registro-empresa').classList.toggle('hidden',!isCompany);const nombreRegistro=$('#registro [name=nombre]');if(nombreRegistro)nombreRegistro.required=!isCompany;$('#registro-ruc').required=isCompany;}
+function updateRegistration(){const isCompany=$('#registro-tipo').value==='empresa';$('#registro-postulante').classList.toggle('hidden',isCompany);$('#registro-empresa').classList.toggle('hidden',!isCompany);const nombreRegistro=$('#registro [name=nombre]');if(nombreRegistro)nombreRegistro.required=!isCompany;$('#registro-ruc').required=isCompany;$('#registro-dni').classList.toggle('hidden',!isCompany);$('#registro [name=dni]').required=isCompany;}
 $('#registro-tipo').addEventListener('change',updateRegistration);updateRegistration();
 
 function empresaCacheKey(){return user&&/^[0-9]{11}$/.test(String(user.user_metadata?.ruc||''))?'postula_empresa_v7_'+user.id+'_'+user.user_metadata.ruc:null}
@@ -863,8 +864,9 @@ if(document.documentElement.dataset.postulaAccount!==account){
  document.documentElement.dataset.postulaAccount=account;
  document.dispatchEvent(new CustomEvent('postula:session',{detail:{id:account}}));
 }
-$('#connection').textContent=client?'● Supabase configurado · '+(on?'Sesión iniciada':'Sin sesión'):'● Conexión pendiente';$('#authforms').classList.toggle('hidden',on);$('#sesion').innerHTML=on?`<p>Sesión: <strong>${clean(user.email)}</strong></p><button id="salir" class="secondary">Cerrar sesión</button>`:'<p class="muted">Puedes explorar las ofertas sin registrarte.</p>';if(on)$('#salir').onclick=async()=>{const {error}=await client.auth.signOut();if(error)err(error);else{profile=null;identidadActual=null;companies=[];msg('Sesión cerrada')}};}
-$('#registro').onsubmit=async e=>{e.preventDefault();if(!client)return msg('Sin conexión',true);const f=new FormData(e.target),tipo=f.get('tipo');const ruc=String(f.get('ruc')||'').trim();if(tipo==='empresa'&&!/^[0-9]{11}$/.test(ruc))return msg('Ingresa un RUC de 11 dígitos.',true);const nombre='';const dni=String(f.get('dni')||'').trim();if(!/^[0-9]{8}$/.test(dni))return msg('Ingresa un DNI de 8 dígitos.',true);const {data,error}=await client.auth.signUp({email:f.get('email'),password:f.get('password'),options:{emailRedirectTo:location.origin+location.pathname,data:{nombre,tipo_usuario:tipo,...(tipo==='empresa'?{ruc}:{} )}}});if(error)return err(error);if(data.session){user=data.user;try{await saveProfile({nombre,tipo_usuario:tipo})}catch(ex){return err(ex)}refreshAuth();msg('Cuenta creada. Inicia sesión y entra a Mi perfil para consultar tu DNI.')}else msg('Revisa tu correo. Luego inicia sesión y entra a Mi perfil para consultar tu DNI.');};
+$('#connection').textContent=client?'● Supabase configurado · '+(on?'Sesión iniciada':'Sin sesión'):'● Conexión pendiente';$('#authforms').classList.toggle('hidden',on);document.getElementById('auth-google')?.classList.toggle('hidden',on);$('#sesion').innerHTML=on?`<p>Sesión: <strong>${clean(user.email)}</strong></p><button id="salir" class="secondary">Cerrar sesión</button>`:'<p class="muted">Puedes explorar las ofertas sin registrarte.</p>';if(on)$('#salir').onclick=async()=>{const {error}=await client.auth.signOut();if(error)err(error);else{profile=null;identidadActual=null;companies=[];msg('Sesión cerrada')}};}
+$('#registro').onsubmit=async e=>{e.preventDefault();if(!client)return msg('Sin conexión',true);const f=new FormData(e.target),tipo=f.get('tipo');const ruc=String(f.get('ruc')||'').trim();if(tipo==='empresa'&&!/^[0-9]{11}$/.test(ruc))return msg('Ingresa un RUC de 11 dígitos.',true);const nombre='';const dni=String(f.get('dni')||'').trim();if(tipo==='empresa'&&!/^[0-9]{8}$/.test(dni))return msg('Ingresa un DNI de 8 dígitos.',true);const {data,error}=await client.auth.signUp({email:f.get('email'),password:f.get('password'),options:{emailRedirectTo:location.origin+location.pathname,data:{nombre,tipo_usuario:tipo,...(tipo==='empresa'?{ruc}:{} )}}});if(error)return err(error);if(data.session){user=data.user;try{await saveProfile({nombre,tipo_usuario:tipo})}catch(ex){return err(ex)}refreshAuth();msg('¡Listo! Tu cuenta está creada.')}else msg('Te enviamos un correo para confirmar tu cuenta. Ábrelo y vuelve a POSTULA.');};
+document.getElementById('btn-google')?.addEventListener('click',async()=>{if(!client)return msg('Sin conexión',true);try{sessionStorage.setItem('postula_volver','1')}catch(e){}const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)err(error);});
 $('#ingreso').onsubmit=async e=>{
  e.preventDefault();
  if(!client)return msg('Sin conexión',true);
@@ -2222,11 +2224,15 @@ function card(o) {
     link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.className = 'postula-apply-link';
     a.append(link);
     const conv = String(o.modalidad || '').split(' · ').slice(1).join(' · ');
+    const avisa = txt('button', '🔔 Avísame de vacantes así', 'secondary');
+    avisa.type = 'button'; avisa.className = 'secondary postula-avisame';
+    avisa.dataset.avisame = JSON.stringify({ area: o.area || '', departamento: o.departamento || '', tipo: /^practica/.test(o.tipo || '') ? 'practicas' : '', q: o.area ? '' : String(o.puesto || '').split(/[–\-(,]/)[0].trim().slice(0, 40) });
     if (listaGob || portalTP || webEnt) {
       const ver = txt('button', '📄 Ver ficha y cómo postular', 'secondary');
       ver.type = 'button'; ver.className = 'secondary postula-ver-ficha';
       a.append(ver);
     }
+    a.append(avisa);
   }
   if (o.fuentes && o.fuentes !== o.fuente) a.append(txt('p', T('También publicada en') + ': ' + o.fuentes.split(' · ').filter(f => f !== o.fuente).join(', '), 'fine'));
   return a;
@@ -2876,6 +2882,22 @@ function aplicarBusqueda(b) {
   if (typeof tab === 'function') tab('empleos');
   setTimeout(() => { q('#buscar')?.click(); pintarBoton(); setTimeout(() => q('#postula-results-unified')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }), 120); }, 50);
 }
+// «Avísame de vacantes así» desde una tarjeta: crea la alerta (si no hay sesión, la deja pendiente y pide entrar)
+window.postulaAvisame = async b => {
+  const bus = { q: b.q || '', departamento: b.departamento || '', area: b.area || '', tipo: b.tipo || '', sector: '' };
+  if (!sesion()) { try { sessionStorage.setItem('postula_alerta_pendiente', JSON.stringify(bus)); } catch (e) {} aviso('Crea tu cuenta gratis (con Google es un clic) y te avisamos de «' + describir(bus) + '».'); if (typeof tab === 'function') tab('cuenta'); return; }
+  if (alertas.some(a => clave(a) === clave(bus))) return aviso('Ya tienes esta alerta: «' + describir(bus) + '».');
+  try {
+    await api('/yo/alertas', { method: 'POST', body: bus });
+    const r = await activarNotificaciones();
+    await cargarAlertas();
+    aviso(r === 'ok' ? 'Listo. Te avisaremos cuando salgan vacantes de «' + describir(bus) + '».' : 'Alerta guardada: «' + describir(bus) + '». ' + TXT_PUSH[r], r !== 'ok');
+  } catch (e) { fallo(e); }
+};
+document.addEventListener('postula:session', () => {
+  let p = null; try { p = JSON.parse(sessionStorage.getItem('postula_alerta_pendiente') || 'null'); sessionStorage.removeItem('postula_alerta_pendiente'); } catch (e) {}
+  if (p) setTimeout(() => { if (typeof tab === 'function') tab('empleos'); window.postulaAvisame(p); }, 1500);
+});
 async function alternarAlerta() {
   if (!sesion()) { aviso('Inicia sesión para activar alertas.', true); if (typeof tab === 'function') tab('cuenta'); return; }
   const b = q('#alerta-toggle'); b.disabled = true;
@@ -3315,6 +3337,7 @@ function restaurarDetalles() {
     if (detAbiertos.has(d.dataset.detId) && !d.open) { d.open = true; if (detCache.has(d.dataset.detId)) pintarDetalle(d, detCache.get(d.dataset.detId)); }
   });
 }
+document.addEventListener('click', e => { const b = e.target.closest('[data-avisame]'); if (!b || !window.postulaAvisame) return; try { window.postulaAvisame(JSON.parse(b.dataset.avisame)); } catch (ex) {} });
 document.addEventListener('click', e => { const v = e.target.closest('.postula-ver-ficha'); if (!v) return; const d = v.closest('article')?.querySelector('details.vacancy-detalle'); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } });
 document.addEventListener('click', e => { const b = e.target.closest('[data-copiar-entidad]'); if (!b) return; navigator.clipboard?.writeText(b.dataset.copiarEntidad).then(() => { b.textContent = 'Copiado ✓'; }).catch(() => {}); });
 document.addEventListener('toggle', e => {
