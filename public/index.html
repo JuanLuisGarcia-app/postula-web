@@ -3963,7 +3963,8 @@ const ICO = {"postulaciones": "<path d='M22 2 11 13'/><path d='M22 2 15 22l-4-9-
 // Medición anónima: cuenta visitas, búsquedas y clics por día (sin IP, sin correo, sin datos personales)
 (() => {
   const URL_EV = 'https://postula-catalogo.inversionesgeneralesakg.workers.dev/ev';
-  const p = new URLSearchParams(location.search);
+  let p = new URLSearchParams(location.search);
+  try { const nav = performance.getEntriesByType('navigation')[0]; if (nav && nav.name) p = new URL(nav.name).searchParams; } catch (e) {}
   let origen = '';
   try { origen = (p.get('r') || p.get('utm_source') || sessionStorage.getItem('postula_origen') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30); if (origen) sessionStorage.setItem('postula_origen', origen); } catch (e) {}
   if (!origen && document.referrer && !document.referrer.includes(location.host)) { try { origen = new URL(document.referrer).hostname.replace(/^www\./, '').replace(/\..*$/, '').slice(0, 30); sessionStorage.setItem('postula_origen', origen); } catch (e) {} }
