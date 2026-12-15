@@ -516,10 +516,10 @@ html[data-europa] .postula-no-europa { display:none !important; }
   <div class="postula-home-group">
    <h4>Cuenta y empresas</h4>
    <ul>
-    <li><button class="postula-home-action" data-tab="publicar" type="button">¿Tienes una vacante? Publícala gratis<small>Empresas y personas. Sin crear cuenta; sale en la lista de POSTULA en minutos.</small></button></li>
+    <li><button class="postula-home-action" data-tab="publicar" type="button">¿Tienes una vacante? Publícala gratis<small>Gratis. Recibe postulaciones con CV y entrevista por video desde POSTULA.</small></button></li>
     <li><button class="postula-home-action" data-tab="cuenta" type="button">Registrarme o iniciar sesión<small>Accede con tu cuenta de postulante o empresa.</small></button></li>
     <li><button class="postula-home-action" data-tab="perfil" type="button">Mi perfil<small>Completa y gestiona tu identificación.</small></button></li>
-    <li><button class="postula-home-action" data-tab="empresa" type="button">Panel de empresas<small>Consulta tu RUC, registra al responsable y prepara borradores privados de vacantes.</small></button></li>
+    <li><button class="postula-home-action" data-tab="empresa" type="button">Panel de empresa<small>Recibe postulaciones con CV y entrevista a tus candidatos por video, sin salir de POSTULA.</small></button></li>
    </ul>
   </div>
  </div>
@@ -664,7 +664,7 @@ html[data-europa] .postula-no-europa { display:none !important; }
 </form>
 <div id="pub-resultado" role="status" aria-live="polite"></div>
 </section>
-<section id="empresa" class="panel hidden"><h2>Empresas y vacantes</h2><p class="muted">Para gestionar empresas necesitas una cuenta empresarial. Tus datos guardados se recuperan automáticamente al iniciar sesión.</p><details class="postula-help"><summary>Cómo preparar una vacante</summary><ol><li>Entra con tu cuenta de empresa y verifica que esté registrado tu RUC.</li><li>Completa los datos del responsable y los detalles del puesto.</li><li>Guarda la vacante como borrador para revisarla más adelante.</li></ol></details><div id="misempresas"></div><div id="altaempresa"><h3>Datos de la empresa</h3><p>El RUC se solicita al crear la cuenta. No es necesario volver a escribir razón social, dirección ni ciudad.</p><div class="note" id="ruc-info">Inicia sesión con una cuenta empresarial para consultar su RUC.</div><form id="ruc-antiguo-form" class="hidden">
+<section id="empresa" class="panel hidden"><div id="emp2"></div><div id="empresa-antiguo" hidden><h2>Empresas y vacantes</h2><p class="muted">Para gestionar empresas necesitas una cuenta empresarial. Tus datos guardados se recuperan automáticamente al iniciar sesión.</p><details class="postula-help"><summary>Cómo preparar una vacante</summary><ol><li>Entra con tu cuenta de empresa y verifica que esté registrado tu RUC.</li><li>Completa los datos del responsable y los detalles del puesto.</li><li>Guarda la vacante como borrador para revisarla más adelante.</li></ol></details><div id="misempresas"></div><div id="altaempresa"><h3>Datos de la empresa</h3><p>El RUC se solicita al crear la cuenta. No es necesario volver a escribir razón social, dirección ni ciudad.</p><div class="note" id="ruc-info">Inicia sesión con una cuenta empresarial para consultar su RUC.</div><form id="ruc-antiguo-form" class="hidden">
 <p class="muted">¿Creaste tu cuenta empresarial antes de que POSTULA solicitara el RUC? Agrégalo aquí una sola vez.</p>
 <label for="ruc-antiguo">RUC de la empresa (11 dígitos)</label>
 <input id="ruc-antiguo" inputmode="numeric" autocomplete="off" maxlength="11" pattern="[0-9]{11}" placeholder="Ingresa los 11 dígitos" required>
@@ -682,7 +682,7 @@ html[data-europa] .postula-no-europa { display:none !important; }
 <div class="grid"><div><label>Salario mínimo S/ (opcional)</label><input name="salario_min" type="number" min="0" step="0.01"></div><div><label>Salario máximo S/ (opcional)</label><input name="salario_max" type="number" min="0" step="0.01"></div></div>
 <input type="hidden" name="draft_id"><p><button id="borrador-guardar" type="submit">Guardar en la nube</button> <button type="button" id="borrador-cancelar" class="secondary hidden">Cancelar edición</button></p></form>
 <p><button type="button" id="borrador-importar" class="secondary">Importar borradores antiguos de este iPhone</button></p>
-<div id="borradores" aria-live="polite"></div></div><p class="fine">Consulta de datos tributarios mediante proveedor autorizado. No verifica la representación de la empresa. Las vacantes se preparan como borradores privados hasta activar la publicación segura.</p></div><div id="vacantesempresa"></div></section>
+<div id="borradores" aria-live="polite"></div></div><p class="fine">Consulta de datos tributarios mediante proveedor autorizado. No verifica la representación de la empresa. Las vacantes se preparan como borradores privados hasta activar la publicación segura.</p></div><div id="vacantesempresa"></div></div></section>
 <section id="postulaciones" class="panel hidden">
  <h2>Mis postulaciones</h2>
  <h3 id="sigo-title">Convocatorias que sigo</h3>
@@ -3172,7 +3172,7 @@ globalThis.postulaYo = { cargarSigo, cargarNovedades, cargarAlertas, activarNoti
   const LEY = new Proxy({ CO: 'la ley colombiana', ES: 'la ley española' }, { get: (o, k) => o[k] || 'la ley' });
   const REGION = { ES: ['Comunidad autónoma', 'Comunidades autónomas'], FR: ['Región', 'Regiones'], DE: ['Estado federado', 'Estados federados'], PT: ['Región', 'Regiones'], EU: ['País', 'Países'] }[p];
   const ORIG = window.POSTULA_ORIG = window.POSTULA_ORIG || new WeakMap();
-  document.querySelectorAll('[data-tab="empresa"]').forEach(b => { const li = b.closest('li'); (li && li.closest('.postula-home-actions, ul') && li !== b ? li : b).hidden = true; b.hidden = true; });
+  if (document.documentElement.hasAttribute('data-europa')) document.querySelectorAll('[data-tab="empresa"]').forEach(b => { const li = b.closest('li'); (li && li.closest('.postula-home-actions, ul') && li !== b ? li : b).hidden = true; b.hidden = true; });
   if (document.documentElement.hasAttribute('data-europa')) document.querySelectorAll('[data-tab="publicar"]').forEach(b => { b.hidden = true; const li = b.closest('li'); if (li) li.hidden = true; });
   const lista = DEPTOS[p] || [];
   const llenar = (s, conTodos) => { if (!s) return; const v = s.value; s.innerHTML = ''; if (conTodos) s.add(new Option('Todos', 'Todos')); for (const d of lista) s.add(new Option(d, d)); if ([...s.options].some(o => o.value === v)) s.value = v; };
@@ -3990,4 +3990,327 @@ const ICO = {"postulaciones": "<path d='M22 2 11 13'/><path d='M22 2 15 22l-4-9-
   document.addEventListener('postula:session', () => unaVezAlDia('postula_ev_sesion', 'sesion'));
 })();
 </script>
+<style id="postula-empresa2-css">
+.pz-fondo{position:fixed;inset:0;background:rgba(10,25,45,.55);z-index:9000;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px}
+.pz-caja{background:#fff;color:#14263a;border-radius:16px;max-width:560px;width:100%;padding:20px 20px 16px;box-shadow:0 20px 50px rgba(0,0,0,.25);position:relative}
+.pz-caja h2{margin:0 0 4px;font-size:1.25rem}.pz-cerrar{position:absolute;top:10px;right:12px;background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:#5b6b7c}
+.pz-caja label{display:block;margin:12px 0 4px;font-weight:600}.pz-caja input,.pz-caja textarea,.pz-caja select{width:100%;box-sizing:border-box}
+.pz-ok{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:12px}.pz-err{color:#b91c1c}
+.emp-plan{border:1px solid #cfe0f1;background:#f4f9ff;border-radius:14px;padding:14px;margin:12px 0}
+.emp-plan.activo{background:#ecfdf5;border-color:#a7f3d0}
+.emp-precios{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.emp-precios button{flex:1 1 200px}
+.emp-aviso,.emp-post{border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin:10px 0;background:#fff}
+.emp-aviso h4,.emp-post h4{margin:0 0 4px}.emp-acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.emp-badge{display:inline-block;background:#c62828;color:#fff;border-radius:9px;padding:0 7px;font-size:12px;margin-left:6px}
+.emp-est{display:inline-block;border-radius:8px;padding:1px 8px;font-size:12px;background:#eef2f7;color:#334155}
+.emp-est.entrevista{background:#e0f2fe;color:#075985}.emp-est.descartada{background:#fee2e2;color:#991b1b}.emp-est.preseleccionada{background:#fef3c7;color:#92400e}
+.emp-ent{background:#f0f9ff;border-radius:10px;padding:8px 10px;margin-top:8px}
+.pz-sala{position:fixed;inset:0;background:#0f172a;z-index:9500;display:flex;flex-direction:column}
+.pz-sala .pz-msg{margin:auto;max-width:520px;color:#e2e8f0;text-align:center;padding:24px}.pz-sala .pz-msg h2{color:#fff}
+.pz-sala rtk-meeting{flex:1;min-height:0}
+.pub-recibe{background:#f4f9ff;border:1px solid #cfe0f1;border-radius:12px;padding:10px 12px;margin:12px 0}
+.pub-recibe label{display:flex;gap:8px;align-items:flex-start;font-weight:600;margin:0}.pub-recibe input{width:auto;margin-top:4px}
+</style>
+<script id="postula-empresa2">
+(() => {
+'use strict';
+const API = 'https://postula-catalogo.inversionesgeneralesakg.workers.dev';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const logueado = () => typeof client !== 'undefined' && client && typeof user !== 'undefined' && user;
+const irA = t => { if (typeof tab === 'function') tab(t); window.scrollTo({ top: 0 }); };
+async function tk() {
+  if (!logueado()) return null;
+  const { data } = await client.auth.getSession();
+  let s = data?.session;
+  if (s && s.expires_at * 1000 < Date.now() + 60e3) { const r = await client.auth.refreshSession().catch(() => null); s = r?.data?.session || s; }
+  return s?.access_token || null;
+}
+window.postulaTokenE = tk;
+async function api(path, opts = {}) {
+  const t = await tk();
+  if (!t) { const e = new Error('Inicia sesión para continuar.'); e.login = true; throw e; }
+  const h = { Authorization: 'Bearer ' + t };
+  let body = opts.body;
+  if (body && !(body instanceof FormData)) { h['Content-Type'] = 'application/json'; body = JSON.stringify(body); }
+  const r = await fetch(API + path, { method: opts.method || (body ? 'POST' : 'GET'), headers: h, body });
+  if (opts.blob && r.ok) return r.blob();
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(d.error || ('Error ' + r.status)); e.login = r.status === 401; e.limite = !!d.limite; e.espera = !!d.espera; throw e; }
+  return d;
+}
+const nombreUsuario = () => { const m = (typeof user !== 'undefined' && user && user.user_metadata) || {}; return m.full_name || m.name || [m.nombres, m.apellidos].filter(Boolean).join(' ') || ''; };
+const ESTADOS = { nueva: 'Enviada', vista: 'Vista por la empresa', preseleccionada: 'Preseleccionada', entrevista: 'Entrevista agendada', descartada: 'No seleccionada' };
+const ESTADOS_EMP = { nueva: 'Nueva', vista: 'Vista', preseleccionada: 'Preseleccionada', entrevista: 'Entrevista', descartada: 'Descartada' };
+function modal(html) {
+  const f = document.createElement('div'); f.className = 'pz-fondo';
+  f.innerHTML = '<div class="pz-caja" role="dialog" aria-modal="true"><button class="pz-cerrar" aria-label="Cerrar">×</button><div class="pz-cont">' + html + '</div></div>';
+  f.addEventListener('click', e => { if (e.target === f || e.target.closest('.pz-cerrar')) f.remove(); });
+  document.body.append(f); return f;
+}
+const pendiente = { set: (k, v) => { try { sessionStorage.setItem('postula_' + k, v); } catch (e) {} }, get: k => { try { return sessionStorage.getItem('postula_' + k); } catch (e) { return null; } }, del: k => { try { sessionStorage.removeItem('postula_' + k); } catch (e) {} } };
+
+// ============ POSTULAR DENTRO DE POSTULA ============
+async function abrirPostular(id) {
+  let a = null;
+  try { a = await (await fetch(API + '/aviso-info?id=' + encodeURIComponent(id))).json(); } catch (e) {}
+  if (!a || !a.ok) { modal('<h2>Este aviso ya no está disponible</h2><p class="muted">La empresa lo retiró o ya venció. Busca otras vacantes en POSTULA.</p>'); return; }
+  const cab = '<p class="muted" style="margin:0">Postular a</p><h2>' + esc(a.puesto) + '</h2><p class="muted">' + esc([a.empresa, a.lugar, a.modalidad, a.sueldo].filter(Boolean).join(' · ')) + '</p>';
+  if (!a.recibe) { modal(cab + '<p>Esta empresa recibe postulaciones por otro medio.</p><p><a class="btn" href="' + API + '/aviso/' + esc(a.id) + '" target="_blank" rel="noopener">Ver cómo postular ↗</a></p>'); return; }
+  if (!logueado()) {
+    pendiente.set('postular', id);
+    const m = modal(cab + '<p>Para enviar tu CV, entra a tu cuenta de POSTULA o créala gratis en un minuto (también con Google).</p><p><button type="button" id="pz-login">Entrar o crear mi cuenta</button></p><p class="fine">Al entrar, volverás aquí para terminar tu postulación.</p>');
+    m.querySelector('#pz-login').onclick = () => { m.remove(); irA('cuenta'); };
+    return;
+  }
+  pendiente.del('postular');
+  const m = modal(cab + '<form id="pz-form"><label for="pz-nombre">Nombre completo</label><input id="pz-nombre" name="nombre" maxlength="100" required autocomplete="name" value="' + esc(nombreUsuario()) + '">' +
+    '<label for="pz-tel">Celular</label><input id="pz-tel" name="telefono" maxlength="30" required inputmode="tel" autocomplete="tel" placeholder="Ej. 987 654 321">' +
+    '<label for="pz-cv">Tu CV (PDF o Word, máx. 5 MB)</label><input id="pz-cv" name="cv" type="file" required accept=".pdf,.doc,.docx,application/pdf">' +
+    '<label for="pz-msg">Mensaje para la empresa (opcional)</label><textarea id="pz-msg" name="mensaje" maxlength="1500" rows="3" placeholder="Cuéntales en pocas líneas por qué te interesa el puesto"></textarea>' +
+    '<input type="hidden" name="aviso" value="' + esc(id) + '">' +
+    '<p class="fine">Tu CV, nombre, celular y correo (' + esc(user.email || '') + ') se envían solo a esta empresa. Nunca pagues por postular a un empleo.</p>' +
+    '<p><button id="pz-enviar">Enviar mi postulación</button></p><p id="pz-out" role="status" aria-live="polite"></p></form>');
+  const f = m.querySelector('#pz-form');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const b = f.querySelector('#pz-enviar'), out = f.querySelector('#pz-out');
+    const cv = f.querySelector('#pz-cv').files[0];
+    if (cv && cv.size > 5 * 1024 * 1024) { out.className = 'pz-err'; out.textContent = 'Tu CV pesa más de 5 MB. Súbelo en un archivo más liviano.'; return; }
+    b.disabled = true; out.className = 'muted'; out.textContent = 'Enviando tu postulación…';
+    try {
+      const r = await api('/yo/postular', { body: new FormData(f) });
+      m.querySelector('.pz-cont').innerHTML = '<div class="pz-ok"><h2>¡Postulación enviada!</h2><p>' + esc(a.empresa) + ' ya recibió tu CV para «' + esc(a.puesto) + '».' + (r.actualizada ? ' Actualizamos tu postulación anterior.' : '') + '</p><p>Si te invitan a una entrevista, te llegará un correo a <strong>' + esc(user.email || '') + '</strong> y la verás en <strong>Mis postulaciones</strong>, donde podrás entrar a la sala de entrevista.</p></div><p><button type="button" id="pz-ver">Ver mis postulaciones</button></p>';
+      m.querySelector('#pz-ver').onclick = () => { m.remove(); irA('postulaciones'); cargarMisPostulaciones(); };
+      try { navigator.sendBeacon && navigator.sendBeacon(API + '/ev', JSON.stringify({ e: 'postular' })); } catch (x) {}
+    } catch (ex) {
+      out.className = 'pz-err'; out.textContent = ex.message;
+      if (ex.login) { pendiente.set('postular', id); }
+    } finally { b.disabled = false; }
+  });
+}
+window.postulaPostular = abrirPostular;
+
+// ============ MIS POSTULACIONES (POSTULANTE) ============
+function cajaMisPost() {
+  let c = $('#mis-postulaciones-postula');
+  if (!c) {
+    const sec = $('#postulaciones'); if (!sec) return null;
+    c = document.createElement('div'); c.id = 'mis-postulaciones-postula';
+    const h = sec.querySelector('h2'); if (h) h.after(c); else sec.prepend(c);
+  }
+  return c;
+}
+async function cargarMisPostulaciones() {
+  const c = cajaMisPost(); if (!c) return;
+  if (!logueado()) { c.innerHTML = ''; return; }
+  try {
+    const { postulaciones } = await api('/yo/postulaciones');
+    if (!postulaciones.length) { c.innerHTML = ''; return; }
+    c.innerHTML = '<h3>Postulaciones enviadas con POSTULA</h3>' + postulaciones.map(p => '<div class="emp-post"><h4>' + esc(p.puesto) + '</h4><p class="muted" style="margin:0">' + esc(p.empresa) + ' · enviada el ' + esc((p.creado || '').slice(0, 10)) + '</p><p style="margin:6px 0 0"><span class="emp-est ' + esc(p.estado) + '">' + esc(ESTADOS[p.estado] || p.estado) + '</span></p>' +
+      (p.entrevista ? '<div class="emp-ent"><strong>Entrevista virtual:</strong> ' + esc(p.fecha_texto || '') + '<div class="emp-acc"><button type="button" data-entrar="' + esc(p.entrevista) + '">Entrar a la entrevista</button></div><p class="fine" style="margin:6px 0 0">La sala se abre 15 minutos antes.</p></div>' : '') + '</div>').join('');
+  } catch (e) { c.innerHTML = ''; }
+}
+
+// ============ SALA DE ENTREVISTA ============
+let rtkCargado = null;
+function cargarRtk() {
+  if (rtkCargado) return rtkCargado;
+  rtkCargado = new Promise((ok, mal) => {
+    const m = document.createElement('script'); m.type = 'module';
+    m.textContent = 'import{defineCustomElements}from"https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui@2.2.0/loader/index.es2017.js";defineCustomElements();window.__rtkUi=1;';
+    document.head.append(m);
+    const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit@2.2.0/dist/browser.js';
+    s.onload = () => ok(); s.onerror = () => { rtkCargado = null; mal(new Error('No se pudo cargar la sala.')); };
+    document.head.append(s);
+  });
+  return rtkCargado;
+}
+const ES_RTK = { join: 'Unirme', leave: 'Salir', cancel: 'Cancelar', yes: 'Sí', no: 'No', you: 'Tú', '(you)': '(tú)', camera: 'Cámara', screen: 'Pantalla', more: 'Más', settings: 'Configuración', mic_off: 'Micrófono apagado', mic_on: 'Micrófono encendido', video_off: 'Cámara apagada', video_on: 'Cámara encendida', participants: 'Participantes', chat: 'Chat', 'leave_confirmation': '¿Seguro que quieres salir de la entrevista?', 'setup_screen.join_in_as': 'Entrar como', 'setup_screen.your_name': 'Tu nombre', mic: 'Micrófono', 'audio': 'Audio', 'video': 'Video', 'screen_share': 'Compartir pantalla', 'end': 'Terminar', 'end_meeting_for_all': 'Terminar para todos' };
+async function abrirEntrevista(id) {
+  document.querySelector('.pz-sala')?.remove();
+  const sala = document.createElement('div'); sala.className = 'pz-sala';
+  const msg = html => { sala.innerHTML = '<div class="pz-msg">' + html + '<p style="margin-top:18px"><button type="button" data-salir>Volver a POSTULA</button></p></div>'; };
+  sala.addEventListener('click', e => { if (e.target.closest('[data-salir]')) { sala.remove(); } if (e.target.closest('[data-reintentar]')) abrirEntrevista(id); });
+  document.body.append(sala);
+  if (!logueado()) {
+    pendiente.set('entrevista', id);
+    msg('<h2>Entrevista virtual</h2><p>Entra a POSTULA con el mismo correo con el que postulaste o publicaste el aviso. Después volverás aquí automáticamente.</p><p><button type="button" id="pz-sala-login">Entrar a mi cuenta</button></p>');
+    sala.querySelector('#pz-sala-login').onclick = () => { sala.remove(); irA('cuenta'); };
+    return;
+  }
+  pendiente.del('entrevista');
+  msg('<h2>Preparando la sala…</h2>');
+  let d;
+  try { d = await api('/yo/entrevista/entrar?id=' + encodeURIComponent(id)); }
+  catch (e) { msg('<h2>' + (e.espera ? 'Aún no es la hora' : 'No puedes entrar') + '</h2><p>' + esc(e.message) + '</p>' + (e.espera ? '<p><button type="button" data-reintentar>Volver a intentar</button></p>' : '')); return; }
+  try {
+    await cargarRtk();
+    for (let i = 0; i < 50 && !(window.RealtimeKitClient && customElements.get('rtk-meeting')); i++) await new Promise(r => setTimeout(r, 100));
+    const meeting = await window.RealtimeKitClient.init({ authToken: d.token, defaults: { audio: true, video: true } });
+    sala.innerHTML = '<rtk-meeting show-setup-screen="true"></rtk-meeting>';
+    const m = sala.querySelector('rtk-meeting');
+    m.t = k => ES_RTK[k] || k; m.meeting = meeting;
+    meeting.self.on('roomLeft', () => msg('<h2>Saliste de la entrevista</h2><p>Entrevista con ' + esc(d.con) + ' para «' + esc(d.puesto) + '».</p><p><button type="button" data-reintentar>Volver a entrar</button></p>'));
+  } catch (e) { msg('<h2>No pudimos abrir la sala</h2><p>Revisa tu conexión y que el navegador tenga permiso para usar la cámara y el micrófono.</p><p><button type="button" data-reintentar>Reintentar</button></p>'); }
+}
+window.postulaEntrevista = abrirEntrevista;
+
+// ============ PANEL DE EMPRESA ============
+function cajaEmp() {
+  let c = $('#emp2'); if (c) return c;
+  const sec = $('#empresa'); if (!sec) return null;
+  c = document.createElement('div'); c.id = 'emp2'; sec.prepend(c); return c;
+}
+let empDatos = null;
+async function cargarEmpresa(pagoId) {
+  const c = cajaEmp(); if (!c) return;
+  if (!logueado()) {
+    c.innerHTML = '<h2>Panel de empresa</h2><p>Publica vacantes gratis, recibe postulaciones con CV y entrevista a tus candidatos por video desde POSTULA, sin instalar nada.</p><ul><li>Avisos y postulaciones: <strong>gratis</strong>.</li><li><strong>' + 3 + ' entrevistas virtuales gratis</strong> cada mes.</li><li>Plan Empresa: entrevistas ilimitadas, recordatorios y sello «Empresa verificada».</li></ul><p><button type="button" data-emp-login>Entrar o crear cuenta de empresa</button> <button type="button" class="secondary" data-tab-ir="publicar">Publicar una vacante</button></p>';
+    return;
+  }
+  c.innerHTML = '<h2>Panel de empresa</h2><p class="muted">Cargando…</p>';
+  try { empDatos = await api('/yo/empresa' + (pagoId ? '?payment_id=' + encodeURIComponent(pagoId) : '')); }
+  catch (e) { c.innerHTML = '<h2>Panel de empresa</h2><p class="pz-err">' + esc(e.message) + '</p>'; return; }
+  const d = empDatos;
+  const planHtml = d.plan_activo
+    ? '<div class="emp-plan activo"><strong>✓ Plan Empresa activo</strong> hasta el ' + esc((d.hasta || '').slice(0, 10)) + '. Entrevistas virtuales ilimitadas, recordatorios y sello «Empresa verificada».' + (d.planes ? '<div class="emp-precios">' + d.planes.map(p => '<button type="button" class="secondary" data-emp-pagar="' + esc(p.id) + '">Extender ' + (p.dias > 40 ? '1 año · S/ ' : '1 mes · S/ ') + esc(p.monto) + '</button>').join('') + '</div>' : '') + '</div>'
+    : '<div class="emp-plan"><strong>Plan gratis</strong> · Entrevistas virtuales este mes: <strong>' + esc(d.usadas) + ' de ' + esc(d.gratis) + '</strong>.<p style="margin:8px 0 0">Con el <strong>Plan Empresa</strong> tienes entrevistas ilimitadas, recordatorio al candidato una hora antes y el sello «✓ Empresa verificada» en tus avisos.</p><div class="emp-precios">' + (d.planes || []).map(p => '<button type="button" data-emp-pagar="' + esc(p.id) + '">' + (p.dias > 40 ? 'Anual · S/ ' + esc(p.monto) + ' (2 meses gratis)' : 'Mensual · S/ ' + esc(p.monto)) + '</button>').join('') + '</div><p class="fine" style="margin:8px 0 0">Pagas con Mercado Pago: tarjeta, Yape o transferencia. Se activa al instante y no se renueva solo.</p></div>';
+  const pagoMsg = d.pago ? (d.pago.aprobado ? '<div class="pz-ok"><strong>¡Pago recibido!</strong> Tu Plan Empresa ya está activo.</div>' : '<div class="note">Tu pago está en proceso. El plan se activa apenas Mercado Pago lo confirme.</div>') : '';
+  const avisos = (d.avisos || []).map(a => '<div class="emp-aviso" data-aviso="' + esc(a.id) + '"><h4>' + esc(a.puesto) + (a.nuevos ? '<span class="emp-badge">' + esc(a.nuevos) + ' nuevo' + (a.nuevos > 1 ? 's' : '') + '</span>' : '') + '</h4><p class="muted" style="margin:0">' + esc(a.empresa) + ' · ' + (a.estado === 'publicado' ? 'Publicado, vence el ' + esc(a.vence) : esc(a.estado)) + ' · ' + esc(a.postulantes) + ' postulante' + (a.postulantes == 1 ? '' : 's') + '</p>' +
+    '<label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-weight:400"><input type="checkbox" style="width:auto" data-recibe="' + esc(a.id) + '"' + (a.recibe ? ' checked' : '') + '> Recibir postulaciones con CV en POSTULA</label>' +
+    '<div class="emp-acc"><button type="button" data-ver-post="' + esc(a.id) + '">Ver postulantes</button> <a class="secondary" style="align-self:center" href="' + API + '/aviso/' + esc(a.id) + '" target="_blank" rel="noopener">Ver aviso ↗</a></div><div class="emp-lista"></div></div>').join('');
+  c.innerHTML = '<h2>Panel de empresa</h2>' + pagoMsg + planHtml +
+    '<p><button type="button" data-tab-ir="publicar">+ Publicar nueva vacante</button></p>' +
+    '<h3>Mis avisos</h3>' + (avisos || '<p class="muted">Aún no tienes avisos en esta cuenta. Publica tu primera vacante con la sesión iniciada para recibir postulaciones aquí.</p>') +
+    '<details class="postula-help"><summary>¿Publicaste un aviso antes sin iniciar sesión?</summary><p class="muted">Pega el enlace para retirar que te dimos al publicarlo y lo pasamos a tu panel.</p><form data-vincular><input name="enlace" required placeholder="https://postula-catalogo…/aviso/…/retirar/…"><p><button>Vincular aviso</button></p></form></details>';
+}
+async function verPostulantes(avisoId, caja) {
+  caja.innerHTML = '<p class="muted">Cargando postulantes…</p>';
+  let r; try { r = await api('/yo/empresa/postulantes?aviso=' + encodeURIComponent(avisoId)); } catch (e) { caja.innerHTML = '<p class="pz-err">' + esc(e.message) + '</p>'; return; }
+  if (!r.postulantes.length) { caja.innerHTML = '<p class="muted">Todavía no hay postulantes. Comparte el enlace de tu aviso en tus redes para recibir más CV.</p>'; return; }
+  caja.innerHTML = r.postulantes.map(p => '<div class="emp-post" data-post="' + esc(p.id) + '"><h4>' + esc(p.nombre) + ' <span class="emp-est ' + esc(p.estado) + '">' + esc(ESTADOS_EMP[p.estado] || p.estado) + '</span></h4>' +
+    '<p class="muted" style="margin:0">📱 <a href="tel:' + esc(p.telefono) + '">' + esc(p.telefono) + '</a> · ✉️ <a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a> · ' + esc((p.creado || '').slice(0, 10)) + '</p>' +
+    (p.mensaje ? '<p style="margin:6px 0 0">' + esc(p.mensaje) + '</p>' : '') +
+    (p.entrevista ? '<div class="emp-ent"><strong>Entrevista:</strong> ' + esc(p.fecha_texto || '') + '<div class="emp-acc"><button type="button" data-entrar="' + esc(p.entrevista) + '">Entrar a la entrevista</button><button type="button" class="secondary" data-agendar="' + esc(p.id) + '">Cambiar horario</button><button type="button" class="secondary" data-cancelar="' + esc(p.entrevista) + '">Cancelar</button></div></div>' : '') +
+    '<div class="emp-acc"><button type="button" class="secondary" data-cv="' + esc(p.id) + '">Ver CV</button>' + (p.entrevista ? '' : '<button type="button" data-agendar="' + esc(p.id) + '">Agendar entrevista virtual</button>') +
+    (p.estado !== 'preseleccionada' && p.estado !== 'entrevista' ? '<button type="button" class="secondary" data-estado="preseleccionada" data-id="' + esc(p.id) + '">Preseleccionar</button>' : '') +
+    (p.estado !== 'descartada' ? '<button type="button" class="secondary" data-estado="descartada" data-id="' + esc(p.id) + '">Descartar</button>' : '') + '</div><div class="emp-agenda"></div></div>').join('');
+}
+function formAgenda(caja, postId) {
+  const min = new Date(Date.now() + 15 * 60e3); min.setSeconds(0, 0);
+  const loc = d => new Date(d.getTime() - d.getTimezoneOffset() * 60e3).toISOString().slice(0, 16);
+  const pre = new Date(Date.now() + 864e5); pre.setHours(10, 0, 0, 0);
+  caja.innerHTML = '<form data-agenda="' + esc(postId) + '" class="emp-ent"><label>Fecha y hora (tu hora local)</label><input type="datetime-local" name="fecha" required min="' + loc(min) + '" value="' + loc(pre) + '">' +
+    '<label>Duración</label><select name="minutos"><option value="15">15 minutos</option><option value="30" selected>30 minutos</option><option value="45">45 minutos</option><option value="60">1 hora</option></select>' +
+    '<label>Mensaje para el candidato (opcional)</label><textarea name="nota" rows="2" maxlength="600" placeholder="Ej. Ten a la mano tu DNI y tus certificados"></textarea>' +
+    '<p class="fine">Le enviamos la invitación por correo con el enlace a la sala. Tú también recibirás una copia.' + (empDatos && !empDatos.plan_activo ? ' Te quedan ' + Math.max(0, empDatos.gratis - empDatos.usadas) + ' entrevistas gratis este mes.' : '') + '</p><div class="emp-acc"><button>Enviar invitación</button><button type="button" class="secondary" data-cerrar-agenda>Cancelar</button></div><p class="emp-out" role="status"></p></form>';
+}
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-emp-login],[data-tab-ir],[data-emp-pagar],[data-ver-post],[data-cv],[data-agendar],[data-cerrar-agenda],[data-estado],[data-cancelar],[data-entrar]');
+  if (!t) return;
+  if (t.matches('[data-emp-login]')) { pendiente.set('empresa', '1'); irA('cuenta'); return; }
+  if (t.matches('[data-tab-ir]')) { e.preventDefault(); irA(t.dataset.tabIr); if (t.dataset.tabIr === 'empresa') cargarEmpresa(); return; }
+  if (t.matches('[data-entrar]')) { abrirEntrevista(t.dataset.entrar); return; }
+  try {
+    if (t.matches('[data-emp-pagar]')) { t.disabled = true; const r = await api('/yo/empresa/pagar', { body: { plan: t.dataset.empPagar } }); location.href = r.url; return; }
+    if (t.matches('[data-ver-post]')) { const caja = t.closest('.emp-aviso').querySelector('.emp-lista'); if (caja.dataset.abierto) { caja.innerHTML = ''; delete caja.dataset.abierto; return; } caja.dataset.abierto = '1'; await verPostulantes(t.dataset.verPost, caja); return; }
+    if (t.matches('[data-cv]')) { const w = window.open('', '_blank'); const b = await api('/yo/empresa/cv?id=' + encodeURIComponent(t.dataset.cv), { blob: true }); const u = URL.createObjectURL(b); if (w) w.location.href = u; else location.href = u; return; }
+    if (t.matches('[data-agendar]')) { formAgenda(t.closest('.emp-post').querySelector('.emp-agenda'), t.dataset.agendar); return; }
+    if (t.matches('[data-cerrar-agenda]')) { t.closest('.emp-agenda').innerHTML = ''; return; }
+    if (t.matches('[data-estado]')) { await api('/yo/empresa/estado', { body: { id: t.dataset.id, estado: t.dataset.estado } }); const av = t.closest('.emp-aviso'); await verPostulantes(av.dataset.aviso, av.querySelector('.emp-lista')); return; }
+    if (t.matches('[data-cancelar]')) { if (!confirm('¿Cancelar esta entrevista? Le avisaremos al candidato por correo.')) return; await api('/yo/empresa/entrevista/cancelar', { body: { id: t.dataset.cancelar } }); const av = t.closest('.emp-aviso'); await verPostulantes(av.dataset.aviso, av.querySelector('.emp-lista')); return; }
+  } catch (ex) { if (typeof msg === 'function') msg(ex.message, true); else alert(ex.message); if (ex.login) irA('cuenta'); t.disabled = false; }
+});
+document.addEventListener('submit', async e => {
+  const f = e.target;
+  if (f.matches('[data-agenda]')) {
+    e.preventDefault();
+    const out = f.querySelector('.emp-out'), b = f.querySelector('button');
+    const fd = new FormData(f); const local = fd.get('fecha');
+    const iso = local ? new Date(local).toISOString() : '';
+    b.disabled = true; out.className = 'emp-out muted'; out.textContent = 'Enviando invitación…';
+    try {
+      const r = await api('/yo/empresa/entrevista', { body: { postulacion: f.dataset.agenda, fecha: iso, minutos: Number(fd.get('minutos')), nota: fd.get('nota') } });
+      if (empDatos) { empDatos.usadas = r.usadas; }
+      const av = f.closest('.emp-aviso'); await verPostulantes(av.dataset.aviso, av.querySelector('.emp-lista'));
+      if (typeof msg === 'function') msg('Invitación enviada: ' + r.fecha_texto);
+    } catch (ex) {
+      out.className = 'emp-out pz-err'; out.innerHTML = esc(ex.message) + (ex.limite ? ' <button type="button" data-emp-pagar="empresa_mes">Activar Plan Empresa · S/ 49</button>' : '');
+      b.disabled = false;
+    }
+  }
+  if (f.matches('[data-vincular]')) {
+    e.preventDefault();
+    try { await api('/yo/empresa/vincular', { body: { enlace: f.enlace.value } }); if (typeof msg === 'function') msg('Aviso vinculado a tu panel.'); cargarEmpresa(); } catch (ex) { if (typeof msg === 'function') msg(ex.message, true); }
+  }
+});
+document.addEventListener('change', async e => {
+  const c = e.target.closest('[data-recibe]'); if (!c) return;
+  try { await api('/yo/empresa/recibir', { body: { aviso: c.dataset.recibe, recibe: c.checked } }); if (typeof msg === 'function') msg(c.checked ? 'Listo: recibirás postulaciones con CV en tu panel.' : 'El aviso volverá a mostrar tu forma de postular.'); } catch (ex) { c.checked = !c.checked; if (typeof msg === 'function') msg(ex.message, true); }
+});
+document.querySelectorAll('[data-tab="empresa"]').forEach(b => b.addEventListener('click', () => cargarEmpresa()));
+document.querySelectorAll('[data-tab="postulaciones"]').forEach(b => b.addEventListener('click', () => cargarMisPostulaciones()));
+
+// ============ PUBLICAR: recibir postulaciones en POSTULA ============
+(() => {
+  const form = $('#pub-form'), post = $('#pub-postular'); if (!form || !post) return;
+  const caja = document.createElement('div'); caja.className = 'pub-recibe';
+  caja.innerHTML = '<label><input type="checkbox" name="recibe" id="pub-recibe" value="1" checked> Recibir postulaciones con CV aquí en POSTULA (recomendado)</label><p class="fine" style="margin:6px 0 0" id="pub-recibe-txt"></p>';
+  const lab = form.querySelector('label[for="pub-postular"]');
+  (lab || post).before(caja);
+  const chk = caja.querySelector('#pub-recibe'), txt = caja.querySelector('#pub-recibe-txt');
+  const pintar = () => {
+    const on = chk.checked, log = logueado();
+    post.required = !(on && log);
+    if (lab) lab.textContent = on && log ? 'Otra forma de postular (opcional)' : 'Cómo postular';
+    txt.innerHTML = on ? (log ? 'Verás a los postulantes y sus CV en tu <a href="#" data-tab-ir="empresa">Panel de empresa</a>, y podrás entrevistarlos por video desde POSTULA.' : 'Para recibir postulaciones aquí, <a href="#" data-tab-ir="cuenta">inicia sesión o crea tu cuenta</a> antes de publicar. Sin cuenta, escribe abajo cómo postular.') : 'Los postulantes usarán la forma de postular que escribas abajo.';
+  };
+  chk.addEventListener('change', pintar); pintar(); setInterval(pintar, 3000);
+  // agrega la sesión al envío del aviso
+  const f0 = window.fetch;
+  window.fetch = async function (u, init) {
+    if (typeof u === 'string' && u === API + '/publicar' && init && init.method === 'POST') {
+      try {
+        const t = await tk(); const b = JSON.parse(init.body || '{}');
+        b.recibe = chk.checked && !!t;
+        init = { ...init, body: JSON.stringify(b), headers: { ...(init.headers || {}), ...(t ? { Authorization: 'Bearer ' + t } : {}) } };
+        const r = await f0.call(this, u, init);
+        r.clone().json().then(d => { if (d && d.ok && d.panel) setTimeout(() => { const o = $('#pub-resultado .note'); if (o) { const p = document.createElement('p'); p.innerHTML = '<button type="button" data-tab-ir="empresa">Ir a mi Panel de empresa</button>'; o.append(p); } }, 50); }).catch(() => {});
+        return r;
+      } catch (e) { return f0.call(this, u, init); }
+    }
+    return f0.apply(this, arguments);
+  };
+})();
+
+// ============ ENLACES ?postular= ?entrevista= ?ver=empresa ============
+const parametros = () => { let s = location.search; try { const n = performance.getEntriesByType('navigation')[0]; if (n && n.name) s = new URL(n.name).search || s; } catch (e) {} return new URLSearchParams(s); };
+const P = parametros();
+const inicial = { postular: P.get('postular'), entrevista: P.get('entrevista'), empresa: P.get('ver') === 'empresa', pago: P.get('payment_id') || P.get('collection_id') };
+if (inicial.postular || inicial.entrevista) history.replaceState(null, '', location.pathname + location.hash);
+let ultimoUsuario = null, arrancado = false;
+setInterval(() => {
+  const listo = typeof client !== 'undefined' && client;
+  if (!listo) return;
+  const uid = logueado() ? user.id : null;
+  if (!arrancado) {
+    arrancado = true;
+    setTimeout(() => {
+      if (inicial.entrevista) abrirEntrevista(inicial.entrevista);
+      else if (inicial.postular) abrirPostular(inicial.postular);
+      if (inicial.empresa) { irA('empresa'); cargarEmpresa(inicial.pago); }
+    }, 900);
+  }
+  if (uid && uid !== ultimoUsuario) {
+    const pe = pendiente.get('entrevista'), pp = pendiente.get('postular'), pm = pendiente.get('empresa');
+    if (pe) abrirEntrevista(pe); else if (pp) abrirPostular(pp);
+    if (pm) { pendiente.del('empresa'); irA('empresa'); cargarEmpresa(); }
+    cargarMisPostulaciones();
+  }
+  ultimoUsuario = uid;
+}, 700);
+})();
+</script>
+
 </body></html>
