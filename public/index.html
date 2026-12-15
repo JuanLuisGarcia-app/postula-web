@@ -772,7 +772,7 @@ $('#fdepto').innerHTML=depts.map(x=>`<option value="${x}">${x}</option>`).join('
 function msg(t,error=false){const n=$('#notice');n.textContent=t;n.className='show'+(error?' error':'');n.scrollIntoView({behavior:'smooth',block:'nearest'})}
 function clean(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function err(e){msg(e?.message||String(e),true)}
-function tab(name){document.querySelectorAll('main section').forEach(e=>e.classList.toggle('hidden',e.id!==name));document.querySelectorAll('[data-tab]').forEach(e=>e.classList.toggle('active',e.dataset.tab===name));if(name==='empleos')search();if(name==='empresa')loadCompanies();if(name==='postulaciones')loadApplications();if(name==='perfil')loadProfile()}
+function tab(name){document.querySelectorAll('main section').forEach(e=>e.classList.toggle('hidden',e.id!==name));document.querySelectorAll('[data-tab]').forEach(e=>e.classList.toggle('active',e.dataset.tab===name));if(name==='empleos')search();if(name==='postulaciones')loadApplications();if(name==='perfil')loadProfile()}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 function updateRegistration(){const isCompany=$('#registro-tipo').value==='empresa';$('#registro-postulante').classList.toggle('hidden',isCompany);$('#registro-empresa').classList.toggle('hidden',!isCompany);const nombreRegistro=$('#registro [name=nombre]');if(nombreRegistro)nombreRegistro.required=!isCompany;$('#registro-ruc').required=isCompany;$('#registro-dni').classList.toggle('hidden',!isCompany);$('#registro [name=dni]').required=isCompany;}
 $('#registro-tipo').addEventListener('change',updateRegistration);updateRegistration();
