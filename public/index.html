@@ -2204,6 +2204,8 @@ function card(o) {
   if (/[()\d]/.test(city) || fold(city) === fold(o.departamento)) city = '';
   const place = city && o.departamento && !fold(city).includes(fold(o.departamento)) ? city + ' (' + o.departamento + ')' : (city || o.departamento || '');
   Object.assign(a.dataset, { company: o.empresa || '', location: place, published: (o.publicado || o.primera_vez || '').slice(0, 10), area: o.area || '', tipo: o.tipo || '', sourceLabel: o.fuente || 'Catálogo', catalogId: o.id });
+  const directo = o.fuente === 'Publicado en POSTULA';
+  if (directo) { a.classList.add('postula-directo'); a.append(txt('span', '✓ Publicado por la empresa en POSTULA', 'pill postula-pill-directo')); }
   if (TIPOS[o.tipo]) a.append(txt('span', TIPOS[o.tipo], 'pill postula-pill-practica'));
   if (o.area) a.append(txt('span', o.area, 'pill'));
   const T = window.POSTULA_T || (x => x), lang = window.POSTULA_IDIOMA || 'es';
@@ -2220,7 +2222,7 @@ function card(o) {
   const href = safeUrl(o.enlace);
   if (href) {
     const listaGob = /\/informes-publicaciones\/tipos\/80-/.test(href), pubGob = !listaGob && /gob\.pe\/institucion\/[^/]+\/informes-publicaciones\/\d+/.test(href), portalTP = /DifusionOfertasExterno/.test(href), webEnt = !listaGob && !pubGob && !portalTP && /Talento Per[uú]/i.test(o.fuente || '');
-    const link = txt('a', T(listaGob ? 'Ver convocatorias de la entidad ↗' : pubGob ? 'Ver convocatoria y bases ↗' : portalTP ? 'Postular en Talento Perú ↗' : webEnt ? 'Ver convocatoria en la web de la entidad ↗' : 'Postular ↗'));
+    const link = txt('a', T(listaGob ? 'Ver convocatorias de la entidad ↗' : pubGob ? 'Ver convocatoria y bases ↗' : portalTP ? 'Postular en Talento Perú ↗' : webEnt ? 'Ver convocatoria en la web de la entidad ↗' : directo ? 'Ver aviso y postular ↗' : 'Postular ↗'));
     link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.className = 'postula-apply-link';
     a.append(link);
     const conv = String(o.modalidad || '').split(' · ').slice(1).join(' · ');
@@ -4314,6 +4316,14 @@ setInterval(() => {
 </script>
 
 <style id="postula-empresas-pub-css">
+.job.postula-directo{border:2px solid #F4A623;background:#FFF9EE;box-shadow:0 2px 10px rgba(244,166,35,.18)}
+.pill.postula-pill-directo{background:#F4A623;color:#0B3A63;font-weight:700}
+.emp-pub-vac{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;margin:0 0 12px;scroll-snap-type:x mandatory}
+.emp-pub-vac a{flex:0 0 240px;scroll-snap-align:start;background:#FFF9EE;border:2px solid #F4A623;border-radius:12px;padding:12px 14px;text-decoration:none;color:#0B3A63;display:flex;flex-direction:column;gap:4px}
+.emp-pub-vac a strong{font-size:1rem;line-height:1.25}
+.emp-pub-vac a small{color:#4b5b6b}
+.emp-pub-vac a em{font-style:normal;font-size:.75rem;font-weight:700;color:#0B3A63;background:#F4A623;border-radius:999px;padding:2px 8px;align-self:flex-start}
+.emp-pub-vac a span{margin-top:auto;font-weight:700;font-size:.9rem}
 .emp-pub{margin:18px 0 8px;padding:18px;border:1px solid #d6e0ea;border-radius:14px;background:#f7fafc}
 .emp-pub h3{margin:0 0 4px;font-size:1.15rem;color:#0B3A63}
 .emp-pub .emp-pub-sub{margin:0 0 12px;color:#4b5b6b;font-size:.92rem}
@@ -4337,7 +4347,9 @@ setInterval(() => {
     if(!d||!d.empresas||!d.empresas.length)return;
     var hero=document.querySelector('#empleos .postula-search-hero');if(!hero||document.getElementById('emp-pub'))return;
     var h='<section class="emp-pub" id="emp-pub" aria-labelledby="emp-pub-t"><h3 id="emp-pub-t">Empresas que publican en POSTULA</h3>'+
-      '<p class="emp-pub-sub">'+d.total_empresas+' empresas · '+d.total_avisos+' avisos publicados directamente aquí. Toca una empresa para ver sus vacantes.</p><div class="emp-pub-lista">';
+      '<p class="emp-pub-sub">'+d.total_empresas+' empresas · '+d.total_avisos+' avisos publicados directamente aquí. Postula directo con ellas:</p><div class="emp-pub-vac">';
+    d.empresas.forEach(function(e){e.avisos.forEach(function(a){h+='<a href="'+esc(a.url)+'" target="_blank" rel="noopener"><em>✓ Publicado por la empresa</em><strong>'+esc(a.puesto)+'</strong><small>'+esc(nombre(e.empresa))+(a.lugar?' · '+esc(a.lugar):'')+'</small><span>Ver aviso y postular →</span></a>';});});
+    h+='</div><p class="emp-pub-sub">Todas las empresas:</p><div class="emp-pub-lista">';
     d.empresas.forEach(function(e){
       h+='<details><summary>'+esc(nombre(e.empresa))+'<span>'+e.avisos.length+'</span></summary><ul>';
       e.avisos.forEach(function(a){h+='<li><a href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(a.puesto)+'</a>'+(a.lugar?' · '+esc(a.lugar):'')+'</li>';});
