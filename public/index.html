@@ -2199,6 +2199,7 @@ form.addEventListener('submit', async e => {
   $('pub-enviar').disabled = true;
   try {
     const r = await fetch(API + '/publicar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(datos), credentials: 'omit' });
+    try { if (r.ok && typeof user !== 'undefined' && user && !((user.user_metadata || {}).tipo_usuario) && window.postulaGuardarTipo) window.postulaGuardarTipo('empresa'); } catch (x) {}
     const d = await r.json().catch(() => ({}));
     const caja = el('div', null, 'note');
     if (d.ok && d.estado === 'publicado') {
@@ -4512,6 +4513,60 @@ setInterval(() => {
       try{navigator.sendBeacon&&navigator.sendBeacon(API+'/ev',JSON.stringify({e:'cvcreado'}));}catch(x){}
     }catch(err){out.textContent=err.message;}});
   $('#ccv-buscar').onclick=function(){if(typeof tab==='function')tab('empleos');window.scrollTo(0,0);};
+})();
+</script>
+<style id="postula-tipo-css">
+.pt-elige{margin:0 0 14px}.pt-elige p{margin:0 0 8px;font-weight:700;color:#0B3A63}
+.pt-ops{display:flex;gap:10px;flex-wrap:wrap}.pt-op{flex:1 1 150px;border:2px solid #c4d2df;background:#fff;border-radius:12px;padding:12px;font-weight:700;color:#14263a;cursor:pointer;text-align:left}
+.pt-op small{display:block;font-weight:400;color:#5b6b7c;margin-top:2px}.pt-op[aria-pressed="true"]{border-color:#F4A623;background:#FFF9EE}
+#pt-aviso{border:2px solid #F4A623;background:#FFF9EE;border-radius:12px;padding:12px 14px;margin:12px 0}#pt-aviso p{margin:0 0 8px;font-weight:700}
+</style>
+<script id="postula-tipo">
+// Tipo de cuenta: postulante o empresa (para registro con correo y con Google)
+(function(){
+  var KEY='postula_tipo_elegido';
+  function leer(){try{return localStorage.getItem(KEY)||'';}catch(e){return '';}}
+  function poner(t){try{localStorage.setItem(KEY,t);}catch(e){}}
+  function tipoActual(){try{return (typeof profile!=='undefined'&&profile&&profile.tipo_usuario)||(typeof user!=='undefined'&&user&&user.user_metadata&&user.user_metadata.tipo_usuario)||'';}catch(e){return '';}}
+  function marcar(t){document.querySelectorAll('.pt-op').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.tipo===t));});
+    var sel=document.getElementById('registro-tipo');if(sel&&sel.value!==t){sel.value=t;sel.dispatchEvent(new Event('change'));}}
+  var g=document.getElementById('auth-google');
+  if(g&&!document.querySelector('.pt-elige')){
+    var d=document.createElement('div');d.className='pt-elige';
+    d.innerHTML='<p>¿Para qué usarás POSTULA?</p><div class="pt-ops"><button type="button" class="pt-op" data-tipo="postulante">🔎 Busco empleo<small>Vacantes, CV y alertas</small></button><button type="button" class="pt-op" data-tipo="empresa">🏢 Soy empresa<small>Publicar vacantes y entrevistar</small></button></div>';
+    g.parentNode.insertBefore(d,g);
+    d.addEventListener('click',function(e){var b=e.target.closest('.pt-op');if(!b)return;poner(b.dataset.tipo);marcar(b.dataset.tipo);});
+    var sel=document.getElementById('registro-tipo');
+    if(sel)sel.addEventListener('change',function(){poner(sel.value);marcar(sel.value);});
+    marcar(leer()||'postulante');
+  }
+  async function guardar(t){
+    if(!t||typeof user==='undefined'||!user||typeof client==='undefined'||!client)return false;
+    try{var r=await client.auth.updateUser({data:Object.assign({},user.user_metadata||{},{tipo_usuario:t})});if(r&&r.data&&r.data.user)user=r.data.user;}catch(e){}
+    try{await client.from('perfiles').upsert({id:user.id,tipo_usuario:t},{onConflict:'id'});if(typeof profile!=='undefined'){profile=Object.assign({},profile||{},{tipo_usuario:t});}}catch(e){}
+    try{navigator.sendBeacon&&navigator.sendBeacon('https://postula-catalogo.inversionesgeneralesakg.workers.dev/ev',JSON.stringify({e:'tipo',o:t}));}catch(e){}
+    return true;
+  }
+  window.postulaGuardarTipo=guardar;
+  function pedir(){ // cuenta ya existente sin tipo: una sola pregunta de un clic
+    if(document.getElementById('pt-aviso'))return;
+    var main=document.querySelector('main');if(!main)return;
+    var a=document.createElement('div');a.id='pt-aviso';a.setAttribute('role','region');a.setAttribute('aria-label','Tipo de cuenta');
+    a.innerHTML='<p>¿Para qué usas POSTULA? Así te mostramos lo que te sirve.</p><div class="pt-ops"><button type="button" class="pt-op" data-tipo="postulante">🔎 Busco empleo</button><button type="button" class="pt-op" data-tipo="empresa">🏢 Soy empresa</button></div>';
+    main.insertBefore(a,main.firstChild);
+    a.addEventListener('click',async function(e){var b=e.target.closest('.pt-op');if(!b)return;await guardar(b.dataset.tipo);a.remove();if(b.dataset.tipo==='empresa'&&typeof tab==='function')tab('empresa');});
+  }
+  var hecho=false;
+  setInterval(async function(){
+    if(hecho||typeof user==='undefined'||!user)return;
+    if(typeof profile==='undefined'||profile===null){ /* espera a que cargue el perfil */ }
+    var t=tipoActual();
+    if(t){hecho=true;var av=document.getElementById('pt-aviso');if(av)av.remove();return;}
+    var elegido=leer();
+    var nueva=user.created_at&&(Date.now()-Date.parse(user.created_at)<15*60e3);
+    if(elegido&&nueva){hecho=await guardar(elegido);return;} // recién registrado (correo o Google)
+    pedir();
+  },2500);
 })();
 </script>
 </body></html>
