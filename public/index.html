@@ -318,6 +318,16 @@ body.postula-sin-busqueda #postula-results-unified{display:none}
   try { localStorage.setItem('postula_pais', p); } catch (e) {}
   window.POSTULA_PAIS = p;
   window.POSTULA_EUROPA = EUROPA;
+  // primera visita: mostrar el país de la persona (una sola vez; si luego elige otro, se respeta)
+  try {
+    if (!new URLSearchParams(location.search).get('pais') && !localStorage.getItem('postula_pais_elegido') && !localStorage.getItem('postula_geo')) {
+      fetch(API + '/geo').then(function (r) { return r.json(); }).then(function (g) {
+        var c = String(g.pais || '').toUpperCase();
+        localStorage.setItem('postula_geo', c || '-');
+        if (c && c !== p && PAISES.indexOf(c) >= 0) { localStorage.setItem('postula_pais', c); location.reload(); }
+      }).catch(function () {});
+    }
+  } catch (e) {}
   document.documentElement.setAttribute('data-pais', p);
   if (EUROPA.indexOf(p) >= 0 && p !== 'ES') document.documentElement.setAttribute('data-europa', '1');
   if (p === 'PE') return;
@@ -3201,7 +3211,7 @@ globalThis.postulaYo = { cargarSigo, cargarNovedades, cargarAlertas, activarNoti
   if (sel) {
     sel.value = p;
     sel.addEventListener('change', () => {
-      try { localStorage.setItem('postula_pais', sel.value); } catch (e) {}
+      try { localStorage.setItem('postula_pais', sel.value); localStorage.setItem('postula_pais_elegido', '1'); } catch (e) {}
       const u = new URL(location.href); u.searchParams.delete('pais'); u.searchParams.delete('departamento');
       location.href = u.toString();
     });
