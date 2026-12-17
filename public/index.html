@@ -816,7 +816,7 @@ html[data-europa] .postula-no-europa { display:none !important; }
  <p id="becas-status" class="muted" role="status"></p>
  <ul id="becas-list" class="formacion-list" aria-label="Becas y cursos gratuitos"></ul>
 </section>
-<p class="fine"><a href="terminos.html">Términos y condiciones</a> · <a href="privacidad.html">Política de privacidad</a></p><p class="fine">POSTULA versión de prueba. Las ofertas las publican terceros; verifica su autenticidad. Nunca pagues por postular. No compartas contraseñas ni documentos de identidad por mensajes.</p></main>
+<nav class="fine" aria-label="Empleos por departamento"><strong>Empleos por departamento:</strong> <a href="/empleos/lima">Trabajos en Lima</a> · <a href="/empleos/arequipa">Trabajos en Arequipa</a> · <a href="/empleos/la-libertad">Trabajos en La Libertad</a> · <a href="/empleos/piura">Trabajos en Piura</a> · <a href="/empleos/cusco">Trabajos en Cusco</a> · <a href="/empleos/lambayeque">Trabajos en Lambayeque</a> · <a href="/empleos/junin">Trabajos en Junín</a> · <a href="/empleos/ica">Trabajos en Ica</a> · <a href="/empleos/callao">Trabajos en Callao</a> · <a href="/empleos/cajamarca">Trabajos en Cajamarca</a> · <a href="/empleos">Ver los 25 departamentos</a></nav><p class="fine"><a href="terminos.html">Términos y condiciones</a> · <a href="privacidad.html">Política de privacidad</a></p><p class="fine">POSTULA versión de prueba. Las ofertas las publican terceros; verifica su autenticidad. Nunca pagues por postular. No compartas contraseñas ni documentos de identidad por mensajes.</p></main>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);let client=null,user=null,profile=null,companies=[];
@@ -2288,6 +2288,15 @@ function card(o) {
       a.append(ver);
     }
     a.append(avisa);
+    if (o.id) { // compartir la vacante por WhatsApp (enlace a su página pública)
+      const slug = fold(o.puesto_es || o.puesto).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70) || 'vacante';
+      const pagina = 'https://postulaapp.com/empleo/' + encodeURIComponent(o.id) + '/' + slug + '?r=whatsapp';
+      const msg = '🔔 Buscan *' + (traducido ? o.puesto_es : o.puesto) + '*' + (o.empresa ? ' en ' + o.empresa : '') + (place ? ' – ' + place : '') + '. Postula gratis aquí: ' + pagina;
+      const wa = txt('a', '📲 Compartir por WhatsApp');
+      wa.href = 'https://wa.me/?text=' + encodeURIComponent(msg); wa.target = '_blank'; wa.rel = 'noopener'; wa.className = 'postula-wa';
+      wa.addEventListener('click', () => { try { navigator.sendBeacon(API + '/ev', JSON.stringify({ e: 'compartir', o: 'whatsapp' })); } catch (x) {} });
+      a.append(wa);
+    }
   }
   if (o.fuentes && o.fuentes !== o.fuente) a.append(txt('p', T('También publicada en') + ': ' + o.fuentes.split(' · ').filter(f => f !== o.fuente).join(', '), 'fine'));
   return a;
@@ -4420,6 +4429,7 @@ setInterval(() => {
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cargar);else cargar();
 })();
 </script>
+<style id="postula-wa-css">.postula-wa{display:inline-flex;align-items:center;gap:4px;margin:6px 0 0 0;padding:8px 14px;border-radius:999px;background:#25D366;color:#fff !important;font-weight:700;text-decoration:none;font-size:.9rem}</style>
 <style id="postula-ccv-css">
 #crear-cv .ccv-paso{border:1px solid #d6e0ea;border-radius:12px;padding:12px 14px;margin:0 0 14px}
 #crear-cv legend{font-weight:700;color:#0B3A63;padding:0 6px}
