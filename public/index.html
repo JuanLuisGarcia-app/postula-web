@@ -4313,4 +4313,41 @@ setInterval(() => {
 })();
 </script>
 
+<style id="postula-empresas-pub-css">
+.emp-pub{margin:18px 0 8px;padding:18px;border:1px solid #d6e0ea;border-radius:14px;background:#f7fafc}
+.emp-pub h3{margin:0 0 4px;font-size:1.15rem;color:#0B3A63}
+.emp-pub .emp-pub-sub{margin:0 0 12px;color:#4b5b6b;font-size:.92rem}
+.emp-pub-lista{display:flex;flex-wrap:wrap;gap:8px}
+.emp-pub details{background:#fff;border:1px solid #d6e0ea;border-radius:999px;padding:6px 14px;max-width:100%}
+.emp-pub details[open]{border-radius:12px;flex-basis:100%}
+.emp-pub summary{cursor:pointer;font-weight:600;color:#0B3A63;list-style:none}
+.emp-pub summary::-webkit-details-marker{display:none}
+.emp-pub summary span{color:#F4A623;font-weight:700;margin-left:4px}
+.emp-pub ul{margin:8px 0 2px;padding-left:18px}
+.emp-pub li{margin:4px 0}
+.emp-pub li a{color:#0B3A63}
+.emp-pub-cta{display:inline-block;margin-top:14px;background:#F4A623;color:#0B3A63;font-weight:700;padding:10px 16px;border-radius:999px;text-decoration:none}
+</style>
+<script id="postula-empresas-pub">
+(function(){
+  var API='https://postula-catalogo.inversionesgeneralesakg.workers.dev';
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function nombre(s){s=String(s||'').trim();if(s===s.toUpperCase()&&/[A-ZÁÉÍÓÚÑ]{3}/.test(s)){s=s.toLowerCase().replace(/(^|\s)(\S)/g,function(m,a,b){return a+b.toUpperCase();}).replace(/\b(S\.?a\.?c\.?|E\.?i\.?r\.?l\.?|S\.?a\.?)$/i,function(m){return m.toUpperCase();});}return s;}
+  function pintar(d){
+    if(!d||!d.empresas||!d.empresas.length)return;
+    var hero=document.querySelector('#empleos .postula-search-hero');if(!hero||document.getElementById('emp-pub'))return;
+    var h='<section class="emp-pub" id="emp-pub" aria-labelledby="emp-pub-t"><h3 id="emp-pub-t">Empresas que publican en POSTULA</h3>'+
+      '<p class="emp-pub-sub">'+d.total_empresas+' empresas · '+d.total_avisos+' avisos publicados directamente aquí. Toca una empresa para ver sus vacantes.</p><div class="emp-pub-lista">';
+    d.empresas.forEach(function(e){
+      h+='<details><summary>'+esc(nombre(e.empresa))+'<span>'+e.avisos.length+'</span></summary><ul>';
+      e.avisos.forEach(function(a){h+='<li><a href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(a.puesto)+'</a>'+(a.lugar?' · '+esc(a.lugar):'')+'</li>';});
+      h+='</ul></details>';
+    });
+    h+='</div><a class="emp-pub-cta" href="?ver=publicar&r=web-empresas">¿Tu empresa busca personal? Publica gratis</a></section>';
+    hero.insertAdjacentHTML('afterend',h);
+  }
+  function cargar(){fetch(API+'/empresas-publican').then(function(r){return r.json();}).then(pintar).catch(function(){});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cargar);else cargar();
+})();
+</script>
 </body></html>
