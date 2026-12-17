@@ -362,7 +362,7 @@ html[data-europa] .postula-no-europa { display:none !important; }
   <a id="postula-complaints-link" href="https://postula-jooble-test.inversionesgeneralesakg.workers.dev/prueba-jooble/legal.html#reclamaciones">Libro de Reclamaciones</a>
  </div>
 </header>
-<main><div id="notice" role="status"></div><div id="connection" class="muted" style="margin-bottom:12px">Comprobando conexión…</div><div class="nav" id="nav"><button data-tab="empleos" class="active">Empleos</button><button data-tab="cuenta">Mi cuenta</button><button data-tab="perfil">Mi perfil</button><button data-tab="cv">Mejorar mi CV</button><button data-tab="formacion">Formación</button><button data-tab="becas">Becas</button><button data-tab="alertas">Alertas</button><button data-tab="premium">⭐ Premium</button><button data-tab="publicar">Publicar vacante gratis</button><button data-tab="empresa">Empresa</button><button data-tab="postulaciones">Mis postulaciones<span id="yo-badge" class="yo-badge" hidden></span></button></div>
+<main><div id="notice" role="status"></div><div id="connection" class="muted" style="margin-bottom:12px">Comprobando conexión…</div><div class="nav" id="nav"><button data-tab="empleos" class="active">Empleos</button><button data-tab="cuenta">Mi cuenta</button><button data-tab="perfil">Mi perfil</button><button data-tab="crear-cv">Crea tu CV gratis</button><button data-tab="cv">Mejorar mi CV</button><button data-tab="formacion">Formación</button><button data-tab="becas">Becas</button><button data-tab="alertas">Alertas</button><button data-tab="premium">⭐ Premium</button><button data-tab="publicar">Publicar vacante gratis</button><button data-tab="empresa">Empresa</button><button data-tab="postulaciones">Mis postulaciones<span id="yo-badge" class="yo-badge" hidden></span></button></div>
 <section id="empleos" class="panel">
 <div class="postula-search-hero"><video class="v8-video" src="./postula-portada.mp4?v=2" poster="./postula-portada-poster.webp" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-hidden="true"></video><div class="v8-velo" aria-hidden="true"></div>
  <div class="postula-search-content">
@@ -507,6 +507,7 @@ html[data-europa] .postula-no-europa { display:none !important; }
   <div class="postula-home-group">
    <h4>Prepárate para postular</h4>
    <ul>
+    <li><button class="postula-home-action" data-tab="crear-cv" type="button">Crea tu CV gratis<small>Llena tus datos, la IA redacta tus funciones y descargas tu CV en PDF listo para postular.</small></button></li>
     <li><button class="postula-home-action" data-tab="cv" type="button">Mejorar mi CV<small>Carga tu CV o pega el texto, revisa el formato y descárgalo.</small></button></li>
     <li><a class="postula-home-action" href="#ftexto">Practicar entrevistas<small>Busca un puesto y abre «Practicar entrevista» en su ficha para ver preguntas relacionadas.</small></a></li>
     <li><button class="postula-home-action" data-tab="formacion" type="button">Formación en Perú y el extranjero<small>Explora cursos, carreras técnicas, maestrías y doctorados de universidades e institutos.</small></button></li>
@@ -571,6 +572,48 @@ html[data-europa] .postula-no-europa { display:none !important; }
 <div id="identidad-resultado" aria-live="polite"></div>
 <button id="mostrar-consulta-dni" type="button" class="secondary hidden">Consultar / recuperar mi DNI</button></div>
 <h2 id="perfil-titulo">Mis datos personales</h2><p class="muted">Información guardada en tu cuenta.</p><div id="perfil-ficha" class="note hidden"></div><p><button type="button" id="perfil-editar" class="secondary hidden">Editar mis datos</button></p><form id="perfilform"><label>Nombre completo</label><input name="nombre" required maxlength="120"><p class="fine" id="nombre-origen">Si consultas tu DNI, aquí aparecerán los nombres obtenidos del proveedor.</p><label>Teléfono</label><input name="telefono" maxlength="30" autocomplete="tel"><label>Ciudad o distrito</label><input name="ciudad" maxlength="120" placeholder="Ej. Piura"><p><button>Guardar perfil en la nube</button></p></form><p class="fine">La carga de CV y la experiencia laboral estarán disponibles en una siguiente actualización. No subas documentos sensibles en esta versión de prueba.</p></section>
+<section id="crear-cv" class="panel hidden" aria-labelledby="ccv-t">
+<h2 id="ccv-t">Crea tu CV gratis</h2>
+<p class="muted">Llena estos datos y descarga tu CV en PDF, listo para postular. Usa «✨ Redactar con IA» para que tus funciones suenen profesionales (sin inventar nada). Se guarda en este dispositivo.</p>
+<form id="ccv-form" autocomplete="on">
+ <fieldset class="ccv-paso"><legend>1. Tus datos</legend>
+  <div class="grid">
+   <div><label for="ccv-nombre">Nombres y apellidos *</label><input id="ccv-nombre" name="nombre" required maxlength="80" autocomplete="name"></div>
+   <div><label for="ccv-objetivo">Puesto al que postulas *</label><input id="ccv-objetivo" name="objetivo" required maxlength="80" placeholder="Ej. Asistente administrativo"></div>
+   <div><label for="ccv-ciudad">Ciudad</label><input id="ccv-ciudad" name="ciudad" maxlength="60" placeholder="Ej. Piura"></div>
+   <div><label for="ccv-tel">Celular *</label><input id="ccv-tel" name="tel" required maxlength="20" inputmode="tel" autocomplete="tel"></div>
+   <div><label for="ccv-correo">Correo *</label><input id="ccv-correo" name="correo" type="email" required maxlength="80" autocomplete="email"></div>
+   <div><label for="ccv-link">LinkedIn o web (opcional)</label><input id="ccv-link" name="link" maxlength="100"></div>
+  </div>
+ </fieldset>
+ <fieldset class="ccv-paso"><legend>2. Sobre ti</legend>
+  <label for="ccv-perfil">Cuéntanos en pocas palabras quién eres y qué sabes hacer</label>
+  <textarea id="ccv-perfil" name="perfil" rows="4" maxlength="900" placeholder="Ej. Estudiante de administración, 1 año de cajero, sé Excel intermedio, responsable y puntual"></textarea>
+  <p><button type="button" class="secondary ccv-ia" data-ia="perfil">✨ Redactar con IA</button></p>
+ </fieldset>
+ <fieldset class="ccv-paso"><legend>3. Experiencia</legend>
+  <p class="fine">¿Sin experiencia? Agrega prácticas, voluntariados, trabajos de verano o el negocio familiar: también cuentan.</p>
+  <div id="ccv-exp"></div>
+  <p><button type="button" class="secondary" id="ccv-add-exp">+ Agregar experiencia</button></p>
+ </fieldset>
+ <fieldset class="ccv-paso"><legend>4. Estudios</legend>
+  <div id="ccv-est"></div>
+  <p><button type="button" class="secondary" id="ccv-add-est">+ Agregar estudio</button></p>
+ </fieldset>
+ <fieldset class="ccv-paso"><legend>5. Habilidades e idiomas</legend>
+  <label for="ccv-hab">Habilidades (sepáralas con comas)</label>
+  <input id="ccv-hab" name="hab" maxlength="300" placeholder="Ej. Excel intermedio, atención al cliente, manejo de caja">
+  <label for="ccv-idi">Idiomas</label>
+  <input id="ccv-idi" name="idi" maxlength="200" placeholder="Ej. Español nativo, inglés básico">
+ </fieldset>
+ <div class="ccv-acciones">
+  <button type="submit" id="ccv-pdf">⬇️ Descargar mi CV en PDF</button>
+  <button type="button" class="secondary" id="ccv-buscar">Buscar empleos para postular</button>
+ </div>
+ <p id="ccv-out" role="status" aria-live="polite" class="muted"></p>
+</form>
+</section>
+
 <section id="cv" class="panel hidden" aria-labelledby="cv-title">
  <div class="cv-intro">
   <h2 id="cv-title">Mejorar mi CV</h2>
@@ -3072,7 +3115,7 @@ if (soportaPush() && Notification.permission === 'granted') navigator.serviceWor
   history.replaceState(null, '', location.pathname + location.hash);
   setTimeout(() => {
     if (tieneBusqueda) aplicarBusqueda({ q: p.get('q') || '', departamento: p.get('departamento') || '', area: p.get('area') || '', tipo: p.get('tipo') || '', sector: p.get('sector') || '' });
-    else if (['alertas', 'postulaciones', 'publicar'].includes(ver) && typeof tab === 'function') { tab(ver); if (ver === 'postulaciones') cargarSigo(); else if (ver === 'alertas') cargarAlertas(); }
+    else if (['alertas', 'postulaciones', 'publicar', 'crear-cv'].includes(ver) && typeof tab === 'function') { tab(ver); if (ver === 'postulaciones') cargarSigo(); else if (ver === 'alertas') cargarAlertas(); }
   }, 1200);
 })();
 
@@ -4074,6 +4117,9 @@ async function abrirPostular(id) {
     '<p class="fine">Tu CV, nombre, celular y correo (' + esc(user.email || '') + ') se envían solo a esta empresa. Nunca pagues por postular a un empleo.</p>' +
     '<p><button id="pz-enviar">Enviar mi postulación</button></p><p id="pz-out" role="status" aria-live="polite"></p></form>');
   const f = m.querySelector('#pz-form');
+  const cvPropio = window.postulaCvBlob ? await window.postulaCvBlob() : null;
+  if (cvPropio) { const inp = f.querySelector('#pz-cv'); inp.required = false; inp.insertAdjacentHTML('beforebegin', '<p class="fine">✓ Adjuntaremos el CV que creaste en POSTULA. Si prefieres otro, súbelo aquí.</p>'); }
+  else f.querySelector('#pz-cv').insertAdjacentHTML('afterend', '<p class="fine">¿No tienes CV? <a href="?ver=crear-cv">Créalo gratis aquí</a> y vuelve a postular.</p>');
   f.addEventListener('submit', async e => {
     e.preventDefault();
     const b = f.querySelector('#pz-enviar'), out = f.querySelector('#pz-out');
@@ -4081,7 +4127,9 @@ async function abrirPostular(id) {
     if (cv && cv.size > 5 * 1024 * 1024) { out.className = 'pz-err'; out.textContent = 'Tu CV pesa más de 5 MB. Súbelo en un archivo más liviano.'; return; }
     b.disabled = true; out.className = 'muted'; out.textContent = 'Enviando tu postulación…';
     try {
-      const r = await api('/yo/postular', { body: new FormData(f) });
+      const fd = new FormData(f);
+      if (cvPropio && !(cv && cv.size)) fd.set('cv', cvPropio, 'CV-POSTULA.pdf');
+      const r = await api('/yo/postular', { body: fd });
       m.querySelector('.pz-cont').innerHTML = '<div class="pz-ok"><h2>¡Postulación enviada!</h2><p>' + esc(a.empresa) + ' ya recibió tu CV para «' + esc(a.puesto) + '».' + (r.actualizada ? ' Actualizamos tu postulación anterior.' : '') + '</p><p>Si te invitan a una entrevista, te llegará un correo a <strong>' + esc(user.email || '') + '</strong> y la verás en <strong>Mis postulaciones</strong>, donde podrás entrar a la sala de entrevista.</p></div><p><button type="button" id="pz-ver">Ver mis postulaciones</button></p>';
       m.querySelector('#pz-ver').onclick = () => { m.remove(); irA('postulaciones'); cargarMisPostulaciones(); };
       try { navigator.sendBeacon && navigator.sendBeacon(API + '/ev', JSON.stringify({ e: 'postular' })); } catch (x) {}
@@ -4360,6 +4408,89 @@ setInterval(() => {
   }
   function cargar(){fetch(API+'/empresas-publican').then(function(r){return r.json();}).then(pintar).catch(function(){});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cargar);else cargar();
+})();
+</script>
+<style id="postula-ccv-css">
+#crear-cv .ccv-paso{border:1px solid #d6e0ea;border-radius:12px;padding:12px 14px;margin:0 0 14px}
+#crear-cv legend{font-weight:700;color:#0B3A63;padding:0 6px}
+#crear-cv .ccv-item{border:1px dashed #c4d2df;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:#fbfdff}
+#crear-cv .ccv-item .ccv-quitar{float:right;font-size:.85rem}
+#crear-cv .ccv-acciones{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#crear-cv #ccv-pdf{background:#F4A623;color:#0B3A63;font-weight:700}
+#crear-cv .ccv-ia[disabled]{opacity:.6}
+.ccv-promo{border:2px solid #F4A623;background:#FFF9EE;border-radius:12px;padding:12px 14px;margin:12px 0}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script id="postula-ccv">
+(function(){
+  var API='https://postula-catalogo.inversionesgeneralesakg.workers.dev', KEY='postula_cv_creado';
+  var $=function(s,r){return (r||document).querySelector(s);};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  var form=$('#ccv-form'); if(!form) return;
+  var out=$('#ccv-out');
+  function itemExp(d){d=d||{};var div=document.createElement('div');div.className='ccv-item ccv-exp-item';
+    div.innerHTML='<button type="button" class="secondary ccv-quitar">Quitar</button><div class="grid"><div><label>Puesto</label><input data-k="puesto" maxlength="80" value="'+esc(d.puesto)+'"></div><div><label>Empresa o lugar</label><input data-k="empresa" maxlength="80" value="'+esc(d.empresa)+'"></div><div><label>Desde (mes y año)</label><input data-k="desde" maxlength="20" placeholder="Ej. mar 2024" value="'+esc(d.desde)+'"></div><div><label>Hasta</label><input data-k="hasta" maxlength="20" placeholder="Ej. dic 2025 o Actualidad" value="'+esc(d.hasta)+'"></div></div><label>¿Qué hacías?</label><textarea data-k="desc" rows="3" maxlength="900" placeholder="Escríbelo como te salga: atendía clientes, cuadraba caja...">'+esc(d.desc)+'</textarea><p><button type="button" class="secondary ccv-ia" data-ia="experiencia">✨ Mejorar con IA</button></p>';
+    $('#ccv-exp').append(div);}
+  function itemEst(d){d=d||{};var div=document.createElement('div');div.className='ccv-item ccv-est-item';
+    div.innerHTML='<button type="button" class="secondary ccv-quitar">Quitar</button><div class="grid"><div><label>Carrera o estudio</label><input data-k="titulo" maxlength="100" placeholder="Ej. Administración de Empresas" value="'+esc(d.titulo)+'"></div><div><label>Institución</label><input data-k="inst" maxlength="100" value="'+esc(d.inst)+'"></div><div><label>Periodo o estado</label><input data-k="periodo" maxlength="40" placeholder="Ej. 2021 – 2025 / VIII ciclo / Egresado" value="'+esc(d.periodo)+'"></div></div>';
+    $('#ccv-est').append(div);}
+  function leer(){var f=form.elements,d={nombre:f.nombre.value.trim(),objetivo:f.objetivo.value.trim(),ciudad:f.ciudad.value.trim(),tel:f.tel.value.trim(),correo:f.correo.value.trim(),link:f.link.value.trim(),perfil:f.perfil.value.trim(),hab:f.hab.value.trim(),idi:f.idi.value.trim(),exp:[],est:[]};
+    form.querySelectorAll('.ccv-exp-item').forEach(function(it){var o={};it.querySelectorAll('[data-k]').forEach(function(x){o[x.dataset.k]=x.value.trim();});if(o.puesto||o.empresa||o.desc)d.exp.push(o);});
+    form.querySelectorAll('.ccv-est-item').forEach(function(it){var o={};it.querySelectorAll('[data-k]').forEach(function(x){o[x.dataset.k]=x.value.trim();});if(o.titulo||o.inst)d.est.push(o);});
+    return d;}
+  function guardar(){try{localStorage.setItem(KEY,JSON.stringify(leer()));}catch(e){}}
+  function cargar(){var d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+    if(d){['nombre','objetivo','ciudad','tel','correo','link','perfil','hab','idi'].forEach(function(k){if(form.elements[k]&&d[k])form.elements[k].value=d[k];});(d.exp||[]).forEach(itemExp);(d.est||[]).forEach(itemEst);}
+    if(!form.querySelector('.ccv-exp-item'))itemExp();if(!form.querySelector('.ccv-est-item'))itemEst();}
+  cargar();
+  $('#ccv-add-exp').onclick=function(){itemExp();};
+  $('#ccv-add-est').onclick=function(){itemEst();};
+  form.addEventListener('input',guardar);
+  form.addEventListener('click',function(e){
+    var q=e.target.closest('.ccv-quitar');if(q){q.closest('.ccv-item').remove();guardar();return;}
+    var b=e.target.closest('.ccv-ia');if(!b)return;
+    var tipo=b.dataset.ia,ta,body;
+    if(tipo==='perfil'){ta=form.elements.perfil;body={tipo:'perfil',texto:ta.value,objetivo:form.elements.objetivo.value};}
+    else{var it=b.closest('.ccv-item');ta=it.querySelector('[data-k=desc]');body={tipo:'experiencia',texto:ta.value,puesto:it.querySelector('[data-k=puesto]').value,empresa:it.querySelector('[data-k=empresa]').value};}
+    if(String(ta.value).trim().length<8){out.textContent='Escribe primero unas palabras y luego pulsa «Redactar con IA».';ta.focus();return;}
+    b.disabled=true;var t0=b.textContent;b.textContent='Redactando…';
+    fetch(API+'/cv/redactar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Error');return j;});})
+      .then(function(j){if(j.texto){ta.value=j.texto;guardar();out.textContent='Listo. Revisa el texto y corrígelo si algo no es exacto.';}})
+      .catch(function(err){out.textContent=err.message||'No se pudo redactar ahora.';})
+      .finally(function(){b.disabled=false;b.textContent=t0;});
+    try{navigator.sendBeacon&&navigator.sendBeacon(API+'/ev',JSON.stringify({e:'cvia'}));}catch(x){}
+  });
+  function pdf(d){
+    var J=window.jspdf&&window.jspdf.jsPDF;if(!J)throw new Error('Cargando el generador de PDF, intenta otra vez en unos segundos.');
+    var doc=new J({unit:'mm',format:'a4'}),W=210,M=16,y=0,NAVY=[11,58,99],NAR=[244,166,35],GR=[90,105,120];
+    function salto(h){if(y+h>282){doc.addPage();y=18;}}
+    doc.setFillColor.apply(doc,NAVY);doc.rect(0,0,W,38,'F');
+    doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(22);doc.text(d.nombre||'',M,17);
+    doc.setFont('helvetica','normal');doc.setFontSize(12);doc.setTextColor.apply(doc,NAR);doc.text((d.objetivo||'').toUpperCase(),M,25);
+    doc.setTextColor(230,236,242);doc.setFontSize(9.5);doc.text([d.ciudad,d.tel,d.correo,d.link].filter(Boolean).join('   |   '),M,32);
+    y=48;
+    function titulo(t){salto(14);doc.setFont('helvetica','bold');doc.setFontSize(11.5);doc.setTextColor.apply(doc,NAVY);doc.text(t,M,y);doc.setDrawColor.apply(doc,NAR);doc.setLineWidth(.8);doc.line(M,y+2,M+30,y+2);y+=8;}
+    function parrafo(t,size,color,indent){doc.setFont('helvetica','normal');doc.setFontSize(size||10);doc.setTextColor.apply(doc,color||[30,40,50]);var ls=doc.splitTextToSize(t,W-2*M-(indent||0));ls.forEach(function(l){salto(5.2);doc.text(l,M+(indent||0),y);y+=5;});}
+    if(d.perfil){titulo('PERFIL');parrafo(d.perfil);y+=3;}
+    if(d.exp.length){titulo('EXPERIENCIA');d.exp.forEach(function(e){salto(12);doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(20,30,40);doc.text(e.puesto||'',M,y);
+      var per=[e.desde,e.hasta].filter(Boolean).join(' – ');if(per){doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor.apply(doc,GR);doc.text(per,W-M,y,{align:'right'});}
+      y+=5;if(e.empresa)parrafo(e.empresa,10,GR);
+      String(e.desc||'').split('\n').map(function(x){return x.trim();}).filter(Boolean).forEach(function(l){var t=l.replace(/^[•\-*]\s*/,'');doc.setFontSize(10);salto(5.2);doc.setTextColor.apply(doc,NAR);doc.text('•',M+1,y);parrafo(t,10,null,5);});
+      y+=3;});}
+    if(d.est.length){titulo('EDUCACIÓN');d.est.forEach(function(e){salto(10);doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(20,30,40);doc.text(doc.splitTextToSize(e.titulo||'',W-2*M-40)[0]||'',M,y);
+      if(e.periodo){doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor.apply(doc,GR);doc.text(e.periodo,W-M,y,{align:'right'});}y+=5;if(e.inst)parrafo(e.inst,10,GR);y+=2;});}
+    if(d.hab){titulo('HABILIDADES');parrafo(d.hab.split(',').map(function(x){return x.trim();}).filter(Boolean).join('  ·  '));y+=2;}
+    if(d.idi){titulo('IDIOMAS');parrafo(d.idi);}
+    var n=doc.getNumberOfPages();for(var i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(7.5);doc.setTextColor(160,170,180);doc.text('CV creado gratis en postulaapp.com',W/2,292,{align:'center'});}
+    return doc;}
+  function valido(d){return d.nombre&&d.objetivo&&d.tel&&d.correo;}
+  window.postulaCvBlob=async function(){var d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}if(!d||!valido(d))return null;try{return pdf(d).output('blob');}catch(e){return null;}};
+  form.addEventListener('submit',function(e){e.preventDefault();var d=leer();guardar();
+    try{var doc=pdf(d);doc.save('CV-'+(d.nombre||'POSTULA').replace(/[^\wÁÉÍÓÚáéíóúÑñ]+/g,'-')+'.pdf');
+      out.innerHTML='<div class="ccv-promo"><strong>¡Tu CV está listo!</strong> También quedó guardado: al postular a los avisos marcados «✓ Publicado por la empresa», se adjunta solo.</div>';
+      try{navigator.sendBeacon&&navigator.sendBeacon(API+'/ev',JSON.stringify({e:'cvcreado'}));}catch(x){}
+    }catch(err){out.textContent=err.message;}});
+  $('#ccv-buscar').onclick=function(){if(typeof tab==='function')tab('empleos');window.scrollTo(0,0);};
 })();
 </script>
 </body></html>
