@@ -40,6 +40,15 @@ jobs:
           POSTULA_KEYSTORE_PASSWORD: ${{ secrets.POSTULA_UPLOAD_KEYSTORE_PASSWORD }}
           POSTULA_KEY_ALIAS: postula
         run: gradle --no-daemon bundleRelease assembleRelease
+      - name: Guardar el archivo para Play Store en el repositorio
+        if: ${{ env.POSTULA_KEYSTORE_PATH != '' }}
+        run: |
+          mkdir -p android/salida
+          cp android/app/build/outputs/bundle/release/*.aab android/salida/postula.aab
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull -q --rebase || true
+          git add android/salida/postula.aab
+          git commit -m "App de Android compilada para Play Store [skip ci]" && git push || echo "sin cambios"
       - uses: actions/upload-artifact@v4
         with:
           name: postula-android
