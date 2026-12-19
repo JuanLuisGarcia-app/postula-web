@@ -3213,6 +3213,62 @@ const cajaRes = q('#postula-results-cards');
 if (cajaRes) new MutationObserver(() => cajaRes.querySelectorAll('article.job:not([data-yo-deco])').forEach(decorar)).observe(cajaRes, { childList: true, subtree: true });
 globalThis.postulaYo = { cargarSigo, cargarNovedades, cargarAlertas, activarNotificaciones };
 })();
+// ============ POSTULACIÓN GUIADA (vacantes de otras webs) ============
+(function () {
+  const NOVER = 'postula_guia_off';
+  const esEstado = c => /Talento Per[uú]|gob\.pe|Estado|SERVIR|Pr[aá]cticas del Estado/i.test(c.dataset.sourceLabel || '');
+  const tieneCv = () => { try { return !!localStorage.getItem('postula_cv_creado'); } catch (e) { return false; } };
+  const e2 = s => String(s || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  function caja(html) {
+    const f = document.createElement('div'); f.className = 'pz-fondo';
+    f.innerHTML = '<div class="pz-caja" role="dialog" aria-modal="true"><button class="pz-cerrar" aria-label="Cerrar">×</button><div class="pz-cont">' + html + '</div></div>';
+    f.addEventListener('click', ev => { if (ev.target === f || ev.target.closest('.pz-cerrar')) f.remove(); });
+    document.body.append(f); return f;
+  }
+  async function marcarPostule(card, btn) {
+    if (!sesion()) { aviso('Inicia sesión (botón «Ingresar» arriba) para guardar tus postulaciones y ver sus fechas en cualquier equipo.', true); return; }
+    btn.disabled = true;
+    try {
+      const k = card.dataset.catalogId || '';
+      const r = await api('/yo/seguimientos', { method: 'POST', body: { oferta_id: k || undefined, puesto: card.querySelector('h3')?.textContent || '', entidad: card.dataset.company || '', enlace: card.querySelector('.postula-apply-link')?.href || '', etapa: 'postule' } });
+      if (r.ya && r.id) await api('/yo/seguimientos', { method: 'PUT', body: { id: r.id, etapa: 'postule' } });
+      if (k && typeof sigoSet !== 'undefined') { sigoSet.add(k); if (typeof marcarGuardadas === 'function') marcarGuardadas(); }
+      btn.textContent = '✓ Guardada en Mis postulaciones';
+      aviso('Listo: quedó en Mis postulaciones como «Postulé». Ahí puedes anotar tu entrevista.');
+      if (typeof cargarNovedades === 'function') cargarNovedades();
+    } catch (ex) { fallo(ex); btn.disabled = false; }
+  }
+  function guia(card, link) {
+    try { navigator.sendBeacon(API + '/ev', JSON.stringify({ e: 'postular', o: 'guiada' })); } catch (x) {}
+    const estado = esEstado(card);
+    const cv = tieneCv()
+      ? '<li><b>Tu CV:</b> ✓ ya lo creaste en POSTULA. Descárgalo desde <a href="#" data-g-cv>Crea tu CV gratis</a> si la página te pide adjuntarlo.</li>'
+      : '<li><b>Ten tu CV listo:</b> si no tienes uno, <a href="#" data-g-cv>créalo gratis aquí en POSTULA</a> en pocos minutos.</li>';
+    const paso2 = estado
+      ? '<li><b>Lee las bases:</b> las entidades del Estado piden llenar sus anexos y declaraciones juradas, y postular dentro del plazo. Revisa fechas y requisitos.</li>'
+      : '<li><b>Postula en la página de la empresa:</b> puede pedirte crear una cuenta o responder unas preguntas.</li>';
+    const f = caja('<p class="muted" style="margin:0">Postular a</p><h2>' + e2(card.querySelector('h3')?.textContent) + '</h2><p class="muted">' + e2([card.dataset.company, card.dataset.location].filter(Boolean).join(' · ')) + '</p>' +
+      '<p>Esta vacante se publica en otra web (' + e2(card.dataset.sourceLabel || 'la fuente original') + '). Te ayudamos a postular en 3 pasos:</p>' +
+      '<ol style="padding-left:20px;line-height:1.5">' + cv + paso2 + '<li><b>Guárdala en «Mis postulaciones»</b> para llevar la cuenta y recibir recordatorios.</li></ol>' +
+      '<p><a class="btn" data-g-abrir href="' + e2(link.href) + '" target="_blank" rel="noopener noreferrer">' + e2(link.textContent || 'Abrir la convocatoria ↗') + '</a></p>' +
+      '<div data-g-luego hidden><p><b>¿Ya postulaste?</b></p><p><button type="button" data-g-postule>✅ Sí, ya postulé: guardar en Mis postulaciones</button></p></div>' +
+      '<p class="fine" style="margin-top:14px"><label style="display:inline-flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" data-g-off style="width:auto"> No volver a mostrar esta guía</label></p>');
+    f.querySelector('[data-g-abrir]').addEventListener('click', () => { f.querySelector('[data-g-luego]').hidden = false; });
+    f.querySelector('[data-g-postule]').addEventListener('click', ev => marcarPostule(card, ev.currentTarget));
+    f.querySelector('[data-g-off]').addEventListener('change', ev => { try { ev.target.checked ? localStorage.setItem(NOVER, '1') : localStorage.removeItem(NOVER); } catch (x) {} });
+    f.querySelectorAll('[data-g-cv]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); f.remove(); if (typeof tab === 'function') tab('crear-cv'); else document.querySelector('[data-tab="crear-cv"]')?.click(); }));
+  }
+  document.addEventListener('click', ev => {
+    const link = ev.target.closest && ev.target.closest('a.postula-apply-link');
+    if (!link || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;
+    const card = link.closest('article.job');
+    if (!card || card.classList.contains('postula-directo')) return;
+    try { if (localStorage.getItem(NOVER)) return; } catch (x) {}
+    ev.preventDefault(); ev.stopPropagation();
+    guia(card, link);
+  }, true);
+})();
+
 </script>
 <script type="module" src="./postula-cv.mjs"></script><script type="module" src="./postula-formacion.mjs"></script><script type="module" src="./postula-oportunidades.mjs"></script><script id="postula-pais-ui">
 (() => {
