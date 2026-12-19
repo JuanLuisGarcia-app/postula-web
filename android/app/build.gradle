@@ -1,0 +1,43 @@
+plugins { id 'com.android.application' }
+
+// Datos de la app. Para publicar una nueva versión en Play Store, sube versionCode en 1.
+def appVersionCode = 1
+def appVersionName = "1.0.0"
+
+android {
+    namespace 'com.kunturlabs.postula'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.kunturlabs.postula'
+        minSdk 24
+        targetSdk 36
+        versionCode appVersionCode
+        versionName appVersionName
+        resValue "string", "appName", "POSTULA"
+        resValue "string", "launcherName", "POSTULA"
+        resValue "string", "hostName", "postulaapp.com"
+        resValue "string", "launchUrl", "https://postulaapp.com/?src=twa"
+    }
+    signingConfigs {
+        release {
+            def ks = System.getenv("POSTULA_KEYSTORE_PATH")
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv("POSTULA_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("POSTULA_KEY_ALIAS") ?: "postula"
+                keyPassword System.getenv("POSTULA_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv("POSTULA_KEYSTORE_PATH")) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}

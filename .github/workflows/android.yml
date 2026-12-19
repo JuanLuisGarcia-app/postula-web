@@ -1,0 +1,48 @@
+name: App Android (Play Store)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/android.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.14.3' }
+      - name: Llave de firma
+        # La llave se crea una sola vez, protegida con la contraseña del secreto POSTULA_UPLOAD_KEYSTORE_PASSWORD,
+        # y se guarda en el repositorio (cifrada). Las siguientes compilaciones reutilizan la misma.
+        env:
+          P: ${{ secrets.POSTULA_UPLOAD_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$P" ]; then echo "::warning::Falta el secreto POSTULA_UPLOAD_KEYSTORE_PASSWORD: se compila sin firmar"; exit 0; fi
+          if [ ! -f android/upload.p12 ]; then
+            keytool -genkeypair -keystore android/upload.p12 -storetype PKCS12 -storepass "$P" -keypass "$P" -alias postula \
+              -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Kuntur Labs, O=INVERSIONES GENERALES AKG E.I.R.L., L=Piura, C=PE"
+            keytool -list -v -keystore android/upload.p12 -storepass "$P" -alias postula | grep 'SHA256:' | sed 's/.*SHA256: //' > android/upload-cert-sha256.txt
+            git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add android/upload.p12 android/upload-cert-sha256.txt
+            git commit -m "Llave de subida de la app de Android (cifrada) [skip ci]" && git push
+          fi
+          echo "POSTULA_KEYSTORE_PATH=$GITHUB_WORKSPACE/android/upload.p12" >> "$GITHUB_ENV"
+      - name: Compilar
+        working-directory: android
+        env:
+          POSTULA_KEYSTORE_PASSWORD: ${{ secrets.POSTULA_UPLOAD_KEYSTORE_PASSWORD }}
+          POSTULA_KEY_ALIAS: postula
+        run: gradle --no-daemon bundleRelease assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: postula-android
+          path: |
+            android/app/build/outputs/bundle/release/*.aab
+            android/app/build/outputs/apk/release/*.apk
