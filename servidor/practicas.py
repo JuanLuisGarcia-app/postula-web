@@ -3,7 +3,7 @@
 Recorre el listado público de convocatorias del Estado con una pausa entre páginas
 y guarda el resultado en /var/lib/postula/practicas.json para que el Worker lo lea.
 Uso: talentoperu.py [max_paginas]"""
-import http.cookiejar, urllib.request, urllib.parse, re, json, time, sys, html as H, os, datetime
+import http.cookiejar, urllib.request, urllib.error, urllib.parse, re, json, time, sys, html as H, os, datetime
 
 URL = "https://app.servir.gob.pe/DifusionOfertasExterno/faces/consultas/modalidades_formativas.xhtml"
 UA = "POSTULA-puente/2.0 (+agregador de empleo; contacto via SERVIR)"
@@ -18,8 +18,19 @@ def pedir(datos=None):
     if datos is not None:
         cab.update({"Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", "Faces-Request": "partial/ajax", "X-Requested-With": "XMLHttpRequest", "Accept": "application/xml, text/xml, */*; q=0.01"})
         datos = urllib.parse.urlencode(datos).encode()
-    with op.open(urllib.request.Request(URL, data=datos, headers=cab), timeout=40) as r:
-        return r.read().decode("utf-8", "replace")
+    # si el portal de SERVIR está caído (5xx) o no responde, se reintenta con esperas crecientes
+    esperas = [30, 60, 120, 300, 600]
+    for i in range(len(esperas) + 1):
+        try:
+            with op.open(urllib.request.Request(URL, data=datos, headers=cab), timeout=40) as r:
+                return r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or i == len(esperas):
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if i == len(esperas):
+                raise
+        time.sleep(esperas[i])
 
 def limpiar(s):
     return re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
