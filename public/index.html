@@ -3250,7 +3250,7 @@ globalThis.postulaYo = { cargarSigo, cargarNovedades, cargarAlertas, activarNoti
     const f = caja('<p class="muted" style="margin:0">Postular a</p><h2>' + e2(card.querySelector('h3')?.textContent) + '</h2><p class="muted">' + e2([card.dataset.company, card.dataset.location].filter(Boolean).join(' · ')) + '</p>' +
       '<p>Esta vacante se publica en otra web (' + e2(card.dataset.sourceLabel || 'la fuente original') + '). Te ayudamos a postular en 3 pasos:</p>' +
       '<ol style="padding-left:20px;line-height:1.5">' + cv + paso2 + '<li><b>Guárdala en «Mis postulaciones»</b> para llevar la cuenta y recibir recordatorios.</li></ol>' +
-      '<p><a class="btn" data-g-abrir href="' + e2(link.href) + '" target="_blank" rel="noopener noreferrer">' + e2(link.textContent || 'Abrir la convocatoria ↗') + '</a></p>' +
+      '<p><a data-g-abrir href="' + e2(link.href) + '" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#0b3a66;color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none">Abrir la convocatoria y postular ↗</a></p>' +
       '<div data-g-luego hidden><p><b>¿Ya postulaste?</b></p><p><button type="button" data-g-postule>✅ Sí, ya postulé: guardar en Mis postulaciones</button></p></div>' +
       '<p class="fine" style="margin-top:14px"><label style="display:inline-flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" data-g-off style="width:auto"> No volver a mostrar esta guía</label></p>');
     f.querySelector('[data-g-abrir]').addEventListener('click', () => { f.querySelector('[data-g-luego]').hidden = false; });
