@@ -1,4 +1,23 @@
 User-agent: *
-Allow: /
+Allow: /$
+Allow: /empleo/
+Allow: /empleos
+Disallow: /*?
+Disallow: /index.html
+Disallow: /JuanLuisGarcia-app/
+
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: SemrushBot
+User-agent: AhrefsBot
+User-agent: ElevenlabsCrawler
+Allow: /$
+Allow: /empleo/
+Allow: /empleos
+Disallow: /*?
+Disallow: /index.html
+Disallow: /JuanLuisGarcia-app/
+Crawl-delay: 5
 
 Sitemap: https://postulaapp.com/sitemap.xml
