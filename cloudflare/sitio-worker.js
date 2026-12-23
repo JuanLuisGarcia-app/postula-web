@@ -45,12 +45,49 @@ function armar(ruta, ext, buf) {
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
+    // Verificación de la app de Android en Play Store (Digital Asset Links)
+    if (url.pathname === "/.well-known/assetlinks.json") {
+      return new Response(JSON.stringify([{ relation: ["delegate_permission/common.handle_all_urls"], target: { namespace: "android_app", package_name: "com.kunturlabs.postula", sha256_cert_fingerprints: ["48:49:6C:49:39:12:EA:AA:37:B2:0D:05:3C:A4:06:08:ED:DC:49:1A:7D:F0:4E:37:72:E3:72:3D:72:31:CA:6C", "DC:C8:A0:8F:2E:5B:60:0A:1F:D2:14:5E:19:D5:F2:72:73:78:D0:83:50:24:38:9C:66:A5:DD:59:B2:FE:BF:83"] } }]), { headers: { "content-type": "application/json", "access-control-allow-origin": "*", "cache-control": "public, max-age=3600" } });
+    }
     // Dominio principal: postulaapp.com. www y la dirección vieja de workers.dev redirigen aquí.
     if (url.hostname !== "postulaapp.com" && (url.hostname === "www.postulaapp.com" || url.hostname.endsWith(".workers.dev")) && (req.method === "GET" || req.method === "HEAD")) {
       return Response.redirect("https://postulaapp.com" + url.pathname + url.search, 301);
     }
+    // Cuenta visitas a las páginas públicas (/empleos y /empleo/): origen = ?r=, Google u otro
+    if ((url.pathname === "/empleos" || url.pathname.startsWith("/empleos/") || url.pathname.startsWith("/empleo/")) && env.CATALOGO && req.method === "GET") {
+      const ref = req.headers.get("referer") || "";
+      const org = url.searchParams.get("r") || (/google\./.test(ref) ? "google" : /bing\.|duckduckgo|yahoo/.test(ref) ? "buscador" : /chatgpt|openai|perplexity|gemini/.test(ref) ? "ia" : /facebook|fb\.|instagram/.test(ref) ? "facebook" : ref && !/postulaapp\.com/.test(ref) ? "otro" : ref ? "interno" : "directo");
+      ctx.waitUntil(env.CATALOGO.fetch(new Request("https://catalogo/ev", { method: "POST", headers: { "user-agent": req.headers.get("user-agent") || "", "content-type": "application/json" }, body: JSON.stringify({ e: "pagina", o: org }) })).catch(() => null));
+    }
+    // Páginas por departamento y cargo (SEO): las genera el catálogo; copia en caché 30 min
+    if ((url.pathname === "/empleos" || url.pathname.startsWith("/empleos/")) && env.CATALOGO && (req.method === "GET" || req.method === "HEAD")) {
+      const clave = new Request(url.origin + url.pathname.toLowerCase().replace(/\/+$/, ""), { method: "GET" });
+      let r = await caches.default.match(clave);
+      if (!r) {
+        r = await env.CATALOGO.fetch(new Request("https://catalogo" + url.pathname.toLowerCase().replace(/\/+$/, ""), { method: "GET", headers: { "user-agent": req.headers.get("user-agent") || "" }, redirect: "manual" }));
+        if (r.status === 200) { const c = new Response(r.body, r); c.headers.set("cache-control", "public, max-age=21600"); const copia = c.clone(); ctx.waitUntil(caches.default.put(clave, c.clone())); if (env.WEB) ctx.waitUntil(copia.arrayBuffer().then(b => env.WEB.put("seo:" + clave.url, b, { metadata: { t: Date.now() } })).catch(() => null)); r = c; }
+        else if (r.status >= 500) {
+          // Base de datos ocupada: se sirve la última copia buena (si existe) en vez de un error
+          const viejo = env.WEB ? await env.WEB.get("seo:" + clave.url, { type: "arrayBuffer" }).catch(() => null) : null;
+          r = viejo ? new Response(viejo, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=600" } }) : new Response("Estamos actualizando las vacantes. Vuelve en un minuto.", { status: 503, headers: { "content-type": "text/plain; charset=utf-8", "retry-after": "120" } });
+        }
+      }
+      return r;
+    }
     // Páginas de cada vacante (Google for Jobs) y mapa del sitio: las genera el catálogo
-    if ((url.pathname.startsWith("/empleo/") || /^\/sitemap[\w-]*\.xml$/.test(url.pathname)) && env.CATALOGO) return env.CATALOGO.fetch(new Request("https://catalogo" + url.pathname + url.search, { method: req.method, headers: req.headers }));
+    if ((url.pathname.startsWith("/empleo/") || /^\/sitemap[\w-]*\.xml$/.test(url.pathname)) && env.CATALOGO) {
+      if (req.method !== "GET" && req.method !== "HEAD") return env.CATALOGO.fetch(new Request("https://catalogo" + url.pathname + url.search, { method: req.method, headers: req.headers }));
+      const clave2 = new Request(url.origin + url.pathname, { method: "GET" });
+      let r2 = await caches.default.match(clave2);
+      if (!r2) {
+        const pedir = () => env.CATALOGO.fetch(new Request("https://catalogo" + url.pathname, { method: "GET", headers: { "user-agent": req.headers.get("user-agent") || "" } })).catch(() => new Response("", { status: 502 }));
+        r2 = await pedir();
+        if (r2.status >= 500) { await new Promise(z => setTimeout(z, 1500)); r2 = await pedir(); }
+        if (r2.status >= 500) return new Response("Estamos actualizando las vacantes. Vuelve en un minuto.", { status: 503, headers: { "content-type": "text/plain; charset=utf-8", "retry-after": "120" } });
+        if (r2.status === 200 || r2.status === 410) { const c2 = new Response(r2.body, r2); c2.headers.set("cache-control", "public, max-age=" + (r2.status === 410 ? 86400 : 21600)); ctx.waitUntil(caches.default.put(clave2, c2.clone())); r2 = c2; }
+      }
+      return r2;
+    }
     if (req.method !== "GET" && req.method !== "HEAD") return new Response("Método no permitido", { status: 405 });
     let ruta;
     try { ruta = decodeURIComponent(url.pathname); } catch { return noEncontrado(); }
