@@ -4389,9 +4389,9 @@ document.querySelectorAll('[data-tab="postulaciones"]').forEach(b => b.addEventL
   const chk = caja.querySelector('#pub-recibe'), txt = caja.querySelector('#pub-recibe-txt');
   const pintar = () => {
     const on = chk.checked, log = logueado();
-    post.required = !(on && log);
-    if (lab) lab.textContent = on && log ? 'Otra forma de postular (opcional)' : 'Cómo postular';
-    txt.innerHTML = on ? (log ? 'Verás a los postulantes y sus CV en tu <a href="#" data-tab-ir="empresa">Panel de empresa</a>, y podrás entrevistarlos por video desde POSTULA.' : 'Para recibir postulaciones aquí, <a href="#" data-tab-ir="cuenta">inicia sesión o crea tu cuenta</a> antes de publicar. Sin cuenta, escribe abajo cómo postular.') : 'Los postulantes usarán la forma de postular que escribas abajo.';
+    post.required = !on;
+    if (lab) lab.textContent = on ? 'Otra forma de postular (opcional)' : 'Cómo postular';
+    txt.innerHTML = on ? (log ? 'Verás a los postulantes y sus CV en tu <a href="#" data-tab-ir="empresa">Panel de empresa</a>, y podrás entrevistarlos por video desde POSTULA.' : 'Te enviaremos cada postulación con su CV adjunto al correo que escribas en este formulario. Si además <a href="#" data-tab-ir="cuenta">creas tu cuenta gratis</a>, verás a todos tus postulantes en tu Panel de empresa y podrás entrevistarlos por video.') : 'Los postulantes usarán la forma de postular que escribas abajo.';
   };
   chk.addEventListener('change', pintar); pintar(); setInterval(pintar, 3000);
   // agrega la sesión al envío del aviso
@@ -4400,7 +4400,7 @@ document.querySelectorAll('[data-tab="postulaciones"]').forEach(b => b.addEventL
     if (typeof u === 'string' && u === API + '/publicar' && init && init.method === 'POST') {
       try {
         const t = await tk(); const b = JSON.parse(init.body || '{}');
-        b.recibe = chk.checked && !!t;
+        b.recibe = chk.checked;
         init = { ...init, body: JSON.stringify(b), headers: { ...(init.headers || {}), ...(t ? { Authorization: 'Bearer ' + t } : {}) } };
         const r = await f0.call(this, u, init);
         r.clone().json().then(d => { if (d && d.ok && d.panel) setTimeout(() => { const o = $('#pub-resultado .note'); if (o) { const p = document.createElement('p'); p.innerHTML = '<button type="button" data-tab-ir="empresa">Ir a mi Panel de empresa</button>'; o.append(p); } }, 50); }).catch(() => {});
